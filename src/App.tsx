@@ -245,8 +245,8 @@ function App() {
         </div>
       </header>
 
-      <main className="main-content" onTransitionEnd={onTrackTransitionEnd}>
-        <div className="page-track" style={{ '--swipe-offset': swipeOffset + 'px', '--swipe-base': swipeDirection === 'right' ? '-50%' : '0%', '--swipe-duration': swipeAnimating ? '340ms' : '0ms' } as CSSProperties}>
+      <main className="main-content">
+        <div className="page-track" onTransitionEnd={onTrackTransitionEnd} style={{ '--swipe-offset': swipeOffset + 'px', '--swipe-base': swipeDirection === 'right' ? '-50%' : '0%', '--swipe-duration': swipeAnimating ? '340ms' : '0ms' } as CSSProperties}>
           {swipePreview && swipeDirection === 'right' && <div className="page-slide">{renderPage(swipePreview)}</div>}
           <div className="page-slide">{renderPage(active)}</div>
           {swipePreview && swipeDirection === 'left' && <div className="page-slide">{renderPage(swipePreview)}</div>}
