@@ -190,9 +190,20 @@ function App() {
     setWatchlist(current => current.includes(work.id) ? current.filter(id => id !== work.id) : [...current, work.id])
     notify(watchlist.includes(work.id) ? 'Retiré de À découvrir' : 'Ajouté à À découvrir')
   }
-  const toggleEpisode = (workId: number, episodeId: number, runtime: number | null) => {
-    setEpisodeProgress(current => { const currentIds = current[workId] || []; return { ...current, [workId]: currentIds.includes(episodeId) ? currentIds.filter(id => id !== episodeId) : [...currentIds, episodeId] } })
-    if (runtime) setEpisodeRuntimes(current => ({ ...current, [workId]: { ...(current[workId] || {}), [episodeId]: runtime } }))
+  const updateEpisodeProgress = (workId: number, episodeIds: number[], runtimes: Record<number, number>, throughEpisodeId?: number) => {
+    setEpisodeProgress(current => {
+      const currentIds = new Set(current[workId] || [])
+      if (throughEpisodeId !== undefined) {
+        const targetIndex = episodeIds.indexOf(throughEpisodeId)
+        if (targetIndex < 0) return current
+        if (currentIds.has(throughEpisodeId)) episodeIds.slice(targetIndex).forEach(id => currentIds.delete(id))
+        else episodeIds.slice(0, targetIndex + 1).forEach(id => currentIds.add(id))
+      } else {
+        episodeIds.forEach(id => currentIds.add(id))
+      }
+      return { ...current, [workId]: [...currentIds] }
+    })
+    setEpisodeRuntimes(current => ({ ...current, [workId]: { ...(current[workId] || {}), ...runtimes } }))
   }
   const setRankPosition = (kind: Kind, workId: number, position: number, ids: number[]) => {
     const next = [...ids]; const from = next.indexOf(workId); if (from < 0) return
@@ -307,7 +318,7 @@ function App() {
         ))}
       </nav>}
 
-      {selected && <DetailModal work={selected} status={watchStatuses[selected.id]} inCollection={collection.includes(selected.id)} inWishlist={watchlist.includes(selected.id)} watchedEpisodes={episodeProgress[selected.id] || []} onClose={() => setSelected(null)} onSetStatus={(status) => setWorkStatus(selected, status)} onRemove={() => { setCollection(current => current.filter(id => id !== selected.id)); setWatchStatuses(current => { const next = { ...current }; delete next[selected.id]; return next }); setSelected(null); notify('Retiré de ta collection') }} onToggleWishlist={() => toggleWatchlist(selected)} onToggleEpisode={(episodeId, runtime) => toggleEpisode(selected.id, episodeId, runtime)} />}
+      {selected && <DetailModal work={selected} status={watchStatuses[selected.id]} inCollection={collection.includes(selected.id)} inWishlist={watchlist.includes(selected.id)} watchedEpisodes={episodeProgress[selected.id] || []} onClose={() => setSelected(null)} onSetStatus={(status) => setWorkStatus(selected, status)} onRemove={() => { setCollection(current => current.filter(id => id !== selected.id)); setWatchStatuses(current => { const next = { ...current }; delete next[selected.id]; return next }); setSelected(null); notify('Retiré de ta collection') }} onToggleWishlist={() => toggleWatchlist(selected)} onToggleEpisode={(episodeIds, runtimes, throughEpisodeId) => updateEpisodeProgress(selected.id, episodeIds, runtimes, throughEpisodeId)} />}
       {toast && <div className="toast"><Check size={15}/>{toast}</div>}
     </div>
   )
@@ -441,7 +452,7 @@ function RankPage({ kind, setKind, items, onOpen, onSetPosition }: { kind: Kind;
   </section>
 }
 
-function SeriesTracker({ work, watchedEpisodes, onToggleEpisode }: { work: Work; watchedEpisodes: number[]; onToggleEpisode: (episodeId: number, runtime: number | null) => void }) {
+function SeriesTracker({ work, status, watchedEpisodes, onToggleEpisode }: { work: Work; status?: 'Terminé' | 'En cours'; watchedEpisodes: number[]; onToggleEpisode: (episodeIds: number[], runtimes: Record<number, number>, throughEpisodeId?: number) => void }) {
   const [guide, setGuide] = useState<SeriesGuide | null>(null)
   const [loading, setLoading] = useState(true)
   const [expanded, setExpanded] = useState<number | null>(null)
@@ -453,8 +464,14 @@ function SeriesTracker({ work, watchedEpisodes, onToggleEpisode }: { work: Work;
   }, [work.id, work.title, work.year])
   if (loading) return <section className="series-tracker"><div className="series-section-heading"><Tv size={17}/> <h3>Saisons et épisodes</h3></div><p className="series-loading">Récupération des saisons et des épisodes…</p></section>
   if (!guide) return <section className="series-tracker"><div className="series-section-heading"><Tv size={17}/> <h3>Saisons et épisodes</h3></div><p className="series-loading">Le détail des épisodes n’est pas disponible pour cette série pour le moment.</p></section>
-  const allEpisodes = guide.seasons.reduce((total, season) => total + season.episodes.length, 0)
-  const watchedCount = guide.seasons.reduce((total, season) => total + season.episodes.filter(episode => watchedEpisodes.includes(episode.id)).length, 0)
+  const orderedEpisodes = guide.seasons.flatMap(season => season.episodes)
+  const allEpisodeIds = orderedEpisodes.map(episode => episode.id)
+  const allEpisodeRuntimes = Object.fromEntries(orderedEpisodes.filter(episode => episode.runtime).map(episode => [episode.id, episode.runtime as number]))
+  const allEpisodes = allEpisodeIds.length
+  const watchedCount = orderedEpisodes.filter(episode => watchedEpisodes.includes(episode.id)).length
+  useEffect(() => {
+    if (status === 'Terminé' && allEpisodeIds.length && watchedCount < allEpisodeIds.length) onToggleEpisode(allEpisodeIds, allEpisodeRuntimes)
+  }, [status, guide.id, watchedCount, allEpisodes])
   return <section className="series-tracker">
     <div className="series-section-heading"><Tv size={17}/><h3>Saisons et épisodes</h3><span>{watchedCount}/{allEpisodes} vus</span></div>
     {guide.nextEpisode && <div className="next-episode-card"><span className="next-episode-label"><ClockIcon size={13}/> PROCHAINEMENT</span><strong>{guide.nextEpisode.name}</strong><small>Saison {guide.nextEpisode.seasonNumber} · Épisode {guide.nextEpisode.episodeNumber}{guide.nextEpisode.airDate ? ' · ' + new Date(guide.nextEpisode.airDate + 'T12:00:00').toLocaleDateString('fr-FR') : ''}</small></div>}
@@ -473,7 +490,7 @@ function SeriesTracker({ work, watchedEpisodes, onToggleEpisode }: { work: Work;
           return <div className={done ? 'episode-row watched' : 'episode-row'} key={episode.id}>
             {episode.still ? <SafeImage src={episode.still} alt="" className="episode-still"/> : <span className="episode-still episode-still-empty"><Play size={14}/></span>}
             <div className="episode-copy"><strong>{String(episode.episodeNumber).padStart(2,'0')} · {episode.name}</strong><small>{future ? 'Disponible le ' : ''}{episode.airDate ? new Date(episode.airDate + 'T12:00:00').toLocaleDateString('fr-FR') : 'Date inconnue'}{episode.runtime ? ' · ' + episode.runtime + ' min' : ''}</small>{episode.overview && <p>{episode.overview}</p>}</div>
-            <button className={done ? 'episode-check done' : 'episode-check'} onClick={() => !future && onToggleEpisode(episode.id, episode.runtime)} disabled={Boolean(future)} aria-label={done ? 'Marquer comme non vu' : 'Marquer comme vu'}><Check size={14}/></button>
+            <button className={done ? 'episode-check done' : 'episode-check'} onClick={() => !future && onToggleEpisode(allEpisodeIds, allEpisodeRuntimes, episode.id)} disabled={Boolean(future)} aria-label={done ? 'Marquer comme non vu' : 'Marquer comme vu'}><Check size={14}/></button>
           </div>
         }) : <p className="series-loading">La liste des épisodes sera disponible dès que la source l’aura publiée.</p>}</div>}
       </div>
@@ -482,7 +499,7 @@ function SeriesTracker({ work, watchedEpisodes, onToggleEpisode }: { work: Work;
   </section>
 }
 
-function DetailModal({ work, status, inCollection, inWishlist, watchedEpisodes, onClose, onSetStatus, onRemove, onToggleWishlist, onToggleEpisode }: { work: Work; status?: 'Terminé' | 'En cours'; inCollection: boolean; inWishlist: boolean; watchedEpisodes: number[]; onClose: () => void; onSetStatus: (status: 'Terminé' | 'En cours') => void; onRemove: () => void; onToggleWishlist: () => void; onToggleEpisode: (episodeId: number, runtime: number | null) => void }) {
+function DetailModal({ work, status, inCollection, inWishlist, watchedEpisodes, onClose, onSetStatus, onRemove, onToggleWishlist, onToggleEpisode }: { work: Work; status?: 'Terminé' | 'En cours'; inCollection: boolean; inWishlist: boolean; watchedEpisodes: number[]; onClose: () => void; onSetStatus: (status: 'Terminé' | 'En cours') => void; onRemove: () => void; onToggleWishlist: () => void; onToggleEpisode: (episodeIds: number[], runtimes: Record<number, number>, throughEpisodeId?: number) => void }) {
   const detailTouch = useRef<{ x: number; y: number } | null>(null)
   const [dragY, setDragY] = useState(0)
   const [closing, setClosing] = useState(false)
@@ -499,7 +516,7 @@ function DetailModal({ work, status, inCollection, inWishlist, watchedEpisodes, 
       <h3>Synopsis</h3><p className="detail-synopsis">{work.synopsis}</p>
       <div className="detail-facts"><div><small>FORMAT</small><strong>{work.kind}</strong></div><div><small>ANNÉE</small><strong>{work.year}</strong></div><div><small>DURÉE</small><strong>{work.duration}</strong></div></div>
       <div className="detail-watch-controls"><span className="detail-control-label">MON SUIVI</span><div className="detail-status-actions"><button className={status === 'Terminé' ? 'detail-status completed active' : 'detail-status completed'} onClick={() => onSetStatus('Terminé')}><CheckCircle2 size={16}/> Terminé</button><button className={status === 'En cours' ? 'detail-status watching active' : 'detail-status watching'} onClick={() => onSetStatus('En cours')}><ClockIcon size={16}/> En cours</button></div>{inCollection && <button className="remove-collection-action" onClick={onRemove}>Retirer de ma collection</button>}<button className={inWishlist ? 'wishlist-action active' : 'wishlist-action'} onClick={onToggleWishlist}><BookmarkPlus size={15}/>{inWishlist ? 'Dans À découvrir' : 'Ajouter à À découvrir'}</button></div>
-      {work.kind === 'Série' && <SeriesTracker work={work} watchedEpisodes={watchedEpisodes} onToggleEpisode={onToggleEpisode}/>}
+      {work.kind === 'Série' && <SeriesTracker work={work} status={status} watchedEpisodes={watchedEpisodes} onToggleEpisode={onToggleEpisode}/>}
     </div>
   </section></div>
 }
