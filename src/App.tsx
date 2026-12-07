@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { TouchEvent, ImgHTMLAttributes } from 'react'
+import type { TouchEvent, TransitionEvent, CSSProperties, ImgHTMLAttributes } from 'react'
 import { fetchArtwork, searchCatalog, type CatalogItem } from './services/catalog'
 import { fetchUpcomingReleases, type ReleaseItem } from './services/releases'
 import {
@@ -57,7 +57,7 @@ function Poster({ work, onClick, compact = false }: { work: Work; onClick: () =>
   return (
     <button className={`poster-card ${compact ? 'poster-card--compact' : ''}`} onClick={onClick} aria-label={`Ouvrir ${work.title}`}>
       <div className="poster-image-wrap">
-        <SafeImage src={work.poster} alt={`Affiche de ${work.title}`} loading="lazy" />
+        <SafeImage src={work.poster} fallbackSrc={work.backdrop} alt={`Affiche de ${work.title}`} loading="lazy" />
         <span className="poster-rating"><Star size={11} fill="currentColor" /> {work.rating.toFixed(1)}</span>
         {work.status === 'Vu' && <span className="poster-seen"><Check size={11} /></span>}
       </div>
@@ -177,7 +177,7 @@ function App() {
   const onTouchStart = (event: TouchEvent<HTMLElement>) => {
     if (swipeAnimating || selected) return
     const target = event.target as HTMLElement
-    if (target.closest('button, input, textarea, a, [data-no-swipe], .horizontal-posters')) return
+    if (target.closest('input, textarea, a, [data-no-swipe], .horizontal-posters')) return
     const point = event.touches[0]
     touch.current = { x: point.clientX, y: point.clientY }
   }
@@ -205,7 +205,7 @@ function App() {
     setSwipeAnimating(true)
     setSwipeOffset(dx < 0 ? -window.innerWidth : window.innerWidth)
   }
-  const onTrackTransitionEnd = (event: React.TransitionEvent<HTMLElement>) => {
+  const onTrackTransitionEnd = (event: TransitionEvent<HTMLElement>) => {
     if (event.target !== event.currentTarget || event.propertyName !== 'transform' || !swipeAnimating) return
     const next = pendingSwipe.current
     if (next) { setDirection(tabs.findIndex(tab => tab.id === next) > activeIndex ? 1 : -1); setActive(next); setSelected(null) }
@@ -248,7 +248,7 @@ function App() {
       </header>
 
       <main className="main-content" onTransitionEnd={onTrackTransitionEnd}>
-        <div className="page-track" style={{ '--swipe-offset': swipeOffset + 'px', '--swipe-base': swipeDirection === 'right' ? '-50%' : '0%', '--swipe-duration': swipeAnimating ? '340ms' : '0ms' } as React.CSSProperties}>
+        <div className="page-track" style={{ '--swipe-offset': swipeOffset + 'px', '--swipe-base': swipeDirection === 'right' ? '-50%' : '0%', '--swipe-duration': swipeAnimating ? '340ms' : '0ms' } as CSSProperties}>
           {swipePreview && swipeDirection === 'right' && <div className="page-slide">{renderPage(swipePreview)}</div>}
           <div className="page-slide">{renderPage(active)}</div>
           {swipePreview && swipeDirection === 'left' && <div className="page-slide">{renderPage(swipePreview)}</div>}
@@ -382,7 +382,7 @@ function RankPage({ kind, setKind, onOpen }: { kind: Kind; setKind: (kind: Kind)
 }
 
 function DetailModal({ work, inCollection, onClose, onToggle }: { work: Work; inCollection: boolean; onClose: () => void; onToggle: () => void }) {
-  return <div className="modal-backdrop" onClick={onClose}><section className="detail-sheet" onClick={(event)=>event.stopPropagation()}><button className="detail-close" onClick={onClose}><X size={18}/></button><div className="detail-backdrop"><SafeImage src={work.backdrop} fallbackSrc={work.poster} alt=""/><div/></div><div className="detail-body"><div className="detail-main"><SafeImage className="detail-poster" src={work.poster} alt=""/><div className="detail-heading"><span className="eyebrow">{work.kind.toUpperCase()} · {work.year}</span><h2>{work.title}</h2><span className="detail-rating"><Star size={14} fill="currentColor"/>{work.rating.toFixed(1)} <small>/ 10</small></span></div></div><div className="detail-tags"><span>{work.genre}</span><span>{work.duration}</span><span>Tout public</span></div><h3>Synopsis</h3><p className="detail-synopsis">{work.synopsis}</p><div className="detail-facts"><div><small>FORMAT</small><strong>{work.kind}</strong></div><div><small>ANNÉE</small><strong>{work.year}</strong></div><div><small>DURÉE</small><strong>{work.duration}</strong></div></div><button className={inCollection?'collection-action added':'collection-action'} onClick={onToggle}>{inCollection?<><Check size={17}/> Dans ma collection</>:<><Plus size={17}/> Ajouter à ma collection</>}</button></div></section></div>
+  return <div className="modal-backdrop" onClick={onClose}><section className="detail-sheet" onClick={(event)=>event.stopPropagation()}><button className="detail-close" onClick={onClose}><X size={18}/></button><div className="detail-backdrop"><SafeImage src={work.backdrop} fallbackSrc={work.poster} alt=""/><div/></div><div className="detail-body"><div className="detail-main"><SafeImage className="detail-poster" src={work.poster} fallbackSrc={work.backdrop} alt=""/><div className="detail-heading"><span className="eyebrow">{work.kind.toUpperCase()} · {work.year}</span><h2>{work.title}</h2><span className="detail-rating"><Star size={14} fill="currentColor"/>{work.rating.toFixed(1)} <small>/ 10</small></span></div></div><div className="detail-tags"><span>{work.genre}</span><span>{work.duration}</span><span>Tout public</span></div><h3>Synopsis</h3><p className="detail-synopsis">{work.synopsis}</p><div className="detail-facts"><div><small>FORMAT</small><strong>{work.kind}</strong></div><div><small>ANNÉE</small><strong>{work.year}</strong></div><div><small>DURÉE</small><strong>{work.duration}</strong></div></div><button className={inCollection?'collection-action added':'collection-action'} onClick={onToggle}>{inCollection?<><Check size={17}/> Dans ma collection</>:<><Plus size={17}/> Ajouter à ma collection</>}</button></div></section></div>
 }
 
 export default App
