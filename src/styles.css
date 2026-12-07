@@ -225,3 +225,36 @@ html::-webkit-scrollbar{
   width:0!important;
   height:0!important;
 }
+
+
+/* iPhone focus hardening: remove transformed page animation from the focused input path. */
+body:has(.search-field input:focus) .page-enter{
+  animation:none!important;
+  transform:none!important;
+}
+.search-field input,
+.search-field input:focus,
+.search-field input:active{
+  box-sizing:border-box!important;
+  min-height:46px;
+  font-size:17px!important;
+  line-height:22px!important;
+  -webkit-text-size-adjust:100%!important;
+  text-size-adjust:100%!important;
+  transform:none!important;
+}
+
+/* Hide both browser scrollbars and nested scroll indicators without disabling scrolling. */
+html,body,#root,.app-shell,.main-content,.page-track,.page-slide,.detail-sheet,
+.filter-row,.library-status-filters,.horizontal-posters,*{
+  scrollbar-width:none!important;
+  -ms-overflow-style:none!important;
+}
+*::-webkit-scrollbar,
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-thumb{
+  display:none!important;
+  width:0!important;
+  height:0!important;
+  background:transparent!important;
+}
