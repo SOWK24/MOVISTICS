@@ -11,6 +11,7 @@ export type CatalogItem = {
   poster: string
   backdrop: string
   synopsis: string
+  aliases?: string[]
 }
 
 type TmdbItem = {
@@ -32,6 +33,7 @@ type TmdbItem = {
 type AniListItem = {
   id: number
   title: { romaji?: string; english?: string; native?: string }
+  synonyms?: string[]
   startDate: { year?: number }
   format?: string
   episodes?: number
@@ -84,6 +86,7 @@ function mapAniList(item: AniListItem): CatalogItem {
     poster: item.coverImage?.extraLarge || item.coverImage?.large || '',
     backdrop: item.bannerImage || '',
     synopsis: (item.description || 'Aucun synopsis disponible.').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&#039;/g, "'").trim(),
+    aliases: [...new Set([item.title.romaji, item.title.english, item.title.native, ...(item.synonyms || [])].filter((value): value is string => Boolean(value && value.trim() && value.trim().toLocaleLowerCase() !== title.toLocaleLowerCase())).map((value) => value.trim()))],
   }
 }
 
@@ -106,7 +109,7 @@ async function searchAniList(query: string, signal: AbortSignal): Promise<Catalo
       query: `query ($search: String) {
         Page(page: 1, perPage: 20) {
           media(search: $search, type: ANIME, sort: SEARCH_MATCH) {
-            id title { romaji english native } startDate { year } format episodes duration
+            id title { romaji english native } synonyms startDate { year } format episodes duration
             averageScore genres description(asHtml: false)
             coverImage { extraLarge large } bannerImage
           }
