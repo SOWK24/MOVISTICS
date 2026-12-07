@@ -222,7 +222,7 @@ function App() {
     const dy = event.touches[0].clientY - touch.current.y
     if (Math.abs(dx) < 3 || Math.abs(dx) < Math.abs(dy) * 1.08) return
     const nextIndex = Math.max(0, Math.min(tabs.length - 1, activeIndex + (dx < 0 ? 1 : -1)))
-    if (nextIndex === activeIndex) { pageTrackRef.current?.style.setProperty('--swipe-offset', (dx * 0.18) + 'px'); return }
+    if (nextIndex === activeIndex) return
     const nextTab = tabs[nextIndex].id
     const side = dx < 0 ? 'left' : 'right'
     if (swipeDirection !== side || swipePreview !== nextTab) { setSwipeDirection(side); setSwipePreview(nextTab) }
