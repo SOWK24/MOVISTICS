@@ -228,7 +228,7 @@ export async function fetchSeriesGuide(title: string, year: number, signal: Abor
   if (!key) return null
   const normalized = (value: string) => value.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('fr-FR').replace(/[^a-z0-9]/g, '')
   const queries = [...new Set([title, ...aliases].map(value => value.trim()).filter(Boolean))]
-  const results: Array<{ id: number; name: string; first_air_date?: string }> = []
+  const results: Array<{ id: number; name: string; original_name?: string; first_air_date?: string }> = []
   for (const query of queries) {
     const params = new URLSearchParams({ api_key: key, language: 'fr-FR', query, first_air_date_year: year ? String(year) : '' })
     const response = await fetch(`https://api.themoviedb.org/3/search/tv?${params}`, { signal })
@@ -240,7 +240,7 @@ export async function fetchSeriesGuide(title: string, year: number, signal: Abor
     const exact = results.find(item => normalized(item.name) === normalized(title) || aliases.some(alias => normalized(item.name) === normalized(alias)))
     if (exact) break
   }
-  const match = results.find(item => normalized(item.name) === normalized(title) || aliases.some(alias => normalized(item.name) === normalized(alias)))
+  const match = results.find(item => [item.name, item.original_name].some(candidate => candidate && (normalized(candidate) === normalized(title) || aliases.some(alias => normalized(candidate) === normalized(alias)))))
     || results.sort((a,b) => Math.abs((Number((a.first_air_date || '').slice(0,4)) || year)-year)-Math.abs((Number((b.first_air_date || '').slice(0,4)) || year)-year))[0]
   if (!match) return null
   const detailResponse = await fetch(`https://api.themoviedb.org/3/tv/${match.id}?api_key=${key}&language=fr-FR`, { signal })
