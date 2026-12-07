@@ -82,23 +82,25 @@ function App() {
   const [collection, setCollection] = useState<number[]>(() => {
     try {
       const saved = window.localStorage.getItem('movistics:collection')
-      if (!saved) return [1, 2, 3, 4, 8]
+      if (!saved) return []
       const parsed: unknown = JSON.parse(saved)
       return Array.isArray(parsed)
-        ? parsed.filter((id): id is number => Number.isInteger(id))
-        : [1, 2, 3, 4, 8]
+        ? (JSON.stringify(parsed) === '[1,2,3,4,8]' ? [] : parsed.filter((id): id is number => Number.isInteger(id)))
+        : []
     } catch {
-      return [1, 2, 3, 4, 8]
+      return []
     }
   })
   const [selected, setSelected] = useState<Work | null>(null)
   const [toast, setToast] = useState('')
   const [watchStatuses, setWatchStatuses] = useState<Record<number, 'Terminé' | 'En cours'>>(() => {
     try { const saved = window.localStorage.getItem('movistics:watch-status'); if (saved) return JSON.parse(saved) as Record<number, 'Terminé' | 'En cours'> } catch { /* use initial demo statuses */ }
-    return Object.fromEntries(works.filter(work => work.status === 'Vu' || work.status === 'En cours').map(work => [work.id, work.status === 'Vu' ? 'Terminé' : 'En cours']))
+    return {}
   })
   const [watchlist, setWatchlist] = useState<number[]>(() => { try { const saved = window.localStorage.getItem('movistics:watchlist'); return saved ? JSON.parse(saved) as number[] : [] } catch { return [] } })
   const [episodeProgress, setEpisodeProgress] = useState<Record<number, number[]>>(() => { try { return JSON.parse(window.localStorage.getItem('movistics:episode-progress') || '{}') as Record<number, number[]> } catch { return {} } })
+  const [episodeRuntimes, setEpisodeRuntimes] = useState<Record<number, Record<number, number>>>(() => { try { return JSON.parse(window.localStorage.getItem('movistics:episode-runtimes') || '{}') as Record<number, Record<number, number>> } catch { return {} } })
+  const [rankOrders, setRankOrders] = useState<Record<string, number[]>>(() => { try { return JSON.parse(window.localStorage.getItem('movistics:rank-orders') || '{}') as Record<string, number[]> } catch { return {} } })
   const [rankFilter, setRankFilter] = useState<'Film' | 'Série' | 'Animé'>('Film')
   const touch = useRef<{ x: number; y: number } | null>(null)
   const pendingSwipe = useRef<Tab | null>(null)
@@ -124,6 +126,8 @@ function App() {
   useEffect(() => { try { window.localStorage.setItem('movistics:watch-status', JSON.stringify(watchStatuses)) } catch { /* optional persistence */ } }, [watchStatuses])
   useEffect(() => { try { window.localStorage.setItem('movistics:watchlist', JSON.stringify(watchlist)) } catch { /* optional persistence */ } }, [watchlist])
   useEffect(() => { try { window.localStorage.setItem('movistics:episode-progress', JSON.stringify(episodeProgress)) } catch { /* optional persistence */ } }, [episodeProgress])
+  useEffect(() => { try { window.localStorage.setItem('movistics:episode-runtimes', JSON.stringify(episodeRuntimes)) } catch { /* optional persistence */ } }, [episodeRuntimes])
+  useEffect(() => { try { window.localStorage.setItem('movistics:rank-orders', JSON.stringify(rankOrders)) } catch { /* optional persistence */ } }, [rankOrders])
 
   const changeTab = (next: Tab) => {
     const nextIndex = tabs.findIndex((tab) => tab.id === next)
@@ -185,10 +189,24 @@ function App() {
     setWatchlist(current => current.includes(work.id) ? current.filter(id => id !== work.id) : [...current, work.id])
     notify(watchlist.includes(work.id) ? 'Retiré de À découvrir' : 'Ajouté à À découvrir')
   }
-  const toggleEpisode = (workId: number, episodeId: number) => setEpisodeProgress(current => {
-    const currentIds = current[workId] || []
-    return { ...current, [workId]: currentIds.includes(episodeId) ? currentIds.filter(id => id !== episodeId) : [...currentIds, episodeId] }
-  })
+  const toggleEpisode = (workId: number, episodeId: number, runtime: number | null) => {
+    setEpisodeProgress(current => { const currentIds = current[workId] || []; return { ...current, [workId]: currentIds.includes(episodeId) ? currentIds.filter(id => id !== episodeId) : [...currentIds, episodeId] } })
+    if (runtime) setEpisodeRuntimes(current => ({ ...current, [workId]: { ...(current[workId] || {}), [episodeId]: runtime } }))
+  }
+  const setRankPosition = (kind: Kind, workId: number, position: number, ids: number[]) => {
+    const next = [...ids]; const from = next.indexOf(workId); if (from < 0) return
+    next.splice(from, 1); next.splice(Math.max(0, Math.min(next.length, position - 1)), 0, workId)
+    setRankOrders(current => ({ ...current, [kind]: next }))
+  }
+  const runtimeMinutes = (duration: string) => { const hours = duration.match(/(\\d+)\\s*h/i); const minutes = duration.match(/(\\d+)\\s*min/i) || duration.match(/h\\s*(\\d+)/i); return (hours ? Number(hours[1]) * 60 : 0) + (minutes ? Number(minutes[1]) : 0) }
+  const collectedMovies = myWorks.filter(work => work.kind === 'Film')
+  const collectedSeries = myWorks.filter(work => work.kind === 'Série' || work.kind === 'Animé')
+  const completedMovieIds = new Set(collectedMovies.filter(work => watchStatuses[work.id] === 'Terminé' || work.status === 'Vu').map(work => work.id))
+  const watchedEpisodeCount = myWorks.reduce((total, work) => total + (episodeProgress[work.id] || []).length, 0)
+  const totalWatchMinutes = myWorks.filter(work => completedMovieIds.has(work.id)).reduce((total, work) => total + runtimeMinutes(work.duration), 0) + myWorks.reduce((total, work) => total + (episodeProgress[work.id] || []).reduce((sum, id) => sum + (episodeRuntimes[work.id]?.[id] || 0), 0), 0)
+  const ratedWorks = myWorks.filter(work => Number.isFinite(work.rating) && work.rating > 0)
+  const averageRating = ratedWorks.length ? ratedWorks.reduce((total, work) => total + work.rating, 0) / ratedWorks.length : 0
+  const rankedCollection = myWorks.filter(work => work.kind === rankFilter).sort((a,b) => { const order = rankOrders[rankFilter] || []; const ai = order.indexOf(a.id), bi = order.indexOf(b.id); if (ai >= 0 || bi >= 0) return (ai < 0 ? 99999 : ai) - (bi < 0 ? 99999 : bi); return 0 })
 
   const onTouchStart = (event: TouchEvent<HTMLElement>) => {
     if (swipeAnimating || selected) return
@@ -245,8 +263,8 @@ function App() {
     if (tab === 'search') return <section className="page-section"><div className="page-heading-row"><div><h1>Explorer<span className="accent">.</span></h1><p className="muted">Trouve ta prochaine histoire.</p></div><button className="soft-icon"><ListFilter size={18}/></button></div><label className="search-field"><Search size={19}/><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Film, série, animé, genre..." autoComplete="off"/>{query && <button onClick={() => setQuery('')}><X size={16}/></button>}</label><div className="filter-row">{(['Tout', 'Film', 'Série', 'Animé'] as const).map((item) => <button key={item} className={filter === item ? 'filter-chip active' : 'filter-chip'} onClick={() => setFilter(item)}>{item}</button>)}</div><div className="results-caption">{filtered.length} ŒUVRES <span>· Catalogue connecté</span></div>{isSearching && <p className="search-feedback">Recherche dans les catalogues…</p>}{searchError && <p className="search-feedback search-feedback--error">{searchError}</p>}{!isSearching && query.trim().length >= 2 && filtered.length === 0 && !searchError && <p className="search-feedback">Aucun résultat. Essaie un autre titre.</p>}<div className="poster-grid">{filtered.map((work) => <Poster key={work.id} work={work} onClick={() => openWork(work)} />)}</div></section>
     if (tab === 'upcoming') return <UpcomingPage />
     if (tab === 'library') return <LibraryPage items={myWorks} wishlist={wishlistWorks} onOpen={openWork} onExplore={() => changeTab('search')} />
-    if (tab === 'stats') return <StatsPage />
-    return <RankPage kind={rankFilter} setKind={setRankFilter} onOpen={openWork} />
+    if (tab === 'stats') return <StatsPage movies={collectedMovies.length} series={collectedSeries.length} episodes={watchedEpisodeCount} average={averageRating} minutes={totalWatchMinutes} />
+    return <RankPage kind={rankFilter} setKind={setRankFilter} items={rankedCollection} onOpen={openWork} onSetPosition={setRankPosition} />
   }
 
   return (
