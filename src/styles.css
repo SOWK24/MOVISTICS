@@ -275,5 +275,6 @@ html,body,#root,.app-shell,.main-content,.page-track,.page-slide,.detail-sheet,
 .main-content>.page-track>.page-slide{
   flex:0 0 50%!important;
   width:50%!important;
-  max-width:50%!important;
+  min-width:50%!important;
+  max-width:none!important;
 }
