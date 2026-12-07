@@ -41,6 +41,12 @@ Ne jamais renseigner un Read Access Token TMDB dans cette variable. Une variable
 
 Les résultats trouvés peuvent être ajoutés à la collection. Les fiches récupérées et les identifiants de collection sont conservés localement sur l'appareil.
 
+## Synchronisation automatique des sorties
+
+Le workflow GitHub Actions `Refresh release calendar` actualise chaque jour `public/releases.json` avec les sorties à venir d'AniList et, si la clé est configurée, de TMDB. Il peut aussi être lancé manuellement depuis l'onglet Actions du dépôt.
+
+Pour activer les films et séries dans cette synchronisation planifiée, ajouter une Actions secret nommé `TMDB_API_KEY` dans les paramètres du dépôt GitHub. Sans ce secret, les sorties d'animés continuent d'être synchronisées. L'application fusionne le flux publié avec les données live disponibles à l'ouverture du calendrier.
+
 ## État actuel
 
 - Navigation entre Accueil, Explorer, Collection, Stats et Top
