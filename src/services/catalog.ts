@@ -19,6 +19,8 @@ type TmdbItem = {
   media_type?: 'movie' | 'tv' | 'person'
   title?: string
   name?: string
+  original_title?: string
+  original_name?: string
   release_date?: string
   first_air_date?: string
   overview?: string
@@ -133,20 +135,29 @@ export async function searchCatalog(query: string, kind: 'Tout' | CatalogKind, s
   return [...unique.values()]
 }
 
-export async function fetchArtwork(title: string, kind: CatalogKind, year: number, signal: AbortSignal): Promise<{ poster: string; backdrop: string; duration?: string } | null> {
-  const key = import.meta.env.VITE_TMDB_API_KEY
+export async function fetchArtwork(title: string, kind: CatalogKind, year: number, signal: AbortSignal, aliases: string[] = []): Promise<{ poster: string; backdrop: string; duration?: string } | null> {
+  const normalize = (value: string) => value.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('fr-FR').replace(/[^a-z0-9]/g, '')
+  const expectedTitles = new Set([title, ...aliases].map(normalize).filter(Boolean))
   if (kind === 'Animé') {
     const response = await fetch('https://graphql.anilist.co', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal,
-      body: JSON.stringify({ query: `query ($search: String) { Page(page: 1, perPage: 8) { media(search: $search, type: ANIME, sort: SEARCH_MATCH) { startDate { year } duration episodes coverImage { extraLarge large } bannerImage } } }`, variables: { search: title } }),
+      body: JSON.stringify({ query: `query ($search: String) { Page(page: 1, perPage: 12) { media(search: $search, type: ANIME, sort: SEARCH_MATCH) { title { romaji english native } synonyms startDate { year } duration episodes coverImage { extraLarge large } bannerImage } } }`, variables: { search: title } }),
     })
     if (!response.ok) return null
-    const data = await response.json() as { data?: { Page?: { media?: Array<{ startDate: { year?: number }; duration?: number; episodes?: number; coverImage?: { extraLarge?: string; large?: string }; bannerImage?: string }> } } }
+    const data = await response.json() as { data?: { Page?: { media?: Array<{ title: { romaji?: string; english?: string; native?: string }; synonyms?: string[]; startDate: { year?: number }; duration?: number; episodes?: number; coverImage?: { extraLarge?: string; large?: string }; bannerImage?: string }> } } }
     const items = data.data?.Page?.media || []
-    const item = items.sort((a,b) => Math.abs((a.startDate.year || year)-year)-Math.abs((b.startDate.year || year)-year))[0]
-    const poster = item?.coverImage?.extraLarge || item?.coverImage?.large || item?.bannerImage || ''
-    return poster ? { poster, backdrop: item?.bannerImage || poster, duration: item?.duration ? `${item.duration} min / épisode` : undefined } : null
+    const item = items.map(candidate => {
+      const names = [candidate.title.romaji, candidate.title.english, candidate.title.native, ...(candidate.synonyms || [])].filter((value): value is string => Boolean(value))
+      const exact = names.some(name => expectedTitles.has(normalize(name)))
+      const yearDistance = Math.abs((candidate.startDate.year || year) - year)
+      return { candidate, exact, yearDistance }
+    }).filter(result => result.exact).sort((left,right) => left.yearDistance-right.yearDistance)[0]?.candidate
+    if (!item) return null
+    const poster = item.coverImage?.extraLarge || item.coverImage?.large || ''
+    const backdrop = item.bannerImage || poster
+    return poster || backdrop ? { poster, backdrop, duration: item.duration ? `${item.duration} min / épisode` : undefined } : null
   }
+  const key = import.meta.env.VITE_TMDB_API_KEY
   if (!key) return null
   const params = new URLSearchParams({ api_key:key, language:'fr-FR', query:title, include_adult:'false', page:'1' })
   const response = await fetch(`https://api.themoviedb.org/3/search/multi?${params}`, { signal })
@@ -154,13 +165,14 @@ export async function fetchArtwork(title: string, kind: CatalogKind, year: numbe
   const data = await response.json() as { results?: Array<TmdbItem & { media_type?: 'movie'|'tv'|'person' }> }
   const expected = kind === 'Film' ? 'movie' : 'tv'
   const candidates = (data.results || []).filter(item => item.media_type === expected && (item.poster_path || item.backdrop_path))
-  const item = candidates.sort((a,b) => {
-    const ay = Number((a.release_date || a.first_air_date || '').slice(0,4)) || year
-    const by = Number((b.release_date || b.first_air_date || '').slice(0,4)) || year
-    return Math.abs(ay-year)-Math.abs(by-year)
-  })[0]
+  const item = candidates.map(candidate => {
+    const names = [candidate.title, candidate.name, candidate.original_title, candidate.original_name].filter((value): value is string => Boolean(value))
+    const exact = names.some(name => expectedTitles.has(normalize(name)))
+    const itemYear = Number((candidate.release_date || candidate.first_air_date || '').slice(0,4))
+    return { candidate, exact, yearDistance: itemYear && year ? Math.abs(itemYear-year) : 99 }
+  }).filter(result => result.exact).sort((left,right) => left.yearDistance-right.yearDistance)[0]?.candidate
   if (!item) return null
-  const poster = item.poster_path ? `${TMDB_IMAGE}/w500${item.poster_path}` : `${TMDB_IMAGE}/w500${item.backdrop_path}`
+  const poster = item.poster_path ? `${TMDB_IMAGE}/w500${item.poster_path}` : ''
   const backdrop = item.backdrop_path ? `${TMDB_IMAGE}/w1280${item.backdrop_path}` : poster
   const detailResponse = await fetch(`https://api.themoviedb.org/3/${expected}/${item.id}?api_key=${key}&language=fr-FR`, { signal })
   let duration: string | undefined
@@ -169,7 +181,7 @@ export async function fetchArtwork(title: string, kind: CatalogKind, year: numbe
     const runtime = detail.runtime || detail.episode_run_time?.[0]
     if (runtime) duration = expected === 'movie' ? `${Math.floor(runtime / 60)} h ${runtime % 60}` : `${runtime} min / épisode`
   }
-  return { poster, backdrop, duration }
+  return poster || backdrop ? { poster, backdrop, duration } : null
 }
 
 export type SeriesEpisode = {
@@ -235,9 +247,9 @@ export async function fetchSeriesGuide(title: string, year: number, signal: Abor
     if (!response.ok) continue
     const data = await response.json() as { results?: Array<{ id: number; name: string; first_air_date?: string; original_name?: string }> }
     for (const item of data.results || []) {
-      if (!results.some(existing => existing.id === item.id)) results.push({ id: item.id, name: item.name || item.original_name || '', first_air_date: item.first_air_date })
+      if (!results.some(existing => existing.id === item.id)) results.push({ id: item.id, name: item.name || item.original_name || '', original_name: item.original_name, first_air_date: item.first_air_date })
     }
-    const exact = results.find(item => normalized(item.name) === normalized(title) || aliases.some(alias => normalized(item.name) === normalized(alias)))
+    const exact = results.find(item => [item.name, item.original_name].some(candidate => candidate && (normalized(candidate) === normalized(title) || aliases.some(alias => normalized(candidate) === normalized(alias)))))
     if (exact) break
   }
   const match = results.find(item => [item.name, item.original_name].some(candidate => candidate && (normalized(candidate) === normalized(title) || aliases.some(alias => normalized(candidate) === normalized(alias)))))
