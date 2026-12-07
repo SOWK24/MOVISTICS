@@ -125,9 +125,15 @@ async function aniListReleases(signal: AbortSignal): Promise<ReleaseItem[]> {
 }
 
 export async function fetchUpcomingReleases(signal: AbortSignal): Promise<ReleaseItem[]> {
-  const results = await Promise.allSettled([tmdbReleases(signal), aniListReleases(signal)])
+  type PublishedFeed = { releases?: ReleaseItem[] }
+  const publishedFeed = fetch(`${import.meta.env.BASE_URL}releases.json`, { signal, cache: 'no-cache' })
+    .then(async (response) => response.ok ? await response.json() as PublishedFeed : { releases: [] })
+    .catch(() => ({ releases: [] as ReleaseItem[] }))
+  const results = await Promise.allSettled([publishedFeed, tmdbReleases(signal), aniListReleases(signal)])
   if (signal.aborted) return []
-  const available = results.flatMap((result) => result.status === 'fulfilled' ? result.value : [])
+  const available = results.flatMap((result) => result.status === 'fulfilled'
+    ? (Array.isArray(result.value) ? result.value : result.value.releases || [])
+    : [])
   if (available.length === 0 && results.every((result) => result.status === 'rejected')) {
     throw new Error('Impossible de récupérer les sorties pour le moment. Réessaie dans quelques instants.')
   }
