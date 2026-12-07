@@ -447,11 +447,55 @@ function StatsPage({ movies, series, episodes, average, minutes }: { movies: num
 
 function RankPage({ kind, setKind, items, onOpen, onSetPosition }: { kind: Kind; setKind: (kind: Kind) => void; items: Work[]; onOpen: (work: Work) => void; onSetPosition: (kind: Kind, workId: number, position: number, ids: number[]) => void }) {
   const ids = items.map(work => work.id)
-  return <section className="page-section"><div className="page-heading-row"><div><h1>Classements<span className="accent">.</span></h1><p className="muted">Classe uniquement les œuvres de ta collection.</p></div><Trophy className="heading-art" size={27}/></div><div className="rank-tabs">{(['Film','Série','Animé'] as const).map(item=><button key={item} className={kind===item?'rank-tab active':'rank-tab'} onClick={()=>setKind(item)}>{item==='Animé'?'Animés':item+'s'}</button>)}</div><div className="rank-feature"><span className="rank-crown"><Trophy size={18}/></span><div><h3>Mon classement · {kind === 'Animé' ? 'animés' : kind.toLowerCase() + 's'}</h3></div><span className="top-count">{items.length}<br/><b>œuvres</b></span></div>
-    {items.length ? <div className="rank-list">{items.map((work,index)=><div className="rank-row rank-row-editable" key={work.id}><span className={index===0?'rank-number first':'rank-number'}>{String(index+1).padStart(2,'0')}</span><button className="rank-open" onClick={()=>onOpen(work)}><SafeImage src={work.poster} alt=""/><span className="rank-info"><strong>{work.title}</strong><small>{work.year} · {work.genre}</small></span></button><label className="rank-position-control"><span>Position</span><select aria-label={'Position de ' + work.title} value={index+1} onChange={event=>onSetPosition(kind,work.id,Number(event.target.value),ids)}>{items.map((_,position)=><option key={position} value={position+1}>{position+1}</option>)}</select></label></div>)}</div> : <div className="empty-state"><Trophy size={30}/><strong>Aucune œuvre à classer</strong><p>Ajoute des films, séries ou animés à ta collection pour créer ton classement personnel.</p></div>}
+  const [draggingId, setDraggingId] = useState<number | null>(null)
+  const [dropIndex, setDropIndex] = useState<number | null>(null)
+  const holdTimer = useRef<number | null>(null)
+  const pointerId = useRef<number | null>(null)
+  const didDrag = useRef(false)
+  const clearHold = () => { if (holdTimer.current !== null) window.clearTimeout(holdTimer.current); holdTimer.current = null }
+  const finishDrag = () => {
+    clearHold()
+    if (draggingId !== null && dropIndex !== null) {
+      const currentIndex = ids.indexOf(draggingId)
+      if (currentIndex !== dropIndex) onSetPosition(kind, draggingId, dropIndex + 1, ids)
+    }
+    setDraggingId(null)
+    setDropIndex(null)
+    pointerId.current = null
+  }
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>, workId: number, index: number) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return
+    pointerId.current = event.pointerId
+    didDrag.current = false
+    const row = event.currentTarget
+    holdTimer.current = window.setTimeout(() => {
+      setDraggingId(workId)
+      setDropIndex(index)
+      didDrag.current = true
+      try { row.setPointerCapture(event.pointerId) } catch { /* pointer capture is optional */ }
+    }, 320)
+  }
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (pointerId.current !== event.pointerId) return
+    if (draggingId === null) return
+    const rows = [...document.querySelectorAll<HTMLElement>('.rank-row[data-rank-id]')]
+    const y = event.clientY
+    let next = rows.findIndex(row => { const rect = row.getBoundingClientRect(); return y < rect.top + rect.height / 2 })
+    if (next < 0) next = Math.max(0, rows.length - 1)
+    setDropIndex(next)
+  }
+  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (pointerId.current !== event.pointerId) return
+    finishDrag()
+  }
+  const handlePointerCancel = () => { clearHold(); setDraggingId(null); setDropIndex(null); pointerId.current = null }
+  return <section className="page-section"><div className="page-heading-row"><div><h1>Classements<span className="accent">.</span></h1><p className="muted">Maintiens une œuvre pour la déplacer dans ton classement.</p></div><Trophy className="heading-art" size={27}/></div><div className="rank-tabs">{(['Film','Série','Animé'] as const).map(item=><button key={item} className={kind===item?'rank-tab active':'rank-tab'} onClick={()=>setKind(item)}>{item==='Animé'?'Animés':item+'s'}</button>)}</div><div className="rank-feature"><span className="rank-crown"><Trophy size={18}/></span><div><h3>Mon classement · {kind === 'Animé' ? 'animés' : kind.toLowerCase() + 's'}</h3></div><span className="top-count">{items.length}<br/><b>œuvres</b></span></div>
+    {items.length ? <div className="rank-list">{items.map((work,index)=><div className={draggingId===work.id?'rank-row rank-row-editable rank-row-dragging':'rank-row rank-row-editable'} data-rank-id={work.id} key={work.id} onPointerDown={event=>handlePointerDown(event,work.id,index)} onPointerMove={handlePointerMove} onPointerUp={handlePointerUp} onPointerCancel={handlePointerCancel} onLostPointerCapture={()=>{ if(draggingId!==null) finishDrag() }}>
+      {dropIndex===index && draggingId!==null && draggingId!==work.id && <span className="rank-drop-marker" aria-hidden="true"/>}
+      <span className={index===0?'rank-number first':'rank-number'}>{String(index+1).padStart(2,'0')}</span><button className="rank-open" onClick={()=>{ if(!didDrag.current) onOpen(work) }}><SafeImage src={work.poster} alt=""/><span className="rank-info"><strong>{work.title}</strong><small>{work.year} · {work.genre}</small></span></button><span className="rank-drag-grip" aria-hidden="true"><i/><i/><i/></span>
+    </div>)}</div> : <div className="empty-state"><Trophy size={30}/><strong>Aucune œuvre à classer</strong><p>Ajoute des films, séries ou animés à ta collection pour créer ton classement personnel.</p></div>}
   </section>
 }
-
 function SeriesTracker({ work, status, watchedEpisodes, onToggleEpisode }: { work: Work; status?: 'Terminé' | 'En cours'; watchedEpisodes: number[]; onToggleEpisode: (episodeIds: number[], runtimes: Record<number, number>, throughEpisodeId?: number) => void }) {
   const [guide, setGuide] = useState<SeriesGuide | null>(null)
   const [loading, setLoading] = useState(true)
