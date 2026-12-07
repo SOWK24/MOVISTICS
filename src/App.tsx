@@ -1,9 +1,9 @@
 import { useMemo, useRef, useState } from 'react'
+import type { TouchEvent } from 'react'
 import {
-  Activity, ArrowDownRight, ArrowLeft, ArrowRight, Bookmark, Check, ChevronRight,
-  Clapperboard, Clock3, Film, Flame, Grid2X2, Heart, Home, Library, ListFilter,
-  MoreHorizontal, Play, Plus, Search, Settings2, Sparkles, Star, Trophy, Tv, UserRound,
-  X, BarChart3, CalendarDays, Eye, Layers3,
+  Activity, ArrowDownRight, ArrowRight, BarChart3, CalendarDays, Check,
+  ChevronRight, Clock3, Eye, Film, Flame, Layers3, Library, ListFilter,
+  Play, Plus, Search, Sparkles, Star, Trophy, Tv, X,
 } from 'lucide-react'
 
 type Kind = 'Film' | 'Série' | 'Animé'
@@ -90,13 +90,13 @@ function App() {
     notify(collection.includes(work.id) ? 'Retiré de ta collection' : 'Ajouté à ta collection')
   }
 
-  const onTouchStart = (event: React.TouchEvent<HTMLElement>) => {
+  const onTouchStart = (event: TouchEvent<HTMLElement>) => {
     const target = event.target as HTMLElement
     if (target.closest('button, input, textarea, a, [data-no-swipe]')) return
     const point = event.touches[0]
     touch.current = { x: point.clientX, y: point.clientY }
   }
-  const onTouchEnd = (event: React.TouchEvent<HTMLElement>) => {
+  const onTouchEnd = (event: TouchEvent<HTMLElement>) => {
     if (!touch.current) return
     const dx = event.changedTouches[0].clientX - touch.current.x
     const dy = event.changedTouches[0].clientY - touch.current.y
