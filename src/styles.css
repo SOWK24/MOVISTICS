@@ -411,3 +411,6 @@ html,body,#root,.app-shell,.main-content,.page-track,.page-slide,.detail-sheet,
 .explore-section-heading h3{font:600 19px 'Space Grotesk';letter-spacing:-.4px;margin-top:5px}
 .explore-live{font-size:8px;color:#9c8b73;white-space:nowrap}
 .explore-discovery .horizontal-posters{padding-top:13px}
+
+/* Long-press ranking rows must keep receiving pointer movement while dragging. */
+.rank-row-editable{touch-action:none}
