@@ -132,10 +132,15 @@ function App() {
     return () => { window.clearTimeout(timeout); controller.abort() }
   }, [query, filter])
 
-  const filtered = useMemo(() => [...works, ...remoteResults].filter((work) => {
-    const matchesQuery = work.title.toLowerCase().includes(query.toLowerCase()) || work.genre.toLowerCase().includes(query.toLowerCase())
-    return matchesQuery && (filter === 'Tout' || work.kind === filter)
-  }), [query, filter])
+  const filtered = useMemo(() => {
+    const normalizedQuery = query.trim().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('fr-FR')
+    const matchesText = (value: string) => value.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('fr-FR').includes(normalizedQuery)
+    const localMatches = works.filter((work) => normalizedQuery.length === 0 || matchesText(work.title) || matchesText(work.genre))
+    const merged = new Map<number, CatalogItem | Work>()
+    localMatches.forEach((work) => merged.set(work.id, work))
+    remoteResults.forEach((work) => merged.set(work.id, work))
+    return [...merged.values()].filter((work) => filter === 'Tout' || work.kind === filter)
+  }, [query, filter, remoteResults])
 
   const allWorks = [...works, ...Object.values(catalogCache)]
   const myWorks = allWorks.filter((work) => collection.includes(work.id))
