@@ -48,7 +48,7 @@ type Tab = typeof tabs[number]['id']
 function SafeImage({ src, alt = '', ...props }: ImgHTMLAttributes<HTMLImageElement>) {
   const [failed, setFailed] = useState(false)
   const fallback = `${import.meta.env.BASE_URL}poster-fallback.svg`
-  return <SafeImage {...props} src={!failed && src ? src : fallback} alt={alt} onError={() => setFailed(true)} />
+  return <img {...props} src={!failed && src ? src : fallback} alt={alt} onError={() => setFailed(true)} />
 }
 
 function Poster({ work, onClick, compact = false }: { work: Work; onClick: () => void; compact?: boolean }) {
@@ -341,7 +341,7 @@ function LibraryPage({ items, onOpen, onExplore }: { items: Work[]; onOpen: (wor
 }
 
 function StatsPage() {
-  return <section className="page-section"><div className="eyebrow"><span className="eyebrow-line"/> TON ANNÉE EN IMAGES</div><div className="page-heading-row"><div><h1>Statistiques<span className="accent">.</span></h1><p className="muted">Chaque minute raconte une histoire.</p></div><button className="period-button"><CalendarDays size={15}/> 2026 <ChevronRight size={14}/></button></div><div className="stats-feature"><div><span className="stats-label">TEMPS DE VISIONNAGE TOTAL</span><strong>248<span>h</span> 36<span>min</span></strong><p><span className="positive">+12,8%</span> par rapport à la période précédente</p></div><div className="stats-graphic"><div className="graphic-ring"><span>68<small>%</small></span></div></div></div><div className="stats-grid"><div className="metric-card"><Film size={17}/><strong>42</strong><span>Films regardés</span></div><div className="metric-card"><Tv size={17}/><strong>18</strong><span>Séries suivies</span></div><div className="metric-card"><Layers3 size={17}/><strong>386</strong><span>Épisodes vus</span></div><div className="metric-card"><Star size={17}/><strong>8,4</strong><span>Note moyenne</span></div></div><p className="demo-note">Données de démonstration — les statistiques seront calculées à partir de tes visionnages réels.</p></section>
+  return <section className="page-section"><div className="page-heading-row"><div><h1>Statistiques<span className="accent">.</span></h1></div><button className="period-button"><CalendarDays size={15}/> 2026 <ChevronRight size={14}/></button></div><div className="stats-feature"><div><span className="stats-label">TEMPS DE VISIONNAGE TOTAL</span><strong>248<span>h</span> 36<span>min</span></strong><p><span className="positive">+12,8%</span> par rapport à la période précédente</p></div><div className="stats-graphic"><div className="graphic-ring"><span>68<small>%</small></span></div></div></div><div className="stats-grid"><div className="metric-card"><Film size={17}/><strong>42</strong><span>Films regardés</span></div><div className="metric-card"><Tv size={17}/><strong>18</strong><span>Séries suivies</span></div><div className="metric-card"><Layers3 size={17}/><strong>386</strong><span>Épisodes vus</span></div><div className="metric-card"><Star size={17}/><strong>8,4</strong><span>Note moyenne</span></div></div></section>
 }
 
 function RankPage({ kind, setKind, onOpen }: { kind: Kind; setKind: (kind: Kind) => void; onOpen: (work: Work) => void }) {
