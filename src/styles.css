@@ -325,3 +325,59 @@ html,body,#root,.app-shell,.main-content,.page-track,.page-slide,.detail-sheet,
   background:#d8aa67;
 }
 .rank-row-dragging .rank-drag-grip{opacity:1}
+
+
+/* Ranking banner: clear title and legible work count. */
+.rank-feature{
+  min-height:82px;
+  padding:15px 16px;
+  gap:14px;
+}
+.rank-feature>div{min-width:0;flex:1}
+.rank-feature h3{
+  margin:0;
+  font:600 16px 'Space Grotesk',sans-serif;
+  letter-spacing:.1px;
+  line-height:1.25;
+}
+.top-count{
+  min-width:68px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1px;
+  text-align:center;
+  color:#d6b47e;
+  font-size:10px;
+  line-height:1.2;
+  letter-spacing:.4px;
+}
+.top-count b{
+  font:600 23px/1 'Space Grotesk',sans-serif;
+  letter-spacing:0;
+  order:-1;
+}
+.poster-quick-complete{
+  position:absolute;
+  z-index:3;
+  top:6px;
+  right:6px;
+  width:27px;
+  height:27px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.55);
+  color:#fff;
+  background:rgba(12,13,16,.48);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+  box-shadow:0 2px 8px rgba(0,0,0,.24);
+}
+.poster-quick-complete.is-complete{
+  color:#fff;
+  background:#73987c;
+  border-color:#a6c5a9;
+}
+.poster-card[role="button"]{cursor:pointer}
