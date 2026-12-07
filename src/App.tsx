@@ -304,7 +304,8 @@ function App() {
     artworkController.current?.abort()
     const controller = new AbortController()
     artworkController.current = controller
-    if (work.poster && work.backdrop) return\n    fetchArtwork(work.title, work.kind, work.year, controller.signal, work.aliases).then(artwork => {
+    if (work.poster && work.backdrop) return
+    fetchArtwork(work.title, work.kind, work.year, controller.signal, work.aliases).then(artwork => {
       if (!artwork || controller.signal.aborted) return
       setSelected(current => current?.id === work.id ? { ...current, poster: artwork.poster || current.poster, backdrop: artwork.backdrop || artwork.poster || current.poster, duration: artwork.duration || current.duration } : current)
       setCatalogCache(current => ({ ...current, [work.id]: { ...(current[work.id] || work), ...artwork } }))
