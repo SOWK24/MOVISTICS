@@ -1,8 +1,8 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { TouchEvent } from 'react'
 import {
   Activity, ArrowDownRight, ArrowRight, BarChart3, CalendarDays, Check,
-  ChevronRight, Clock3, Eye, Film, Flame, Layers3, Library, ListFilter,
+  ChevronRight, Clock3, Eye, Film, Flame, Home, Layers3, Library, ListFilter,
   Play, Plus, Search, Sparkles, Star, Trophy, Tv, X,
 } from 'lucide-react'
 
@@ -59,13 +59,32 @@ function App() {
   const [active, setActive] = useState<Tab>('home')
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<'Tout' | Kind>('Tout')
-  const [collection, setCollection] = useState<number[]>([1, 2, 3, 4, 8])
+  const [collection, setCollection] = useState<number[]>(() => {
+    try {
+      const saved = window.localStorage.getItem('movistics:collection')
+      if (!saved) return [1, 2, 3, 4, 8]
+      const parsed: unknown = JSON.parse(saved)
+      return Array.isArray(parsed)
+        ? parsed.filter((id): id is number => Number.isInteger(id) && works.some((work) => work.id === id))
+        : [1, 2, 3, 4, 8]
+    } catch {
+      return [1, 2, 3, 4, 8]
+    }
+  })
   const [selected, setSelected] = useState<Work | null>(null)
   const [toast, setToast] = useState('')
   const [rankFilter, setRankFilter] = useState<'Film' | 'Série' | 'Animé'>('Film')
   const [direction, setDirection] = useState(1)
   const touch = useRef<{ x: number; y: number } | null>(null)
   const activeIndex = tabs.findIndex((tab) => tab.id === active)
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('movistics:collection', JSON.stringify(collection))
+    } catch {
+      // The app remains usable when browser storage is unavailable.
+    }
+  }, [collection])
 
   const changeTab = (next: Tab) => {
     const nextIndex = tabs.findIndex((tab) => tab.id === next)
