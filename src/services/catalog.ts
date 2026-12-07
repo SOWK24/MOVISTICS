@@ -133,19 +133,19 @@ export async function searchCatalog(query: string, kind: 'Tout' | CatalogKind, s
   return [...unique.values()]
 }
 
-export async function fetchArtwork(title: string, kind: CatalogKind, year: number, signal: AbortSignal): Promise<{ poster: string; backdrop: string } | null> {
+export async function fetchArtwork(title: string, kind: CatalogKind, year: number, signal: AbortSignal): Promise<{ poster: string; backdrop: string; duration?: string } | null> {
   const key = import.meta.env.VITE_TMDB_API_KEY
   if (kind === 'Animé') {
     const response = await fetch('https://graphql.anilist.co', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal,
-      body: JSON.stringify({ query: `query ($search: String) { Page(page: 1, perPage: 8) { media(search: $search, type: ANIME, sort: SEARCH_MATCH) { startDate { year } coverImage { extraLarge large } bannerImage } } }`, variables: { search: title } }),
+      body: JSON.stringify({ query: `query ($search: String) { Page(page: 1, perPage: 8) { media(search: $search, type: ANIME, sort: SEARCH_MATCH) { startDate { year } duration episodes coverImage { extraLarge large } bannerImage } } }`, variables: { search: title } }),
     })
     if (!response.ok) return null
-    const data = await response.json() as { data?: { Page?: { media?: Array<{ startDate: { year?: number }; coverImage?: { extraLarge?: string; large?: string }; bannerImage?: string }> } } }
+    const data = await response.json() as { data?: { Page?: { media?: Array<{ startDate: { year?: number }; duration?: number; episodes?: number; coverImage?: { extraLarge?: string; large?: string }; bannerImage?: string }> } } }
     const items = data.data?.Page?.media || []
     const item = items.sort((a,b) => Math.abs((a.startDate.year || year)-year)-Math.abs((b.startDate.year || year)-year))[0]
     const poster = item?.coverImage?.extraLarge || item?.coverImage?.large || item?.bannerImage || ''
-    return poster ? { poster, backdrop: item?.bannerImage || poster } : null
+    return poster ? { poster, backdrop: item?.bannerImage || poster, duration: item?.duration ? `${item.duration} min / épisode` : undefined } : null
   }
   if (!key) return null
   const params = new URLSearchParams({ api_key:key, language:'fr-FR', query:title, include_adult:'false', page:'1' })
@@ -162,7 +162,14 @@ export async function fetchArtwork(title: string, kind: CatalogKind, year: numbe
   if (!item) return null
   const poster = item.poster_path ? `${TMDB_IMAGE}/w500${item.poster_path}` : `${TMDB_IMAGE}/w500${item.backdrop_path}`
   const backdrop = item.backdrop_path ? `${TMDB_IMAGE}/w1280${item.backdrop_path}` : poster
-  return { poster, backdrop }
+  const detailResponse = await fetch(`https://api.themoviedb.org/3/${expected}/${item.id}?api_key=${key}&language=fr-FR`, { signal })
+  let duration: string | undefined
+  if (detailResponse.ok) {
+    const detail = await detailResponse.json() as { runtime?: number; episode_run_time?: number[] }
+    const runtime = detail.runtime || detail.episode_run_time?.[0]
+    if (runtime) duration = expected === 'movie' ? `${Math.floor(runtime / 60)} h ${runtime % 60}` : `${runtime} min / épisode`
+  }
+  return { poster, backdrop, duration }
 }
 
 export type SeriesEpisode = {
