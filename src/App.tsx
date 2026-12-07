@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { TouchEvent, TransitionEvent, CSSProperties, ImgHTMLAttributes } from 'react'
+import type { TouchEvent, TransitionEvent, PointerEvent as ReactPointerEvent, CSSProperties, ImgHTMLAttributes } from 'react'
 import { fetchArtwork, fetchSeriesGuide, searchCatalog, type CatalogItem, type SeriesGuide } from './services/catalog'
 import { fetchUpcomingReleases, type ReleaseItem } from './services/releases'
 import {
@@ -463,7 +463,7 @@ function RankPage({ kind, setKind, items, onOpen, onSetPosition }: { kind: Kind;
     setDropIndex(null)
     pointerId.current = null
   }
-  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>, workId: number, index: number) => {
+  const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>, workId: number, index: number) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return
     pointerId.current = event.pointerId
     didDrag.current = false
