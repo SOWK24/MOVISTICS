@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { TouchEvent, TransitionEvent, CSSProperties, ImgHTMLAttributes } from 'react'
-import { fetchArtwork, searchCatalog, type CatalogItem } from './services/catalog'
+import { fetchArtwork, fetchSeriesGuide, searchCatalog, type CatalogItem, type SeriesGuide } from './services/catalog'
 import { fetchUpcomingReleases, type ReleaseItem } from './services/releases'
 import {
   Activity, ArrowDownRight, ArrowRight, BarChart3, CalendarDays, Check,
   ChevronRight, Clock3, Eye, Film, Flame, Home, Layers3, Library, ListFilter,
-  Play, Plus, Search, Star, Trophy, Tv, X,
+  Play, Plus, Search, Star, Trophy, Tv, X, BookmarkPlus, CheckCircle2, Clock3 as ClockIcon, ChevronDown,
 } from 'lucide-react'
 
 type Kind = 'Film' | 'Série' | 'Animé'
@@ -21,7 +21,7 @@ type Work = {
   backdrop: string
   synopsis: string
   aliases?: string[]
-  status?: 'Vu' | 'En cours' | 'À voir'
+  status?: 'Vu' | 'En cours' | 'À voir' | 'Terminé'
 }
 
 const works: Work[] = [
@@ -59,7 +59,8 @@ function Poster({ work, onClick, compact = false }: { work: Work; onClick: () =>
       <div className="poster-image-wrap">
         <SafeImage src={work.poster} fallbackSrc={work.backdrop} alt={`Affiche de ${work.title}`} loading="lazy" />
         <span className="poster-rating"><Star size={11} fill="currentColor" /> {work.rating.toFixed(1)}</span>
-        {work.status === 'Vu' && <span className="poster-seen"><Check size={11} /></span>}
+        {(work.status === 'Vu' || work.status === 'Terminé') && <span className="poster-seen" title="Terminé"><Check size={11} /></span>}
+        {work.status === 'En cours' && <span className="poster-watching" title="En cours"><Play size={9} fill="currentColor" /></span>}
       </div>
       <span className="poster-title">{work.title}</span>
       <span className="poster-meta">{work.year} <i /> {work.kind}</span>
@@ -92,6 +93,12 @@ function App() {
   })
   const [selected, setSelected] = useState<Work | null>(null)
   const [toast, setToast] = useState('')
+  const [watchStatuses, setWatchStatuses] = useState<Record<number, 'Terminé' | 'En cours'>>(() => {
+    try { const saved = window.localStorage.getItem('movistics:watch-status'); if (saved) return JSON.parse(saved) as Record<number, 'Terminé' | 'En cours'> } catch { /* use initial demo statuses */ }
+    return Object.fromEntries(works.filter(work => work.status === 'Vu' || work.status === 'En cours').map(work => [work.id, work.status === 'Vu' ? 'Terminé' : 'En cours']))
+  })
+  const [watchlist, setWatchlist] = useState<number[]>(() => { try { const saved = window.localStorage.getItem('movistics:watchlist'); return saved ? JSON.parse(saved) as number[] : [] } catch { return [] } })
+  const [episodeProgress, setEpisodeProgress] = useState<Record<number, number[]>>(() => { try { return JSON.parse(window.localStorage.getItem('movistics:episode-progress') || '{}') as Record<number, number[]> } catch { return {} } })
   const [rankFilter, setRankFilter] = useState<'Film' | 'Série' | 'Animé'>('Film')
   const touch = useRef<{ x: number; y: number } | null>(null)
   const pendingSwipe = useRef<Tab | null>(null)
@@ -111,12 +118,12 @@ function App() {
   }, [catalogCache])
 
   useEffect(() => {
-    try {
-      window.localStorage.setItem('movistics:collection', JSON.stringify(collection))
-    } catch {
-      // The app remains usable when browser storage is unavailable.
-    }
+    try { window.localStorage.setItem('movistics:collection', JSON.stringify(collection)) } catch { /* optional persistence */ }
   }, [collection])
+
+  useEffect(() => { try { window.localStorage.setItem('movistics:watch-status', JSON.stringify(watchStatuses)) } catch { /* optional persistence */ } }, [watchStatuses])
+  useEffect(() => { try { window.localStorage.setItem('movistics:watchlist', JSON.stringify(watchlist)) } catch { /* optional persistence */ } }, [watchlist])
+  useEffect(() => { try { window.localStorage.setItem('movistics:episode-progress', JSON.stringify(episodeProgress)) } catch { /* optional persistence */ } }, [episodeProgress])
 
   const changeTab = (next: Tab) => {
     const nextIndex = tabs.findIndex((tab) => tab.id === next)
@@ -160,8 +167,9 @@ function App() {
     return [...merged.values()].filter((work) => filter === 'Tout' || work.kind === filter)
   }, [query, filter, remoteResults])
 
-  const allWorks = [...works, ...Object.values(catalogCache)]
+  const allWorks = [...works, ...Object.values(catalogCache)].map(work => ({ ...work, status: watchStatuses[work.id] || (work.status === 'Vu' ? 'Terminé' : work.status === 'En cours' ? 'En cours' : undefined) }))
   const myWorks = allWorks.filter((work) => collection.includes(work.id))
+  const wishlistWorks = allWorks.filter(work => watchlist.includes(work.id))
   const notify = (message: string) => {
     setToast(message)
     window.setTimeout(() => setToast(''), 2200)
@@ -171,6 +179,21 @@ function App() {
     setCollection((current) => current.includes(work.id) ? current.filter((id) => id !== work.id) : [...current, work.id])
     notify(collection.includes(work.id) ? 'Retiré de ta collection' : 'Ajouté à ta collection')
   }
+  const setWorkStatus = (work: Work, status: 'Terminé' | 'En cours') => {
+    if (!works.some(item => item.id === work.id)) setCatalogCache(current => ({ ...current, [work.id]: work }))
+    setCollection(current => current.includes(work.id) ? current : [...current, work.id])
+    setWatchStatuses(current => ({ ...current, [work.id]: status }))
+    notify(status === 'Terminé' ? 'Œuvre marquée comme terminée' : 'Suivi démarré')
+  }
+  const toggleWatchlist = (work: Work) => {
+    if (!works.some(item => item.id === work.id)) setCatalogCache(current => ({ ...current, [work.id]: work }))
+    setWatchlist(current => current.includes(work.id) ? current.filter(id => id !== work.id) : [...current, work.id])
+    notify(watchlist.includes(work.id) ? 'Retiré de À découvrir' : 'Ajouté à À découvrir')
+  }
+  const toggleEpisode = (workId: number, episodeId: number) => setEpisodeProgress(current => {
+    const currentIds = current[workId] || []
+    return { ...current, [workId]: currentIds.includes(episodeId) ? currentIds.filter(id => id !== episodeId) : [...currentIds, episodeId] }
+  })
 
   const onTouchStart = (event: TouchEvent<HTMLElement>) => {
     if (swipeAnimating || selected) return
@@ -226,7 +249,7 @@ function App() {
     if (tab === 'home') return <HomePage onOpen={openWork} onExplore={() => changeTab('search')} onLibrary={() => changeTab('library')} />
     if (tab === 'search') return <section className="page-section"><div className="page-heading-row"><div><h1>Explorer<span className="accent">.</span></h1><p className="muted">Trouve ta prochaine histoire.</p></div><button className="soft-icon"><ListFilter size={18}/></button></div><label className="search-field"><Search size={19}/><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Film, série, animé, genre..." autoComplete="off"/>{query && <button onClick={() => setQuery('')}><X size={16}/></button>}</label><div className="filter-row">{(['Tout', 'Film', 'Série', 'Animé'] as const).map((item) => <button key={item} className={filter === item ? 'filter-chip active' : 'filter-chip'} onClick={() => setFilter(item)}>{item}</button>)}</div><div className="results-caption">{filtered.length} ŒUVRES <span>· Catalogue connecté</span></div>{isSearching && <p className="search-feedback">Recherche dans les catalogues…</p>}{searchError && <p className="search-feedback search-feedback--error">{searchError}</p>}{!isSearching && query.trim().length >= 2 && filtered.length === 0 && !searchError && <p className="search-feedback">Aucun résultat. Essaie un autre titre.</p>}<div className="poster-grid">{filtered.map((work) => <Poster key={work.id} work={work} onClick={() => openWork(work)} />)}</div></section>
     if (tab === 'upcoming') return <UpcomingPage />
-    if (tab === 'library') return <LibraryPage items={myWorks} onOpen={openWork} onExplore={() => changeTab('search')} />
+    if (tab === 'library') return <LibraryPage items={myWorks} wishlist={wishlistWorks} onOpen={openWork} onExplore={() => changeTab('search')} />
     if (tab === 'stats') return <StatsPage />
     return <RankPage kind={rankFilter} setKind={setRankFilter} onOpen={openWork} />
   }
@@ -262,7 +285,7 @@ function App() {
         ))}
       </nav>}
 
-      {selected && <DetailModal work={selected} inCollection={collection.includes(selected.id)} onClose={() => setSelected(null)} onToggle={() => toggleCollection(selected)} />}
+      {selected && <DetailModal work={selected} status={watchStatuses[selected.id] || (selected.status === 'Vu' ? 'Terminé' : selected.status === 'En cours' ? 'En cours' : undefined)} inWishlist={watchlist.includes(selected.id)} watchedEpisodes={episodeProgress[selected.id] || []} onClose={() => setSelected(null)} onSetStatus={(status) => setWorkStatus(selected, status)} onToggleWishlist={() => toggleWatchlist(selected)} onToggleEpisode={(episodeId) => toggleEpisode(selected.id, episodeId)} />}
       {toast && <div className="toast"><Check size={15}/>{toast}</div>}
     </div>
   )
@@ -362,10 +385,22 @@ function UpcomingPage() {
   )
 }
 
-function LibraryPage({ items, onOpen, onExplore }: { items: Work[]; onOpen: (work: Work) => void; onExplore: () => void }) {
+function LibraryPage({ items, wishlist, onOpen, onExplore }: { items: Work[]; wishlist: Work[]; onOpen: (work: Work) => void; onExplore: () => void }) {
+  const [view, setView] = useState<'collection' | 'wishlist'>('collection')
   const [kind, setKind] = useState<'Tout' | Kind>('Tout')
-  const shown = items.filter((work) => kind === 'Tout' || work.kind === kind)
-  return <section className="page-section"><div className="page-heading-row"><div><h1>Ma collection<span className="accent">.</span></h1><p className="muted">{items.length} œuvres enregistrées</p></div><button className="soft-icon" onClick={onExplore}><Plus size={19}/></button></div><div className="library-summary"><div><strong>{items.filter(w=>w.status==='Vu').length}</strong><span>Terminées</span></div><div><strong>{items.filter(w=>w.status==='En cours').length}</strong><span>En cours</span></div><div><strong>{items.filter(w=>w.status==='À voir').length}</strong><span>À découvrir</span></div></div><div className="filter-row">{(['Tout','Film','Série','Animé'] as const).map((item)=><button key={item} className={kind===item?'filter-chip active':'filter-chip'} onClick={()=>setKind(item)}>{item}</button>)}</div>{shown.length ? <div className="poster-grid">{shown.map((work)=><Poster key={work.id} work={work} onClick={()=>onOpen(work)}/>)}</div> : <div className="empty-state"><Library size={30}/><strong>Ta collection est vide</strong><p>Ajoute tes premières œuvres depuis l'exploration.</p><button className="primary-button" onClick={onExplore}>Explorer le catalogue</button></div>}</section>
+  const [statusFilter, setStatusFilter] = useState<'Tout' | 'Terminé' | 'En cours'>('Tout')
+  const source = view === 'collection' ? items : wishlist
+  const shown = source.filter(work => (kind === 'Tout' || work.kind === kind) && (view === 'wishlist' || statusFilter === 'Tout' || work.status === statusFilter))
+  const completed = items.filter(work => work.status === 'Terminé' || work.status === 'Vu').length
+  const watching = items.filter(work => work.status === 'En cours').length
+  return <section className="page-section library-page">
+    <div className="page-heading-row"><div><h1>Ma collection<span className="accent">.</span></h1><p className="muted">{view === 'collection' ? items.length + ' œuvres suivies' : wishlist.length + ' œuvres à découvrir'}</p></div><button className="soft-icon" onClick={onExplore} aria-label="Explorer le catalogue"><Plus size={19}/></button></div>
+    <div className="library-views"><button className={view === 'collection' ? 'library-view active' : 'library-view'} onClick={() => setView('collection')}><Library size={15}/> Ma collection <b>{items.length}</b></button><button className={view === 'wishlist' ? 'library-view active' : 'library-view'} onClick={() => setView('wishlist')}><BookmarkPlus size={15}/> À découvrir <b>{wishlist.length}</b></button></div>
+    {view === 'collection' && <div className="library-status-summary"><div className="library-status-pill completed"><CheckCircle2 size={16}/><strong>{completed}</strong><span>Terminés</span></div><div className="library-status-pill watching"><ClockIcon size={16}/><strong>{watching}</strong><span>En cours</span></div></div>}
+    <div className="filter-row">{(['Tout','Film','Série','Animé'] as const).map(item => <button key={item} className={kind === item ? 'filter-chip active' : 'filter-chip'} onClick={() => setKind(item)}>{item}</button>)}</div>
+    {view === 'collection' && <div className="library-status-filters">{(['Tout','Terminé','En cours'] as const).map(item => <button key={item} className={statusFilter === item ? 'status-filter active' : 'status-filter'} onClick={() => setStatusFilter(item)}>{item}</button>)}</div>}
+    {shown.length ? <div className="poster-grid">{shown.map(work => <Poster key={work.id} work={work} onClick={() => onOpen(work)}/>)}</div> : <div className="empty-state">{view === 'wishlist' ? <BookmarkPlus size={30}/> : <Library size={30}/>}<strong>{view === 'wishlist' ? 'Ta liste est encore vide' : 'Aucune œuvre dans cette sélection'}</strong><p>{view === 'wishlist' ? 'Ajoute les films et séries que tu souhaites découvrir.' : 'Ajoute tes premières œuvres depuis l’exploration.'}</p><button className="primary-button" onClick={onExplore}>Explorer le catalogue</button></div>}
+  </section>
 }
 
 function StatsPage() {
@@ -377,11 +412,61 @@ function RankPage({ kind, setKind, onOpen }: { kind: Kind; setKind: (kind: Kind)
   return <section className="page-section"><div className="page-heading-row"><div><h1>Classements<span className="accent">.</span></h1><p className="muted">Tes coups de cœur, à ta façon.</p></div><Trophy className="heading-art" size={27}/></div><div className="rank-tabs">{(['Film','Série','Animé'] as const).map((item)=><button key={item} className={kind===item?'rank-tab active':'rank-tab'} onClick={()=>setKind(item)}>{item}s</button>)}</div><div className="rank-feature"><span className="rank-crown"><Trophy size={18}/></span><div><h3>Top 50 des {kind === 'Animé' ? 'animés' : kind.toLowerCase() + 's'}</h3></div><span className="top-count">TOP<br/><b>50</b></span></div><div className="rank-list">{ranked.map((work,index)=><button className="rank-row" key={work.id} onClick={()=>onOpen(work)}><span className={index===0?'rank-number first':'rank-number'}>{String(index+1).padStart(2,'0')}</span><SafeImage src={work.poster} alt=""/><span className="rank-info"><strong>{work.title}</strong><small>{work.year} · {work.genre}</small></span><ChevronRight size={18} className="rank-chevron"/></button>)}</div></section>
 }
 
-function DetailModal({ work, inCollection, onClose, onToggle }: { work: Work; inCollection: boolean; onClose: () => void; onToggle: () => void }) {
+function SeriesTracker({ work, watchedEpisodes, onToggleEpisode }: { work: Work; watchedEpisodes: number[]; onToggleEpisode: (episodeId: number) => void }) {
+  const [guide, setGuide] = useState<SeriesGuide | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [expanded, setExpanded] = useState<number | null>(null)
+  useEffect(() => {
+    const controller = new AbortController()
+    setLoading(true)
+    fetchSeriesGuide(work.title, work.year, controller.signal).then(result => { if (!controller.signal.aborted) { setGuide(result); setExpanded(result?.seasons.filter(season => season.seasonNumber > 0)[0]?.seasonNumber ?? 0) } }).catch(() => undefined).finally(() => { if (!controller.signal.aborted) setLoading(false) })
+    return () => controller.abort()
+  }, [work.id, work.title, work.year])
+  if (loading) return <section className="series-tracker"><div className="series-section-heading"><Tv size={17}/> <h3>Saisons et épisodes</h3></div><p className="series-loading">Récupération des saisons et des épisodes…</p></section>
+  if (!guide) return <section className="series-tracker"><div className="series-section-heading"><Tv size={17}/> <h3>Saisons et épisodes</h3></div><p className="series-loading">Le détail des épisodes n’est pas disponible pour cette série pour le moment.</p></section>
+  const allEpisodes = guide.seasons.reduce((total, season) => total + season.episodes.length, 0)
+  const watchedCount = guide.seasons.reduce((total, season) => total + season.episodes.filter(episode => watchedEpisodes.includes(episode.id)).length, 0)
+  return <section className="series-tracker">
+    <div className="series-section-heading"><Tv size={17}/><h3>Saisons et épisodes</h3><span>{watchedCount}/{allEpisodes} vus</span></div>
+    {guide.nextEpisode && <div className="next-episode-card"><span className="next-episode-label"><ClockIcon size={13}/> PROCHAINEMENT</span><strong>{guide.nextEpisode.name}</strong><small>Saison {guide.nextEpisode.seasonNumber} · Épisode {guide.nextEpisode.episodeNumber}{guide.nextEpisode.airDate ? ' · ' + new Date(guide.nextEpisode.airDate + 'T12:00:00').toLocaleDateString('fr-FR') : ''}</small></div>}
+    <div className="series-season-list">{guide.seasons.map(season => {
+      const seasonWatched = season.episodes.filter(episode => watchedEpisodes.includes(episode.id)).length
+      const isFuture = season.airDate && season.airDate > new Date().toISOString().slice(0,10)
+      return <div className="series-season" key={season.id}>
+        <button className="series-season-toggle" onClick={() => setExpanded(expanded === season.seasonNumber ? null : season.seasonNumber)}>
+          {season.poster ? <SafeImage src={season.poster} alt="" className="season-thumb"/> : <span className="season-thumb season-thumb-empty"><Tv size={16}/></span>}
+          <span className="season-copy"><strong>{season.name}</strong><small>{season.episodes.length ? seasonWatched + '/' + season.episodes.length + ' épisodes vus' : isFuture ? 'Disponible prochainement' : 'Épisodes non renseignés'}{season.airDate ? ' · ' + new Date(season.airDate + 'T12:00:00').toLocaleDateString('fr-FR',{month:'short',year:'numeric'}) : ''}</small></span>
+          {isFuture && <span className="coming-pill">À venir</span>}<ChevronDown size={16} className={expanded === season.seasonNumber ? 'season-chevron open' : 'season-chevron'}/>
+        </button>
+        {expanded === season.seasonNumber && <div className="series-episodes">{season.episodes.length ? season.episodes.map(episode => {
+          const done = watchedEpisodes.includes(episode.id)
+          const future = episode.airDate && episode.airDate > new Date().toISOString().slice(0,10)
+          return <div className={done ? 'episode-row watched' : 'episode-row'} key={episode.id}>
+            {episode.still ? <SafeImage src={episode.still} alt="" className="episode-still"/> : <span className="episode-still episode-still-empty"><Play size={14}/></span>}
+            <div className="episode-copy"><strong>{String(episode.episodeNumber).padStart(2,'0')} · {episode.name}</strong><small>{future ? 'Disponible le ' : ''}{episode.airDate ? new Date(episode.airDate + 'T12:00:00').toLocaleDateString('fr-FR') : 'Date inconnue'}{episode.runtime ? ' · ' + episode.runtime + ' min' : ''}</small>{episode.overview && <p>{episode.overview}</p>}</div>
+            <button className={done ? 'episode-check done' : 'episode-check'} onClick={() => !future && onToggleEpisode(episode.id)} disabled={Boolean(future)} aria-label={done ? 'Marquer comme non vu' : 'Marquer comme vu'}><Check size={14}/></button>
+          </div>
+        }) : <p className="series-loading">La liste des épisodes sera disponible dès que la source l’aura publiée.</p>}</div>}
+      </div>
+    })}</div>
+    <p className="series-source-note">Informations de saisons et de diffusion issues de TMDB. Les dates peuvent évoluer.</p>
+  </section>
+}
+
+function DetailModal({ work, status, inWishlist, watchedEpisodes, onClose, onSetStatus, onToggleWishlist, onToggleEpisode }: { work: Work; status?: 'Terminé' | 'En cours'; inWishlist: boolean; watchedEpisodes: number[]; onClose: () => void; onSetStatus: (status: 'Terminé' | 'En cours') => void; onToggleWishlist: () => void; onToggleEpisode: (episodeId: number) => void }) {
   const detailTouch = useRef<{ x: number; y: number } | null>(null)
   const handleTouchStart = (event: TouchEvent<HTMLElement>) => { const point = event.touches[0]; detailTouch.current = { x: point.clientX, y: point.clientY } }
   const handleTouchEnd = (event: TouchEvent<HTMLElement>) => { if (!detailTouch.current) return; const dy = event.changedTouches[0].clientY - detailTouch.current.y; const dx = event.changedTouches[0].clientX - detailTouch.current.x; detailTouch.current = null; if (dy > 90 && dy > Math.abs(dx) * 1.25) onClose() }
-  return <div className="modal-backdrop" onClick={onClose}><section className="detail-sheet" onClick={(event)=>event.stopPropagation()} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}><button className="detail-close" onClick={onClose} aria-label="Fermer la fiche"><X size={18}/></button><div className="detail-backdrop"><SafeImage src={work.backdrop} fallbackSrc={work.poster} alt=""/><div/></div><div className="detail-body"><div className="detail-main"><SafeImage className="detail-poster" src={work.poster} fallbackSrc={work.backdrop} alt=""/><div className="detail-heading"><span className="eyebrow">{work.kind.toUpperCase()} · {work.year}</span><h2>{work.title}</h2><span className="detail-rating"><Star size={14} fill="currentColor"/>{work.rating.toFixed(1)} <small>/ 10</small></span></div></div><div className="detail-tags"><span>{work.genre}</span><span>{work.duration}</span><span>Tout public</span></div><h3>Synopsis</h3><p className="detail-synopsis">{work.synopsis}</p><div className="detail-facts"><div><small>FORMAT</small><strong>{work.kind}</strong></div><div><small>ANNÉE</small><strong>{work.year}</strong></div><div><small>DURÉE</small><strong>{work.duration}</strong></div></div><button className={inCollection?'collection-action added':'collection-action'} onClick={onToggle}>{inCollection?<><Check size={17}/> Dans ma collection</>:<><Plus size={17}/> Ajouter à ma collection</>}</button></div></section></div>
+  return <div className="modal-backdrop" onClick={onClose}><section className="detail-sheet" onClick={event => event.stopPropagation()} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
+    <button className="detail-close" onClick={onClose} aria-label="Fermer la fiche"><X size={18}/></button>
+    <div className="detail-backdrop"><SafeImage src={work.backdrop} fallbackSrc={work.poster} alt=""/><div/></div>
+    <div className="detail-body">
+      <div className="detail-main"><SafeImage className="detail-poster" src={work.poster} fallbackSrc={work.backdrop} alt=""/><div className="detail-heading"><span className="eyebrow">{work.kind.toUpperCase()} · {work.year}</span><h2>{work.title}</h2><span className="detail-rating"><Star size={14} fill="currentColor"/>{work.rating.toFixed(1)} <small>/ 10</small></span></div></div>
+      <div className="detail-tags"><span>{work.genre}</span><span>{work.duration}</span><span>Tout public</span></div>
+      <h3>Synopsis</h3><p className="detail-synopsis">{work.synopsis}</p>
+      <div className="detail-facts"><div><small>FORMAT</small><strong>{work.kind}</strong></div><div><small>ANNÉE</small><strong>{work.year}</strong></div><div><small>DURÉE</small><strong>{work.duration}</strong></div></div>
+      <div className="detail-watch-controls"><span className="detail-control-label">MON SUIVI</span><div className="detail-status-actions"><button className={status === 'Terminé' ? 'detail-status completed active' : 'detail-status completed'} onClick={() => onSetStatus('Terminé')}><CheckCircle2 size={16}/> Terminé</button><button className={status === 'En cours' ? 'detail-status watching active' : 'detail-status watching'} onClick={() => onSetStatus('En cours')}><ClockIcon size={16}/> En cours</button></div><button className={inWishlist ? 'wishlist-action active' : 'wishlist-action'} onClick={onToggleWishlist}><BookmarkPlus size={15}/>{inWishlist ? 'Dans À découvrir' : 'Ajouter à À découvrir'}</button></div>
+      {work.kind === 'Série' && <SeriesTracker work={work} watchedEpisodes={watchedEpisodes} onToggleEpisode={onToggleEpisode}/>}
+    </div>
+  </section></div>
 }
-
-export default App
