@@ -159,6 +159,10 @@ body{overscroll-behavior-y:none}
 @media(max-width:380px){.bottom-nav{height:64px;width:calc(100% - 22px);bottom:calc(9px + env(safe-area-inset-bottom))}.nav-item{font-size:7px}.nav-icon-wrap svg{width:18px;height:18px}}
 @media(prefers-reduced-motion:reduce){.nav-active-bubble{transition:none}}
 /* Keep touch movement on the compositor; do not animate layout or paint on every frame. */
-.page-track{will-change:transform;backface-visibility:hidden;transform-style:preserve-3d;transition:transform var(--swipe-duration,0ms) cubic-bezier(.18,.78,.22,1)}
+.page-track{will-change:transform;backface-visibility:hidden;transform-style:preserve-3d;transition:transform var(--swipe-duration,0ms) cubic-bezier(.16,.84,.24,1)}
 .page-slide{backface-visibility:hidden;transform:translateZ(0)}
 .main-content{overscroll-behavior-x:contain}
+
+/* More responsive horizontal gestures on touch devices */
+.app-shell{touch-action:pan-y}
+.page-track{transform:translate3d(calc(var(--swipe-base,0%) + var(--swipe-offset,0px)),0,0);}
