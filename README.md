@@ -64,3 +64,7 @@ Pour activer les films et séries dans cette synchronisation planifiée, ajouter
 - Calcul du temps de visionnage réel
 - Notes et Top 50 personnalisés
 - Proxy sécurisé pour les appels TMDB en production
+
+## Aperçu en ligne
+
+L'application est publiée automatiquement sur GitHub Pages à chaque mise à jour de la branche `main` : https://sowk24.github.io/MOVISTICS/
