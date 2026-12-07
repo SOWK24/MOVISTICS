@@ -280,10 +280,10 @@ function App() {
   }
 
   const renderPage = (tab: Tab) => {
-    if (tab === 'home') return <HomePage onOpen={openWork} onExplore={() => changeTab('search')} onLibrary={() => changeTab('library')} minutes={totalWatchMinutes} count={myWorks.length} average={averageRating} currentWork={myWorks.find(work => work.status === 'En cours')} />
+    if (tab === 'home') return <HomePage onOpen={openWork} onExplore={() => changeTab('search')} onLibrary={() => changeTab('library')} onMarkComplete={work => setWorkStatus(work, 'Terminé')} minutes={totalWatchMinutes} count={myWorks.length} average={averageRating} currentWork={myWorks.find(work => work.status === 'En cours')} />
     if (tab === 'search') return <section className="page-section"><div className="page-heading-row"><div><h1>Explorer<span className="accent">.</span></h1><p className="muted">Trouve ta prochaine histoire.</p></div><button className="soft-icon"><ListFilter size={18}/></button></div><label className="search-field"><Search size={19}/><input type="text" inputMode="search" enterKeyHint="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Film, série, animé, genre..." autoComplete="off" autoCapitalize="none" spellCheck={false} style={{ fontSize: 17, WebkitTextSizeAdjust: "100%" }}/>{query && <button onClick={() => setQuery('')}><X size={16}/></button>}</label><div className="filter-row">{(['Tout', 'Film', 'Série', 'Animé'] as const).map((item) => <button key={item} className={filter === item ? 'filter-chip active' : 'filter-chip'} onClick={() => setFilter(item)}>{item}</button>)}</div><div className="results-caption">{filtered.length} ŒUVRES <span>· Catalogue connecté</span></div>{isSearching && <p className="search-feedback">Recherche dans les catalogues…</p>}{searchError && <p className="search-feedback search-feedback--error">{searchError}</p>}{!isSearching && query.trim().length >= 2 && filtered.length === 0 && !searchError && <p className="search-feedback">Aucun résultat. Essaie un autre titre.</p>}<div className="poster-grid">{filtered.map((work) => <Poster key={work.id} work={work} onClick={() => openWork(work)} onMarkComplete={work => setWorkStatus(work, 'Terminé')} />)}</div></section>
     if (tab === 'upcoming') return <UpcomingPage />
-    if (tab === 'library') return <LibraryPage items={myWorks} wishlist={wishlistWorks} onOpen={openWork} onExplore={() => changeTab('search')} />
+    if (tab === 'library') return <LibraryPage items={myWorks} wishlist={wishlistWorks} onOpen={openWork} onExplore={() => changeTab('search')} onMarkComplete={work => setWorkStatus(work, 'Terminé')} />
     if (tab === 'stats') return <StatsPage movies={collectedMovies.length} series={collectedSeries.length} episodes={watchedEpisodeCount} average={averageRating} minutes={totalWatchMinutes} />
     return <RankPage kind={rankFilter} setKind={setRankFilter} items={rankedCollection} onOpen={openWork} onSetPosition={setRankPosition} />
   }
@@ -325,7 +325,7 @@ function App() {
   )
 }
 
-function HomePage({ onOpen, onExplore, onLibrary, minutes, count, average, currentWork }: { onOpen: (work: Work) => void; onExplore: () => void; onLibrary: () => void; minutes: number; count: number; average: number; currentWork?: Work }) {
+function HomePage({ onOpen, onExplore, onLibrary, onMarkComplete, minutes, count, average, currentWork }: { onOpen: (work: Work) => void; onExplore: () => void; onLibrary: () => void; onMarkComplete: (work: Work) => void; minutes: number; count: number; average: number; currentWork?: Work }) {
   const featured = works[0]
   return (
     <section className="home-page">
@@ -345,7 +345,7 @@ function HomePage({ onOpen, onExplore, onLibrary, minutes, count, average, curre
 
       <section className="content-block">
         <div className="section-title-row"><div><div className="eyebrow">À DÉCOUVRIR</div><h3>Dans ton univers</h3></div><button className="text-link" onClick={onExplore}>Tout explorer <ChevronRight size={15}/></button></div>
-        <div className="horizontal-posters">{works.slice(0, 6).map((work) => <Poster key={work.id} work={work} onClick={() => onOpen(work)} compact/>)}</div>
+        <div className="horizontal-posters">{works.slice(0, 6).map((work) => <Poster key={work.id} work={work} onClick={() => onOpen(work)} onMarkComplete={onMarkComplete} compact/>)}</div>
       </section>
       {currentWork ? <button className="continue-card" onClick={() => onOpen(currentWork)}><div className="continue-icon"><Flame size={18}/></div><div className="continue-copy"><strong>Reprends là où tu en étais</strong><span>{currentWork.title} · En cours</span></div><span className="round-arrow"><ArrowRight size={17}/></span></button> : <button className="continue-card" onClick={onLibrary}><div className="continue-icon"><Library size={18}/></div><div className="continue-copy"><strong>Ton suivi commence ici</strong><span>Ajoute des œuvres à ta collection pour suivre ta progression.</span></div><span className="round-arrow"><ArrowRight size={17}/></span></button>}
     </section>
@@ -417,7 +417,7 @@ function UpcomingPage() {
   )
 }
 
-function LibraryPage({ items, wishlist, onOpen, onExplore }: { items: Work[]; wishlist: Work[]; onOpen: (work: Work) => void; onExplore: () => void }) {
+function LibraryPage({ items, wishlist, onOpen, onExplore, onMarkComplete }: { items: Work[]; wishlist: Work[]; onOpen: (work: Work) => void; onExplore: () => void; onMarkComplete: (work: Work) => void }) {
   const [view, setView] = useState<'collection' | 'wishlist'>('collection')
   const [kind, setKind] = useState<'Tout' | Kind>('Tout')
   const [statusFilter, setStatusFilter] = useState<'Tout' | 'Terminé' | 'En cours'>('Tout')
@@ -431,7 +431,7 @@ function LibraryPage({ items, wishlist, onOpen, onExplore }: { items: Work[]; wi
     {view === 'collection' && <div className="library-status-summary"><div className="library-status-pill completed"><CheckCircle2 size={16}/><strong>{completed}</strong><span>Terminés</span></div><div className="library-status-pill watching"><ClockIcon size={16}/><strong>{watching}</strong><span>En cours</span></div></div>}
     <div className="filter-row">{(['Tout','Film','Série','Animé'] as const).map(item => <button key={item} className={kind === item ? 'filter-chip active' : 'filter-chip'} onClick={() => setKind(item)}>{item}</button>)}</div>
     {view === 'collection' && <div className="library-status-filters">{(['Tout','Terminé','En cours'] as const).map(item => <button key={item} className={statusFilter === item ? 'status-filter active' : 'status-filter'} onClick={() => setStatusFilter(item)}>{item}</button>)}</div>}
-    {shown.length ? <div className="poster-grid">{shown.map(work => <Poster key={work.id} work={work} onClick={() => onOpen(work)} onMarkComplete={work => setWorkStatus(work, 'Terminé')}/>)}</div> : <div className="empty-state">{view === 'wishlist' ? <BookmarkPlus size={30}/> : <Library size={30}/>}<strong>{view === 'wishlist' ? 'Ta liste est encore vide' : 'Aucune œuvre dans cette sélection'}</strong><p>{view === 'wishlist' ? 'Ajoute les films et séries que tu souhaites découvrir.' : 'Ajoute tes premières œuvres depuis l’exploration.'}</p><button className="primary-button" onClick={onExplore}>Explorer le catalogue</button></div>}
+    {shown.length ? <div className="poster-grid">{shown.map(work => <Poster key={work.id} work={work} onClick={() => onOpen(work)} onMarkComplete={onMarkComplete}/>)}</div> : <div className="empty-state">{view === 'wishlist' ? <BookmarkPlus size={30}/> : <Library size={30}/>}<strong>{view === 'wishlist' ? 'Ta liste est encore vide' : 'Aucune œuvre dans cette sélection'}</strong><p>{view === 'wishlist' ? 'Ajoute les films et séries que tu souhaites découvrir.' : 'Ajoute tes premières œuvres depuis l’exploration.'}</p><button className="primary-button" onClick={onExplore}>Explorer le catalogue</button></div>}
   </section>
 }
 
