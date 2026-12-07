@@ -111,6 +111,7 @@ function App() {
   const pageTrackRef = useRef<HTMLDivElement | null>(null)
   const pendingSwipe = useRef<Tab | null>(null)
   const artworkController = useRef<AbortController | null>(null)
+  const artworkRepairing = useRef<number | null>(null)
   const [swipeOffset, setSwipeOffset] = useState(0)
   const [swipePreview, setSwipePreview] = useState<Tab | null>(null)
   const [swipeDirection, setSwipeDirection] = useState<'left' | 'right' | null>(null)
@@ -311,7 +312,8 @@ function App() {
   }
 
   const repairSelectedArtwork = (work: Work) => {
-    if (work.poster && work.backdrop && work.poster === work.backdrop) return
+    if (artworkRepairing.current === work.id) return
+    artworkRepairing.current = work.id
     artworkController.current?.abort()
     const controller = new AbortController()
     artworkController.current = controller
@@ -319,7 +321,7 @@ function App() {
       if (!artwork || controller.signal.aborted) return
       setSelected(current => current?.id === work.id ? { ...current, poster: artwork.poster || current.poster, backdrop: artwork.backdrop || artwork.poster || current.backdrop } : current)
       setCatalogCache(current => ({ ...current, [work.id]: { ...(current[work.id] || work), ...artwork } }))
-    }).catch(() => undefined)
+    }).catch(() => undefined).finally(() => { if (artworkRepairing.current === work.id) artworkRepairing.current = null })
   }
 
   const renderPage = (tab: Tab) => {
