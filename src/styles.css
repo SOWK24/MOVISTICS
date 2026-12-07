@@ -90,3 +90,30 @@
 .episode-row.watched .episode-copy strong{color:#9fc7a8}
 .series-source-note{margin-top:12px;color:#747984;font-size:8px;line-height:1.5}
 @media(max-width:370px){.library-status-pill{padding:10px 8px;gap:5px}.library-status-pill span{font-size:9px}.episode-still{width:62px;height:42px}.season-thumb{width:36px;height:49px}}
+
+
+/* Data-backed dashboard and editable personal ranking */
+.stats-live-indicator{display:flex;align-items:center;gap:6px;color:#91c9a1;font-size:8px;font-weight:700;letter-spacing:1px}
+.stats-live-indicator i{width:6px;height:6px;border-radius:50%;background:#76c58e;box-shadow:0 0 9px #76c58e88}
+.stats-data-note{margin-top:12px;color:#858994;font-size:9px;line-height:1.5}
+.stats-feature-copy>p{max-width:230px}
+.rank-row-editable{display:flex;gap:9px;align-items:center}
+.rank-open{display:flex;align-items:center;gap:10px;flex:1;min-width:0;padding:0;border:0;background:transparent;text-align:left}
+.rank-open>img{width:43px;height:61px;flex:none;object-fit:cover;border-radius:5px}
+.rank-position-control{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none;color:#858994;font-size:8px}
+.rank-position-control select{width:48px;height:34px;border:1px solid #d8aa6744;border-radius:7px;background:#1a1b20;color:#e8c99a;font:600 12px 'Space Grotesk';text-align:center;padding:0 5px}
+.rank-position-control select:focus{outline:2px solid #d8aa6777;outline-offset:2px}
+.remove-collection-action{width:100%;margin-top:9px;padding:10px;border:1px solid #b66c6c55;border-radius:8px;background:#351d201c;color:#d99494;font-size:10px}
+.detail-sheet{transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.detail-sheet.dragging{transition:none;will-change:transform}
+.detail-backdrop{touch-action:pan-y;cursor:grab}
+.detail-backdrop:active{cursor:grabbing}
+.modal-backdrop.closing{animation:fadeOut .28s ease forwards}
+.detail-sheet.closing{animation:sheetOut .28s cubic-bezier(.4,0,.8,.3) forwards}
+@keyframes sheetOut{from{transform:translateY(0)}to{transform:translateY(105%)}}
+@keyframes fadeOut{from{opacity:1}to{opacity:0}}
+@media(max-width:370px){.rank-open>img{width:39px;height:55px}.rank-position-control select{width:43px}}
+/* Keep the iOS safe-area background seamless; the system home indicator itself is controlled by iOS. */
+html,body,#root{min-height:100%;background:#090a0d}
+body{overscroll-behavior-y:none}
+::-webkit-scrollbar{width:0;height:0;display:none}
