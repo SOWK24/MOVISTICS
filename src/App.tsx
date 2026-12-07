@@ -45,12 +45,12 @@ const tabs = [
 ] as const
 type Tab = typeof tabs[number]['id']
 
-function SafeImage({ src, fallbackSrc, alt = '', ...props }: ImgHTMLAttributes<HTMLImageElement> & { fallbackSrc?: string }) {
+function SafeImage({ src, fallbackSrc, alt = '', onRepair, ...props }: ImgHTMLAttributes<HTMLImageElement> & { fallbackSrc?: string; onRepair?: () => void }) {
   const [attempt, setAttempt] = useState(0)
   useEffect(() => setAttempt(0), [src, fallbackSrc])
   const fallback = `${import.meta.env.BASE_URL}poster-fallback.svg`
   const currentSrc = attempt === 0 ? (src || fallbackSrc || fallback) : attempt === 1 ? (fallbackSrc || fallback) : fallback
-  return <img {...props} src={currentSrc} alt={alt} onError={() => setAttempt(value => Math.min(value + 1, 2))} />
+  return <img {...props} decoding={props.decoding || 'async'} src={currentSrc} alt={alt} onError={() => setAttempt(value => { const next = Math.min(value + 1, 2); if (next === 2) onRepair?.(); return next })} />
 }
 
 function Poster({ work, onClick, onMarkComplete, compact = false }: { work: Work; onClick: () => void; onMarkComplete?: (work: Work) => void; compact?: boolean }) {
@@ -303,10 +303,22 @@ function App() {
     artworkController.current?.abort()
     const controller = new AbortController()
     artworkController.current = controller
-    fetchArtwork(work.title, work.kind, work.year, controller.signal).then(artwork => {
+    if (work.poster && work.backdrop) return\n    fetchArtwork(work.title, work.kind, work.year, controller.signal, work.aliases).then(artwork => {
       if (!artwork || controller.signal.aborted) return
       setSelected(current => current?.id === work.id ? { ...current, poster: artwork.poster || current.poster, backdrop: artwork.backdrop || artwork.poster || current.poster, duration: artwork.duration || current.duration } : current)
-      setCatalogCache(current => current[work.id] ? { ...current, [work.id]: { ...current[work.id], ...artwork } } : current)
+      setCatalogCache(current => ({ ...current, [work.id]: { ...(current[work.id] || work), ...artwork } }))
+    }).catch(() => undefined)
+  }
+
+  const repairSelectedArtwork = (work: Work) => {
+    if (work.poster && work.backdrop && work.poster === work.backdrop) return
+    artworkController.current?.abort()
+    const controller = new AbortController()
+    artworkController.current = controller
+    fetchArtwork(work.title, work.kind, work.year, controller.signal, work.aliases).then(artwork => {
+      if (!artwork || controller.signal.aborted) return
+      setSelected(current => current?.id === work.id ? { ...current, poster: artwork.poster || current.poster, backdrop: artwork.backdrop || artwork.poster || current.backdrop } : current)
+      setCatalogCache(current => ({ ...current, [work.id]: { ...(current[work.id] || work), ...artwork } }))
     }).catch(() => undefined)
   }
 
@@ -359,7 +371,7 @@ function App() {
         ))}
       </nav>}
 
-      {selected && <DetailModal work={selected} status={watchStatuses[selected.id]} inCollection={collection.includes(selected.id)} inWishlist={watchlist.includes(selected.id)} watchedEpisodes={episodeProgress[selected.id] || []} onClose={() => setSelected(null)} onSetStatus={(status) => setWorkStatus(selected, status)} onRemove={() => { setCollection(current => current.filter(id => id !== selected.id)); setWatchStatuses(current => { const next = { ...current }; delete next[selected.id]; return next }); setSelected(null); notify('Retiré de ta collection') }} onToggleWishlist={() => toggleWatchlist(selected)} onToggleEpisode={(episodeIds, runtimes, throughEpisodeId) => updateEpisodeProgress(selected.id, episodeIds, runtimes, throughEpisodeId)} />}
+      {selected && <DetailModal work={selected} status={watchStatuses[selected.id]} inCollection={collection.includes(selected.id)} inWishlist={watchlist.includes(selected.id)} watchedEpisodes={episodeProgress[selected.id] || []} onClose={() => setSelected(null)} onSetStatus={(status) => setWorkStatus(selected, status)} onRemove={() => { setCollection(current => current.filter(id => id !== selected.id)); setWatchStatuses(current => { const next = { ...current }; delete next[selected.id]; return next }); setSelected(null); notify('Retiré de ta collection') }} onToggleWishlist={() => toggleWatchlist(selected)} onToggleEpisode={(episodeIds, runtimes, throughEpisodeId) => updateEpisodeProgress(selected.id, episodeIds, runtimes, throughEpisodeId)} onRepairArtwork={() => repairSelectedArtwork(selected)} />}
       {toast && <div className="toast"><Check size={15}/>{toast}</div>}
     </div>
   )
@@ -563,7 +575,7 @@ function SeriesTracker({ work, status, watchedEpisodes, onToggleEpisode }: { wor
   </section>
 }
 
-function DetailModal({ work, status, inCollection, inWishlist, watchedEpisodes, onClose, onSetStatus, onRemove, onToggleWishlist, onToggleEpisode }: { work: Work; status?: 'Terminé' | 'En cours'; inCollection: boolean; inWishlist: boolean; watchedEpisodes: number[]; onClose: () => void; onSetStatus: (status: 'Terminé' | 'En cours') => void; onRemove: () => void; onToggleWishlist: () => void; onToggleEpisode: (episodeIds: number[], runtimes: Record<number, number>, throughEpisodeId?: number) => void }) {
+function DetailModal({ work, status, inCollection, inWishlist, watchedEpisodes, onClose, onSetStatus, onRemove, onToggleWishlist, onToggleEpisode, onRepairArtwork }: { work: Work; status?: 'Terminé' | 'En cours'; inCollection: boolean; inWishlist: boolean; watchedEpisodes: number[]; onClose: () => void; onSetStatus: (status: 'Terminé' | 'En cours') => void; onRemove: () => void; onToggleWishlist: () => void; onToggleEpisode: (episodeIds: number[], runtimes: Record<number, number>, throughEpisodeId?: number) => void; onRepairArtwork: () => void }) {
   const detailTouch = useRef<{ x: number; y: number } | null>(null)
   const [dragY, setDragY] = useState(0)
   const [closing, setClosing] = useState(false)
@@ -573,9 +585,9 @@ function DetailModal({ work, status, inCollection, inWishlist, watchedEpisodes, 
   const beginClose = () => setClosing(true)
   return <div className={closing ? 'modal-backdrop closing' : 'modal-backdrop'} onClick={beginClose}><section className={closing ? 'detail-sheet closing' : dragY ? 'detail-sheet dragging' : 'detail-sheet'} style={{ transform: dragY && !closing ? 'translateY(' + dragY + 'px)' : undefined }} onAnimationEnd={event => { if (closing && event.currentTarget === event.target && event.animationName === 'sheetOut') onClose() }} onClick={event => event.stopPropagation()}>
     <button className="detail-close" onClick={beginClose} aria-label="Fermer la fiche"><X size={18}/></button>
-    <div className="detail-backdrop" onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd}><SafeImage src={work.backdrop} fallbackSrc={work.poster} alt=""/><div/></div>
+    <div className="detail-backdrop" onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd}><SafeImage src={work.backdrop} fallbackSrc={work.poster} alt="" onRepair={onRepairArtwork}/><div/></div>
     <div className="detail-body">
-      <div className="detail-main"><SafeImage className="detail-poster" src={work.poster} fallbackSrc={work.backdrop} alt=""/><div className="detail-heading"><span className="eyebrow">{work.kind.toUpperCase()} · {work.year}</span><h2>{work.title}</h2><span className="detail-rating"><Star size={14} fill="currentColor"/>{work.rating.toFixed(1)} <small>/ 10</small></span></div></div>
+      <div className="detail-main"><SafeImage className="detail-poster" src={work.poster} fallbackSrc={work.backdrop} alt="" onRepair={onRepairArtwork}/><div className="detail-heading"><span className="eyebrow">{work.kind.toUpperCase()} · {work.year}</span><h2>{work.title}</h2><span className="detail-rating"><Star size={14} fill="currentColor"/>{work.rating.toFixed(1)} <small>/ 10</small></span></div></div>
       <div className="detail-tags"><span>{work.genre}</span><span>{work.duration}</span><span>Tout public</span></div>
       <h3>Synopsis</h3><p className="detail-synopsis">{work.synopsis}</p>
       <div className="detail-facts"><div><small>FORMAT</small><strong>{work.kind}</strong></div><div><small>ANNÉE</small><strong>{work.year}</strong></div><div><small>DURÉE</small><strong>{work.duration}</strong></div></div>
