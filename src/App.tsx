@@ -3,7 +3,7 @@ import type { TouchEvent, TransitionEvent, CSSProperties, ImgHTMLAttributes } fr
 import { fetchArtwork, fetchSeriesGuide, searchCatalog, type CatalogItem, type SeriesGuide } from './services/catalog'
 import { fetchUpcomingReleases, type ReleaseItem } from './services/releases'
 import {
-  Activity, ArrowDownRight, ArrowRight, BarChart3, CalendarDays, Check,
+  Activity, ArrowRight, BarChart3, CalendarDays, Check,
   ChevronRight, Clock3, Eye, Film, Flame, Home, Layers3, Library, ListFilter,
   Play, Plus, Search, Star, Trophy, Tv, X, BookmarkPlus, CheckCircle2, Clock3 as ClockIcon, ChevronDown,
 } from 'lucide-react'
