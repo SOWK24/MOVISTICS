@@ -434,7 +434,7 @@ function RankPage({ kind, setKind, items, onOpen, onSetPosition }: { kind: Kind;
   </section>
 }
 
-function SeriesTracker({ work, watchedEpisodes, onToggleEpisode }: { work: Work; watchedEpisodes: number[]; onToggleEpisode: (episodeId: number) => void }) {
+function SeriesTracker({ work, watchedEpisodes, onToggleEpisode }: { work: Work; watchedEpisodes: number[]; onToggleEpisode: (episodeId: number, runtime: number | null) => void }) {
   const [guide, setGuide] = useState<SeriesGuide | null>(null)
   const [loading, setLoading] = useState(true)
   const [expanded, setExpanded] = useState<number | null>(null)
@@ -466,7 +466,7 @@ function SeriesTracker({ work, watchedEpisodes, onToggleEpisode }: { work: Work;
           return <div className={done ? 'episode-row watched' : 'episode-row'} key={episode.id}>
             {episode.still ? <SafeImage src={episode.still} alt="" className="episode-still"/> : <span className="episode-still episode-still-empty"><Play size={14}/></span>}
             <div className="episode-copy"><strong>{String(episode.episodeNumber).padStart(2,'0')} · {episode.name}</strong><small>{future ? 'Disponible le ' : ''}{episode.airDate ? new Date(episode.airDate + 'T12:00:00').toLocaleDateString('fr-FR') : 'Date inconnue'}{episode.runtime ? ' · ' + episode.runtime + ' min' : ''}</small>{episode.overview && <p>{episode.overview}</p>}</div>
-            <button className={done ? 'episode-check done' : 'episode-check'} onClick={() => !future && onToggleEpisode(episode.id)} disabled={Boolean(future)} aria-label={done ? 'Marquer comme non vu' : 'Marquer comme vu'}><Check size={14}/></button>
+            <button className={done ? 'episode-check done' : 'episode-check'} onClick={() => !future && onToggleEpisode(episode.id, episode.runtime)} disabled={Boolean(future)} aria-label={done ? 'Marquer comme non vu' : 'Marquer comme vu'}><Check size={14}/></button>
           </div>
         }) : <p className="series-loading">La liste des épisodes sera disponible dès que la source l’aura publiée.</p>}</div>}
       </div>
@@ -475,13 +475,17 @@ function SeriesTracker({ work, watchedEpisodes, onToggleEpisode }: { work: Work;
   </section>
 }
 
-function DetailModal({ work, status, inWishlist, watchedEpisodes, onClose, onSetStatus, onToggleWishlist, onToggleEpisode }: { work: Work; status?: 'Terminé' | 'En cours'; inWishlist: boolean; watchedEpisodes: number[]; onClose: () => void; onSetStatus: (status: 'Terminé' | 'En cours') => void; onToggleWishlist: () => void; onToggleEpisode: (episodeId: number) => void }) {
+function DetailModal({ work, status, inCollection, inWishlist, watchedEpisodes, onClose, onSetStatus, onRemove, onToggleWishlist, onToggleEpisode }: { work: Work; status?: 'Terminé' | 'En cours'; inCollection: boolean; inWishlist: boolean; watchedEpisodes: number[]; onClose: () => void; onSetStatus: (status: 'Terminé' | 'En cours') => void; onRemove: () => void; onToggleWishlist: () => void; onToggleEpisode: (episodeId: number, runtime: number | null) => void }) {
   const detailTouch = useRef<{ x: number; y: number } | null>(null)
-  const handleTouchStart = (event: TouchEvent<HTMLElement>) => { const point = event.touches[0]; detailTouch.current = { x: point.clientX, y: point.clientY } }
-  const handleTouchEnd = (event: TouchEvent<HTMLElement>) => { if (!detailTouch.current) return; const dy = event.changedTouches[0].clientY - detailTouch.current.y; const dx = event.changedTouches[0].clientX - detailTouch.current.x; detailTouch.current = null; if (dy > 90 && dy > Math.abs(dx) * 1.25) onClose() }
-  return <div className="modal-backdrop" onClick={onClose}><section className="detail-sheet" onClick={event => event.stopPropagation()} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
-    <button className="detail-close" onClick={onClose} aria-label="Fermer la fiche"><X size={18}/></button>
-    <div className="detail-backdrop"><SafeImage src={work.backdrop} fallbackSrc={work.poster} alt=""/><div/></div>
+  const [dragY, setDragY] = useState(0)
+  const [closing, setClosing] = useState(false)
+  const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => { const point = event.touches[0]; detailTouch.current = { x: point.clientX, y: point.clientY } }
+  const handleTouchMove = (event: TouchEvent<HTMLDivElement>) => { if (!detailTouch.current || closing) return; const point = event.touches[0]; const dy = point.clientY - detailTouch.current.y; const dx = point.clientX - detailTouch.current.x; if (dy > 0 && dy > Math.abs(dx)) setDragY(dy) }
+  const handleTouchEnd = (event: TouchEvent<HTMLDivElement>) => { if (!detailTouch.current) return; const dy = event.changedTouches[0].clientY - detailTouch.current.y; const dx = event.changedTouches[0].clientX - detailTouch.current.x; detailTouch.current = null; if (dy > 85 && dy > Math.abs(dx) * 1.2) setClosing(true); else setDragY(0) }
+  const beginClose = () => setClosing(true)
+  return <div className={closing ? 'modal-backdrop closing' : 'modal-backdrop'} onClick={beginClose}><section className={closing ? 'detail-sheet closing' : dragY ? 'detail-sheet dragging' : 'detail-sheet'} style={{ transform: dragY && !closing ? 'translateY(' + dragY + 'px)' : undefined }} onAnimationEnd={event => { if (closing && event.currentTarget === event.target && event.animationName === 'sheetOut') onClose() }} onClick={event => event.stopPropagation()}>
+    <button className="detail-close" onClick={beginClose} aria-label="Fermer la fiche"><X size={18}/></button>
+    <div className="detail-backdrop" onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd}><SafeImage src={work.backdrop} fallbackSrc={work.poster} alt=""/><div/></div>
     <div className="detail-body">
       <div className="detail-main"><SafeImage className="detail-poster" src={work.poster} fallbackSrc={work.backdrop} alt=""/><div className="detail-heading"><span className="eyebrow">{work.kind.toUpperCase()} · {work.year}</span><h2>{work.title}</h2><span className="detail-rating"><Star size={14} fill="currentColor"/>{work.rating.toFixed(1)} <small>/ 10</small></span></div></div>
       <div className="detail-tags"><span>{work.genre}</span><span>{work.duration}</span><span>Tout public</span></div>
