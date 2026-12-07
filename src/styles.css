@@ -117,3 +117,48 @@
 html,body,#root{min-height:100%;background:#090a0d}
 body{overscroll-behavior-y:none}
 ::-webkit-scrollbar{width:0;height:0;display:none}
+
+
+/* Floating translucent navigation with a sliding inner glass capsule */
+.bottom-nav{
+  --nav-pad:7px;
+  position:fixed;z-index:20;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;
+  transform:translate3d(-50%,0,0);width:min(calc(100% - 28px),560px);
+  height:68px;padding:var(--nav-pad);box-sizing:border-box;
+  display:flex;align-items:stretch;justify-content:space-between;gap:2px;
+  border:1px solid rgba(220,184,121,.19);border-radius:25px;
+  background:rgba(15,16,21,.72);backdrop-filter:blur(26px) saturate(155%);
+  -webkit-backdrop-filter:blur(26px) saturate(155%);
+  box-shadow:0 12px 38px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.07);
+  overflow:hidden;isolation:isolate;
+}
+.nav-active-bubble{
+  position:absolute;z-index:0;top:var(--nav-pad);bottom:var(--nav-pad);
+  left:var(--nav-pad);width:calc((100% - 2 * var(--nav-pad) - 10px)/6);
+  border-radius:19px;pointer-events:none;
+  transform:translate3d(calc(var(--active-index,0) * (100% + 2px)),0,0);
+  transition:transform .42s cubic-bezier(.22,1,.36,1),background .25s ease;
+  background:linear-gradient(145deg,rgba(220,184,121,.18),rgba(220,184,121,.075));
+  border:1px solid rgba(220,184,121,.24);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 2px 14px rgba(0,0,0,.12);
+  will-change:transform;
+}
+.nav-item{
+  z-index:1;position:relative;flex:1;min-width:0;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  padding:0 2px;border:0;border-radius:18px;background:transparent;
+  color:rgba(218,220,226,.58);font-size:8px;letter-spacing:.15px;
+  transition:color .22s ease,transform .22s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.nav-item.active{color:#e5c48f}
+.nav-item:active{transform:scale(.94)}
+.nav-icon-wrap{height:22px;display:grid;place-items:center}
+.nav-item.active .nav-icon-wrap svg{filter:drop-shadow(0 0 5px rgba(220,184,121,.22))}
+.nav-indicator{display:none}
+@media(max-width:380px){.bottom-nav{height:64px;width:calc(100% - 22px);bottom:calc(9px + env(safe-area-inset-bottom))}.nav-item{font-size:7px}.nav-icon-wrap svg{width:18px;height:18px}}
+@media(prefers-reduced-motion:reduce){.nav-active-bubble{transition:none}}
+/* Keep touch movement on the compositor; do not animate layout or paint on every frame. */
+.page-track{will-change:transform;backface-visibility:hidden;transform-style:preserve-3d;transition:transform var(--swipe-duration,0ms) cubic-bezier(.18,.78,.22,1)}
+.page-slide{backface-visibility:hidden;transform:translateZ(0)}
+.main-content{overscroll-behavior-x:contain}
