@@ -278,3 +278,50 @@ html,body,#root,.app-shell,.main-content,.page-track,.page-slide,.detail-sheet,
   min-width:50%!important;
   max-width:none!important;
 }
+
+
+/* Long-press ranking reorder: lift the selected row and show its insertion point. */
+.rank-row-editable{
+  position:relative;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+  transition:opacity .18s ease,transform .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.rank-row-dragging{
+  z-index:5;
+  opacity:.58;
+  transform:scale(.975);
+  background:linear-gradient(110deg,rgba(216,170,103,.17),rgba(216,170,103,.06));
+  border:1px solid rgba(216,170,103,.45);
+  border-radius:12px;
+  box-shadow:0 12px 30px rgba(0,0,0,.32),inset 0 0 0 1px rgba(255,255,255,.04);
+}
+.rank-drop-marker{
+  position:absolute;
+  z-index:6;
+  left:0;
+  right:0;
+  top:-2px;
+  height:3px;
+  border-radius:3px;
+  background:#e4bd7d;
+  box-shadow:0 0 12px rgba(228,189,125,.65);
+  pointer-events:none;
+}
+.rank-drag-grip{
+  display:flex;
+  flex:none;
+  flex-direction:column;
+  gap:3px;
+  padding:10px 5px 10px 10px;
+  opacity:.48;
+}
+.rank-drag-grip i{
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:#d8aa67;
+}
+.rank-row-dragging .rank-drag-grip{opacity:1}
