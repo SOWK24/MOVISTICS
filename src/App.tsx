@@ -220,11 +220,13 @@ function App() {
     if (!touch.current || swipeAnimating) return
     const dx = event.touches[0].clientX - touch.current.x
     const dy = event.touches[0].clientY - touch.current.y
-    if (Math.abs(dx) < 5 || Math.abs(dx) < Math.abs(dy) * 1.05) return
+    if (Math.abs(dx) < 3 || Math.abs(dx) < Math.abs(dy) * 1.08) return
     const nextIndex = Math.max(0, Math.min(tabs.length - 1, activeIndex + (dx < 0 ? 1 : -1)))
-    if (nextIndex === activeIndex) return
+    if (nextIndex === activeIndex) { pageTrackRef.current?.style.setProperty('--swipe-offset', (dx * 0.18) + 'px'); return }
+    const nextTab = tabs[nextIndex].id
     const side = dx < 0 ? 'left' : 'right'
-    if (swipeDirection !== side || swipePreview !== tabs[nextIndex].id) { setSwipeDirection(side); setSwipePreview(tabs[nextIndex].id) }
+    if (swipeDirection !== side || swipePreview !== nextTab) { setSwipeDirection(side); setSwipePreview(nextTab) }
+    pendingSwipe.current = nextTab
     pageTrackRef.current?.style.setProperty('--swipe-offset', dx + 'px')
   }
   const onTouchEnd = (event: TouchEvent<HTMLElement>) => {
@@ -235,11 +237,14 @@ function App() {
     const elapsed = Math.max(1, performance.now() - start.at)
     const velocity = Math.abs(dx) / elapsed
     touch.current = null
-    if (!swipePreview || (Math.abs(dx) < 28 && velocity < 0.28) || Math.abs(dx) < Math.abs(dy) * 1.1) {
-      if (swipePreview) { pendingSwipe.current = null; setSwipeAnimating(true); setSwipeOffset(0); pageTrackRef.current?.style.setProperty('--swipe-offset', '0px') }
+    const targetTab = pendingSwipe.current || swipePreview
+    const shouldChange = targetTab && (Math.abs(dx) >= 16 || velocity >= 0.12) && Math.abs(dx) >= Math.abs(dy) * 1.08
+    if (!shouldChange) {
+      pendingSwipe.current = null
+      if (swipePreview) { setSwipeAnimating(true); setSwipeOffset(0); pageTrackRef.current?.style.setProperty('--swipe-offset', '0px') }
       return
     }
-    pendingSwipe.current = swipePreview
+    pendingSwipe.current = targetTab
     setSwipeAnimating(true)
     setSwipeOffset(dx < 0 ? -window.innerWidth : window.innerWidth)
   }
