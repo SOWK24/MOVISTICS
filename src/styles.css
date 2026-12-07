@@ -381,3 +381,33 @@ html,body,#root,.app-shell,.main-content,.page-track,.page-slide,.detail-sheet,
   border-color:#a6c5a9;
 }
 .poster-card[role="button"]{cursor:pointer}
+
+/* Curated Top 50 and discovery feed */
+.rank-feature{min-height:76px;padding:14px 16px}
+.rank-feature h3{font-size:16px;letter-spacing:-.25px}
+.rank-feature p{font-size:10px;line-height:1.4}
+.top-count{min-width:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;letter-spacing:0}
+.top-count strong{font:700 25px/1 'Space Grotesk';color:#f0d09c}
+.top-count b{font:500 10px/1.2 'DM Sans';color:#b9a17c;letter-spacing:.3px}
+.rank-manage-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 8px;padding:12px 13px;border:1px solid var(--line);border-radius:9px;background:#12141a}
+.rank-manage-bar>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.rank-manage-bar strong{font-size:11px}
+.rank-manage-bar small{font-size:9px;color:var(--muted)}
+.rank-manage-button{flex:none;border:1px solid #d8aa6755;background:#d8aa6714;color:#e4c28e;border-radius:7px;padding:9px 11px;font-size:10px;font-weight:600}
+.rank-picker{max-height:340px;overflow:auto;margin:8px 0 14px;padding:12px;border:1px solid #d8aa6730;border-radius:10px;background:#111319}
+.rank-picker-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:#e7c58e;font-size:11px}
+.rank-picker-heading span{font-size:10px;color:var(--muted)}
+.rank-pick-row{display:flex;align-items:center;gap:10px;width:100%;padding:8px 2px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left}
+.rank-pick-row img{width:34px;height:48px;object-fit:cover;border-radius:4px}
+.rank-pick-row>span{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.rank-pick-row strong{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank-pick-row small{font-size:9px;color:var(--muted)}
+.rank-pick-row i{width:23px;height:23px;display:grid;place-items:center;border:1px solid #ffffff25;border-radius:50%;font-style:normal;color:#a8abb4}
+.rank-pick-row.selected i{background:#d8aa6720;border-color:#d8aa6777;color:#e7c58e}
+.rank-row-editable{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.rank-row-dragging{opacity:.42;transform:scale(.985);background:#d8aa6710;border-radius:8px}
+.explore-discovery{margin-top:27px}
+.explore-section-heading{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:24px 0 3px}
+.explore-section-heading h3{font:600 19px 'Space Grotesk';letter-spacing:-.4px;margin-top:5px}
+.explore-live{font-size:8px;color:#9c8b73;white-space:nowrap}
+.explore-discovery .horizontal-posters{padding-top:13px}
