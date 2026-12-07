@@ -66,8 +66,8 @@ function mapTmdb(item: TmdbItem): CatalogItem | null {
     genre: (item.genre_ids || []).map((id) => TMDB_GENRES[id]).filter(Boolean).slice(0, 2).join(' · ') || 'Non renseigné',
     duration: runtime ? (isMovie ? `${Math.floor(runtime / 60)} h ${runtime % 60}` : `${runtime} min / épisode`) : 'Durée inconnue',
     rating: Math.round((item.vote_average || 0) * 10) / 10,
-    poster: item.poster_path ? `${TMDB_IMAGE}/w500${item.poster_path}` : '',
-    backdrop: item.backdrop_path ? `${TMDB_IMAGE}/w1280${item.backdrop_path}` : '',
+    poster: item.poster_path ? `${TMDB_IMAGE}/w500${item.poster_path}` : item.backdrop_path ? `${TMDB_IMAGE}/w500${item.backdrop_path}` : '',
+    backdrop: item.backdrop_path ? `${TMDB_IMAGE}/w1280${item.backdrop_path}` : item.poster_path ? `${TMDB_IMAGE}/w1280${item.poster_path}` : '',
     synopsis: item.overview || 'Aucun synopsis disponible pour le moment.',
   }
 }
@@ -84,7 +84,7 @@ function mapAniList(item: AniListItem): CatalogItem {
     duration: item.duration ? `${item.duration} min / épisode` : episodes,
     rating: Math.round((item.averageScore || 0) / 10 * 10) / 10,
     poster: item.coverImage?.extraLarge || item.coverImage?.large || '',
-    backdrop: item.bannerImage || '',
+    backdrop: item.bannerImage || item.coverImage?.extraLarge || item.coverImage?.large || '',
     synopsis: (item.description || 'Aucun synopsis disponible.').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&#039;/g, "'").trim(),
     aliases: [...new Set([item.title.romaji, item.title.english, item.title.native, ...(item.synonyms || [])].filter((value): value is string => Boolean(value && value.trim() && value.trim().toLocaleLowerCase() !== title.toLocaleLowerCase())).map((value) => value.trim()))],
   }
@@ -131,4 +131,36 @@ export async function searchCatalog(query: string, kind: 'Tout' | CatalogKind, s
   const unique = new Map<number, CatalogItem>()
   results.flat().forEach((item) => unique.set(item.id, item))
   return [...unique.values()]
+}
+
+export async function fetchArtwork(title: string, kind: CatalogKind, year: number, signal: AbortSignal): Promise<{ poster: string; backdrop: string } | null> {
+  const key = import.meta.env.VITE_TMDB_API_KEY
+  if (kind === 'Animé') {
+    const response = await fetch('https://graphql.anilist.co', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal,
+      body: JSON.stringify({ query: `query ($search: String) { Page(page: 1, perPage: 8) { media(search: $search, type: ANIME, sort: SEARCH_MATCH) { startDate { year } coverImage { extraLarge large } bannerImage } } }`, variables: { search: title } }),
+    })
+    if (!response.ok) return null
+    const data = await response.json() as { data?: { Page?: { media?: Array<{ startDate: { year?: number }; coverImage?: { extraLarge?: string; large?: string }; bannerImage?: string }> } } }
+    const items = data.data?.Page?.media || []
+    const item = items.sort((a,b) => Math.abs((a.startDate.year || year)-year)-Math.abs((b.startDate.year || year)-year))[0]
+    const poster = item?.coverImage?.extraLarge || item?.coverImage?.large || item?.bannerImage || ''
+    return poster ? { poster, backdrop: item?.bannerImage || poster } : null
+  }
+  if (!key) return null
+  const params = new URLSearchParams({ api_key:key, language:'fr-FR', query:title, include_adult:'false', page:'1' })
+  const response = await fetch(`https://api.themoviedb.org/3/search/multi?${params}`, { signal })
+  if (!response.ok) return null
+  const data = await response.json() as { results?: Array<TmdbItem & { media_type?: 'movie'|'tv'|'person' }> }
+  const expected = kind === 'Film' ? 'movie' : 'tv'
+  const candidates = (data.results || []).filter(item => item.media_type === expected && (item.poster_path || item.backdrop_path))
+  const item = candidates.sort((a,b) => {
+    const ay = Number((a.release_date || a.first_air_date || '').slice(0,4)) || year
+    const by = Number((b.release_date || b.first_air_date || '').slice(0,4)) || year
+    return Math.abs(ay-year)-Math.abs(by-year)
+  })[0]
+  if (!item) return null
+  const poster = item.poster_path ? `${TMDB_IMAGE}/w500${item.poster_path}` : `${TMDB_IMAGE}/w500${item.backdrop_path}`
+  const backdrop = item.backdrop_path ? `${TMDB_IMAGE}/w1280${item.backdrop_path}` : poster
+  return { poster, backdrop }
 }
