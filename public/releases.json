@@ -6,50 +6,6 @@
   ],
   "releases": [
     {
-      "id": "tmdb-Film-313369",
-      "title": "La La Land",
-      "kind": "Film",
-      "releaseDate": "2017-01-25",
-      "poster": "https://image.tmdb.org/t/p/w500/5KIj6aioW1UtUT1IV0qqW5iZbNH.jpg",
-      "overview": "Au cœur de Los Angeles, une actrice en devenir prénommée Mia sert des cafés entre deux auditions. De son côté, Sebastian, passionné de jazz, joue du piano dans des clubs miteux pour assurer sa subsistance. Tous deux sont bien loin de la vie rêvée à laquelle ils aspirent… Le destin va réunir ces doux rêveurs, mais leur coup de foudre résistera-t-il aux tentations, aux déceptions, et à la vie trépidante d’Hollywood ?",
-      "popularity": 26.8719,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Film-1000597",
-      "title": "Jeff Panacloc : À la poursuite de Jean-Marc",
-      "kind": "Film",
-      "releaseDate": "2023-12-20",
-      "poster": "https://image.tmdb.org/t/p/w500/vC91WKIveVFDUKsstl55vjTfQ0A.jpg",
-      "overview": "Jeff, homme calme et un peu candide, croise la route de Jean-Marc, un singe en peluche tout juste échappé d’une base militaire. Particularité : cette peluche... est vivante. Jean-Marc, sans gêne et sans filtre, embarque alors Jeff dans une aventure déjantée. Entre course-poursuite, rires et situations loufoques, rien ne va se passer comme prévu !",
-      "popularity": 1.2472,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Film-1816495",
-      "title": "Terre à l'horizon",
-      "kind": "Film",
-      "releaseDate": "2026-10-28",
-      "poster": "https://image.tmdb.org/t/p/w500/e9HcnAUBbqsDtv7e8zZ42o4z0yC.jpg",
-      "overview": "Terre à l'horizon nous embarque sur les rails de l’Europe, en quête de réponses à l'une des grandes questions de notre siècle : peut-on imaginer un futur dans l'Espace pour l'humanité, à l'ère de la crise écologique, qui nous invite plutôt à tourner notre regard vers la Terre et la vie qu'elle abrite ? On y suit un groupe de jeunes scientifiques et vidéastes, partis rencontrer astronautes, chercheurs et chercheuses, ingénieur.es et politiques, pour faire émerger des questions et réponses autour de ces grands enjeux, en explorer jusqu'aux intimes profondeurs de leurs liens à la Terre et à l'Espace.",
-      "popularity": 0.1128,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Film-1765072",
-      "title": "You Can See Everything",
-      "kind": "Film",
-      "releaseDate": "2026-12-01",
-      "poster": "https://image.tmdb.org/t/p/w500/hzRa2W9PIZkAwuijlsSMbte0bfq.jpg",
-      "overview": "Trente-quatre jours avant son incarcération, Elizabeth Holmes, ancienne figure de la Silicon Valley et fondatrice déchue de Theranos, condamnée à plus de onze ans de prison pour avoir escroqué ses investisseurs, invite une équipe à filmer son quotidien.Mais ce qui devait être le portrait intime d’une figure aussi énigmatique que controversée se transforme en une odyssée vertigineuse de trois ans, où les frontières entre vérité, illusion et manipulation se brouillent dangereusement. Avec YOU CAN SEE EVERYTHING, Nathan Fielder et Lance Oppenheim repoussent les frontières du cinéma et nous entraînent dans une expérience aussi troublante qu’imprévisible",
-      "popularity": 101.9801,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
       "id": "tmdb-Série-228696",
       "title": "Karters",
       "kind": "Série",
