@@ -414,3 +414,21 @@ html,body,#root,.app-shell,.main-content,.page-track,.page-slide,.detail-sheet,
 
 /* Long-press ranking rows must keep receiving pointer movement while dragging. */
 .rank-row-editable{touch-action:none}
+
+/* Rendering performance: keep animation work on compositor-friendly properties. */
+.poster-image-wrap img,.hero-backdrop,.hero-poster img,.detail-backdrop img,.detail-poster,.episode-still{
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+}
+.poster-image-wrap img{transform:translateZ(0);transition:transform .28s cubic-bezier(.2,.75,.25,1),opacity .2s ease}
+.poster-card:active .poster-image-wrap img{transform:translateZ(0) scale(.975)}
+.detail-sheet,.page-track,.nav-active-bubble{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+@media (hover:hover) and (pointer:fine){
+  .poster-card:hover .poster-image-wrap img{transform:translateZ(0) scale(1.035)}
+}
+@media (hover:none){
+  .poster-image-wrap img{transition:opacity .18s ease}
+}
+@media (prefers-reduced-motion:reduce){
+  .poster-image-wrap img,.detail-sheet,.page-track,.nav-active-bubble{transition:none!important}
+}
