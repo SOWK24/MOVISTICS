@@ -174,11 +174,6 @@ function App() {
     setToast(message)
     window.setTimeout(() => setToast(''), 2200)
   }
-  const toggleCollection = (work: Work) => {
-    if (!works.some((item) => item.id === work.id)) setCatalogCache((current) => ({ ...current, [work.id]: work }))
-    setCollection((current) => current.includes(work.id) ? current.filter((id) => id !== work.id) : [...current, work.id])
-    notify(collection.includes(work.id) ? 'Retiré de ta collection' : 'Ajouté à ta collection')
-  }
   const setWorkStatus = (work: Work, status: 'Terminé' | 'En cours') => {
     if (!works.some(item => item.id === work.id)) setCatalogCache(current => ({ ...current, [work.id]: work }))
     setCollection(current => current.includes(work.id) ? current : [...current, work.id])
