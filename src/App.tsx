@@ -55,7 +55,7 @@ function SafeImage({ src, fallbackSrc, alt = '', ...props }: ImgHTMLAttributes<H
 
 function Poster({ work, onClick, onMarkComplete, compact = false }: { work: Work; onClick: () => void; onMarkComplete?: (work: Work) => void; compact?: boolean }) {
   return (
-    <button className={`poster-card ${compact ? 'poster-card--compact' : ''}`} onClick={onClick} aria-label={`Ouvrir ${work.title}`}>
+    <div className={`poster-card ${compact ? 'poster-card--compact' : ''}`} role="button" tabIndex={0} onClick={onClick} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onClick() } }} aria-label={`Ouvrir ${work.title}`}>
       <div className="poster-image-wrap">
         <SafeImage src={work.poster} fallbackSrc={work.backdrop} alt={`Affiche de ${work.title}`} loading="lazy" />
         {onMarkComplete && <button type="button" className={work.status === 'Terminé' || work.status === 'Vu' ? 'poster-quick-complete is-complete' : 'poster-quick-complete'} title="Marquer comme terminé" aria-label={'Marquer ' + work.title + ' comme terminé'} onClick={event => { event.stopPropagation(); if (work.status !== 'Terminé' && work.status !== 'Vu') onMarkComplete(work) }}><Check size={12}/></button>}
@@ -65,7 +65,7 @@ function Poster({ work, onClick, onMarkComplete, compact = false }: { work: Work
       </div>
       <span className="poster-title">{work.title}</span>
       <span className="poster-meta">{work.year} <i /> {work.kind}</span>
-    </button>
+    </div>
   )
 }
 
