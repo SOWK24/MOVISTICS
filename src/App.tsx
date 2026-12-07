@@ -102,7 +102,8 @@ function App() {
   const [episodeRuntimes, setEpisodeRuntimes] = useState<Record<number, Record<number, number>>>(() => { try { return JSON.parse(window.localStorage.getItem('movistics:episode-runtimes') || '{}') as Record<number, Record<number, number>> } catch { return {} } })
   const [rankOrders, setRankOrders] = useState<Record<string, number[]>>(() => { try { return JSON.parse(window.localStorage.getItem('movistics:rank-orders') || '{}') as Record<string, number[]> } catch { return {} } })
   const [rankFilter, setRankFilter] = useState<'Film' | 'Série' | 'Animé'>('Film')
-  const touch = useRef<{ x: number; y: number } | null>(null)
+  const touch = useRef<{ x: number; y: number; at: number } | null>(null)
+  const pageTrackRef = useRef<HTMLDivElement | null>(null)
   const pendingSwipe = useRef<Tab | null>(null)
   const artworkController = useRef<AbortController | null>(null)
   const [swipeOffset, setSwipeOffset] = useState(0)
@@ -213,26 +214,29 @@ function App() {
     const target = event.target as HTMLElement
     if (target.closest('input, textarea, a, [data-no-swipe], .horizontal-posters')) return
     const point = event.touches[0]
-    touch.current = { x: point.clientX, y: point.clientY }
+    touch.current = { x: point.clientX, y: point.clientY, at: performance.now() }
   }
   const onTouchMove = (event: TouchEvent<HTMLElement>) => {
     if (!touch.current || swipeAnimating) return
     const dx = event.touches[0].clientX - touch.current.x
     const dy = event.touches[0].clientY - touch.current.y
-    if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy) * 1.15) return
+    if (Math.abs(dx) < 5 || Math.abs(dx) < Math.abs(dy) * 1.05) return
     const nextIndex = Math.max(0, Math.min(tabs.length - 1, activeIndex + (dx < 0 ? 1 : -1)))
     if (nextIndex === activeIndex) return
     const side = dx < 0 ? 'left' : 'right'
     if (swipeDirection !== side || swipePreview !== tabs[nextIndex].id) { setSwipeDirection(side); setSwipePreview(tabs[nextIndex].id) }
-    setSwipeOffset(dx)
+    pageTrackRef.current?.style.setProperty('--swipe-offset', dx + 'px')
   }
   const onTouchEnd = (event: TouchEvent<HTMLElement>) => {
     if (!touch.current || swipeAnimating) return
-    const dx = event.changedTouches[0].clientX - touch.current.x
-    const dy = event.changedTouches[0].clientY - touch.current.y
+    const start = touch.current
+    const dx = event.changedTouches[0].clientX - start.x
+    const dy = event.changedTouches[0].clientY - start.y
+    const elapsed = Math.max(1, performance.now() - start.at)
+    const velocity = Math.abs(dx) / elapsed
     touch.current = null
-    if (!swipePreview || Math.abs(dx) < 65 || Math.abs(dx) < Math.abs(dy) * 1.25) {
-      if (swipePreview) { pendingSwipe.current = null; setSwipeAnimating(true); setSwipeOffset(0) }
+    if (!swipePreview || (Math.abs(dx) < 28 && velocity < 0.28) || Math.abs(dx) < Math.abs(dy) * 1.1) {
+      if (swipePreview) { pendingSwipe.current = null; setSwipeAnimating(true); setSwipeOffset(0); pageTrackRef.current?.style.setProperty('--swipe-offset', '0px') }
       return
     }
     pendingSwipe.current = swipePreview
@@ -281,19 +285,19 @@ function App() {
       </header>
 
       <main className="main-content">
-        <div className="page-track" onTransitionEnd={onTrackTransitionEnd} style={{ '--swipe-offset': swipeOffset + 'px', '--swipe-base': swipeDirection === 'right' ? '-50%' : '0%', '--swipe-duration': swipeAnimating ? '340ms' : '0ms' } as CSSProperties}>
+        <div ref={pageTrackRef} className="page-track" onTransitionEnd={onTrackTransitionEnd} style={{ '--swipe-offset': swipeOffset + 'px', '--swipe-base': swipeDirection === 'right' ? '-50%' : '0%', '--swipe-duration': swipeAnimating ? '220ms' : '0ms' } as CSSProperties}>
           {swipePreview && swipeDirection === 'right' && <div className="page-slide" key={swipePreview}>{renderPage(swipePreview)}</div>}
           <div className="page-slide" key={active}>{renderPage(active)}</div>
           {swipePreview && swipeDirection === 'left' && <div className="page-slide" key={swipePreview}>{renderPage(swipePreview)}</div>}
         </div>
       </main>
 
-      {!selected && <nav className="bottom-nav" aria-label="Navigation principale">
+      {!selected && <nav className="bottom-nav" aria-label="Navigation principale" style={{ '--active-index': activeIndex } as CSSProperties}>
+        <i className="nav-active-bubble" aria-hidden="true" />
         {tabs.map(({ id, label, icon: Icon }) => (
           <button key={id} className={active === id ? 'nav-item active' : 'nav-item'} onClick={() => changeTab(id)}>
             <span className="nav-icon-wrap"><Icon size={19} strokeWidth={active === id ? 2.3 : 1.8}/></span>
             <span>{label}</span>
-            {active === id && <i className="nav-indicator" />}
           </button>
         ))}
       </nav>}
