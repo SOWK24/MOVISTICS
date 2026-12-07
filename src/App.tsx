@@ -5,7 +5,7 @@ import { fetchUpcomingReleases, type ReleaseItem } from './services/releases'
 import {
   Activity, ArrowDownRight, ArrowRight, BarChart3, CalendarDays, Check,
   ChevronRight, Clock3, Eye, Film, Flame, Home, Layers3, Library, ListFilter,
-  Play, Plus, Search, Sparkles, Star, Trophy, Tv, X,
+  Play, Plus, Search, Star, Trophy, Tv, X,
 } from 'lucide-react'
 
 type Kind = 'Film' | 'Série' | 'Animé'
