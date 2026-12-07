@@ -1,4 +1,4 @@
-const CACHE_NAME = 'movistics-shell-v3'
+const CACHE_NAME = 'movistics-shell-v4'
 const BASE_PATH = new URL(self.registration.scope).pathname
 const APP_SHELL = [BASE_PATH, `${BASE_PATH}manifest.webmanifest`, `${BASE_PATH}movistics-icon.svg`]
 
