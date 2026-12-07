@@ -182,3 +182,46 @@ html,body,#root,.app-shell{
 input,textarea,select{
   font-size:16px;
 }
+
+
+/* Final iPhone Safari guard: keep form text above the auto-zoom threshold */
+html,body,#root,.app-shell,.main-content,.page-track,.page-slide{
+  max-width:100%;
+  -webkit-text-size-adjust:100%!important;
+}
+.search-field,
+.search-field input,
+.search-field input:focus,
+input[type="text"],
+input[type="search"],
+input:not([type]){
+  font-size:17px!important;
+  -webkit-text-size-adjust:100%!important;
+}
+.search-field input{
+  min-width:0;
+  width:100%;
+  transform:none!important;
+  zoom:1;
+  -webkit-appearance:none!important;
+  appearance:none!important;
+}
+
+/* Remove the stray horizontal page scrollbar without disabling inner carousels */
+html,body{
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden!important;
+  overscroll-behavior-x:none;
+}
+#root,.app-shell{
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden!important;
+}
+body::-webkit-scrollbar,
+html::-webkit-scrollbar{
+  display:none!important;
+  width:0!important;
+  height:0!important;
+}
