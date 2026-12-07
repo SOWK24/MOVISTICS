@@ -167,7 +167,7 @@ function App() {
     return [...merged.values()].filter((work) => filter === 'Tout' || work.kind === filter)
   }, [query, filter, remoteResults])
 
-  const allWorks = [...works, ...Object.values(catalogCache)].map(work => ({ ...work, status: watchStatuses[work.id] || (work.status === 'Vu' ? 'Terminé' : work.status === 'En cours' ? 'En cours' : undefined) }))
+  const allWorks = [...works, ...Object.values(catalogCache)].map(work => { const originalStatus = 'status' in work ? work.status : undefined; return { ...work, status: watchStatuses[work.id] || (originalStatus === 'Vu' ? 'Terminé' : originalStatus === 'En cours' ? 'En cours' : undefined) } })
   const myWorks = allWorks.filter((work) => collection.includes(work.id))
   const wishlistWorks = allWorks.filter(work => watchlist.includes(work.id))
   const notify = (message: string) => {
@@ -465,3 +465,5 @@ function DetailModal({ work, status, inWishlist, watchedEpisodes, onClose, onSet
     </div>
   </section></div>
 }
+
+export default App
