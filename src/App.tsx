@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { TouchEvent } from 'react'
 import { searchCatalog, type CatalogItem } from './services/catalog'
+import { fetchUpcomingReleases, type ReleaseItem } from './services/releases'
 import {
   Activity, ArrowDownRight, ArrowRight, BarChart3, CalendarDays, Check,
   ChevronRight, Clock3, Eye, Film, Flame, Home, Layers3, Library, ListFilter,
@@ -36,6 +37,7 @@ const works: Work[] = [
 const tabs = [
   { id: 'home', label: 'Accueil', icon: Home },
   { id: 'search', label: 'Explorer', icon: Search },
+  { id: 'upcoming', label: 'À venir', icon: CalendarDays },
   { id: 'library', label: 'Collection', icon: Library },
   { id: 'stats', label: 'Stats', icon: BarChart3 },
   { id: 'rank', label: 'Top', icon: Trophy },
@@ -195,6 +197,7 @@ function App() {
               <div className="poster-grid">{filtered.map((work) => <Poster key={work.id} work={work} onClick={() => openWork(work)} />)}</div>
             </section>
           )}
+          {active === 'upcoming' && <UpcomingPage />}
           {active === 'library' && <LibraryPage items={myWorks} onOpen={openWork} onExplore={() => changeTab('search')} />}
           {active === 'stats' && <StatsPage />}
           {active === 'rank' && <RankPage kind={rankFilter} setKind={setRankFilter} onOpen={openWork} />}
@@ -246,6 +249,73 @@ function HomePage({ onOpen, onExplore, onLibrary }: { onOpen: (work: Work) => vo
         <div><span className="eyebrow">TA COLLECTION</span><h3>Tes histoires.<br/><em>Tes statistiques.</em></h3><p>Retrouve tout ce que tu as regardé au même endroit.</p><button className="outline-button" onClick={onLibrary}>Voir ma collection <ArrowRight size={15}/></button></div>
         <div className="promo-orbit"><div className="orbit-ring"/><div className="orbit-core"><Activity size={27}/></div><span className="orbit-dot dot-a"/><span className="orbit-dot dot-b"/></div>
       </section>
+    </section>
+  )
+}
+
+
+function UpcomingPage() {
+  const [releases, setReleases] = useState<ReleaseItem[]>([])
+  const [kind, setKind] = useState<'Tout' | 'Film' | 'Série' | 'Animé'>('Tout')
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [lastUpdated, setLastUpdated] = useState<Date | null>(null)
+  const [refreshKey, setRefreshKey] = useState(0)
+
+  useEffect(() => {
+    const controller = new AbortController()
+    setLoading(true)
+    setError('')
+    fetchUpcomingReleases(controller.signal).then((items) => {
+      if (controller.signal.aborted) return
+      setReleases(items)
+      setLastUpdated(new Date())
+    }).catch((reason: unknown) => {
+      if (!controller.signal.aborted) setError(reason instanceof Error ? reason.message : 'Le calendrier est indisponible.')
+    }).finally(() => {
+      if (!controller.signal.aborted) setLoading(false)
+    })
+    return () => controller.abort()
+  }, [refreshKey])
+
+  const shown = useMemo(() => releases.filter((item) => kind === 'Tout' || item.kind === kind), [releases, kind])
+  const grouped = useMemo(() => {
+    const groups = new Map<string, ReleaseItem[]>()
+    shown.forEach((item) => {
+      const key = item.releaseDate.slice(0, 7)
+      groups.set(key, [...(groups.get(key) || []), item])
+    })
+    return [...groups.entries()]
+  }, [shown])
+  const monthLabel = (key: string) => new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric', timeZone: 'Europe/Paris' }).format(new Date(`${key}-01T12:00:00`))
+  const dayLabel = (value: string) => new Intl.DateTimeFormat('fr-FR', { weekday: 'short', day: '2-digit', month: 'short', timeZone: 'Europe/Paris' }).format(new Date(value.length === 10 ? `${value}T12:00:00` : value))
+  const hasTmdb = releases.some((item) => item.source === 'TMDB')
+  return (
+    <section className="page-section upcoming-page">
+      <div className="eyebrow"><span className="eyebrow-line"/> LE RADAR DES SORTIES</div>
+      <div className="page-heading-row"><div><h1>À venir<span className="accent">.</span></h1><p className="muted">Les prochaines histoires à ne pas manquer.</p></div><button className="soft-icon" onClick={() => setRefreshKey((value) => value + 1)} aria-label="Actualiser le calendrier" disabled={loading}><Activity size={18}/></button></div>
+      <div className="release-hero"><div><span className="release-kicker"><Sparkles size={13}/> TON AGENDA CULTUREL</span><strong>Les prochaines sorties,<br/><em>en un seul endroit.</em></strong><p>Un calendrier actualisé depuis les catalogues spécialisés.</p></div><CalendarDays size={43}/></div>
+      <div className="filter-row">{(['Tout','Film','Série','Animé'] as const).map((item)=><button key={item} className={kind===item?'filter-chip active':'filter-chip'} onClick={()=>setKind(item)}>{item}</button>)}</div>
+      <div className="release-status-row"><span>{shown.length} SORTIES RÉFÉRENCÉES</span><span>{lastUpdated ? `Actualisé à ${lastUpdated.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}` : 'Mise à jour automatique à l’ouverture'}</span></div>
+      {loading && <div className="release-empty"><Activity size={20}/><span>Actualisation des calendriers…</span></div>}
+      {error && <div className="release-error">{error}<button onClick={() => setRefreshKey((value) => value + 1)}>Réessayer</button></div>}
+      {!loading && !error && shown.length === 0 && <div className="release-empty"><CalendarDays size={24}/><strong>Aucune sortie à afficher</strong><span>Les prochaines dates apparaîtront ici dès qu'elles seront publiées par les catalogues.</span></div>}
+      {!loading && grouped.map(([month, items]) => (
+        <section className="release-month" key={month}>
+          <div className="release-month-heading"><span>{monthLabel(month)}</span><i/></div>
+          <div className="release-list">
+            {items.map((item) => (
+              <article className="release-card" key={item.id}>
+                <div className="release-date"><strong>{new Date(item.releaseDate.length === 10 ? `${item.releaseDate}T12:00:00` : item.releaseDate).toLocaleDateString('fr-FR',{day:'2-digit',timeZone:'Europe/Paris'})}</strong><span>{new Date(item.releaseDate.length === 10 ? `${item.releaseDate}T12:00:00` : item.releaseDate).toLocaleDateString('fr-FR',{weekday:'short',timeZone:'Europe/Paris'}).replace('.','')}</span></div>
+                {item.poster ? <img className="release-poster" src={item.poster} alt={`Affiche de ${item.title}`} loading="lazy"/> : <div className="release-poster release-poster-placeholder"><Film size={19}/></div>}
+                <div className="release-info"><div className="release-meta"><span>{item.kind}</span><span>{item.source}</span></div><strong>{item.title}</strong><p>{item.overview}</p><small>{item.dateStatus}</small></div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+      {!hasTmdb && !loading && <p className="demo-note">Le calendrier des animés est connecté. Pour enrichir aussi les films et séries, ajoute une clé API TMDB dans les variables d'environnement du projet.</p>}
+      <p className="demo-note">Les dates proviennent des catalogues sources et peuvent évoluer selon les territoires et les distributeurs. MOVISTICS affiche les dates disponibles, sans les présenter comme garanties.</p>
     </section>
   )
 }
