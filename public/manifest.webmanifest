@@ -2,7 +2,7 @@
   "id": "/",
   "name": "MOVISTICS",
   "short_name": "MOVISTICS",
-  "description": "Your watching universe.",
+  "description": "Ton univers de films, séries et animés.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
