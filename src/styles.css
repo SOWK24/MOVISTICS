@@ -166,3 +166,19 @@ body{overscroll-behavior-y:none}
 /* More responsive horizontal gestures on touch devices */
 .app-shell{touch-action:pan-y}
 .page-track{transform:translate3d(calc(var(--swipe-base,0%) + var(--swipe-offset,0px)),0,0);}
+
+
+/* iOS: prevent automatic input zoom and page pinch-zoom in the installed PWA */
+.search-field input{
+  font-size:16px!important;
+  line-height:1.35;
+  -webkit-appearance:none;
+  appearance:none;
+}
+html,body,#root,.app-shell{
+  -webkit-text-size-adjust:100%;
+  touch-action:pan-x pan-y;
+}
+input,textarea,select{
+  font-size:16px;
+}
