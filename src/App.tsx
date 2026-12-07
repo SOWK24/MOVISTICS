@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { TouchEvent } from 'react'
+import type { TouchEvent, ImgHTMLAttributes } from 'react'
 import { searchCatalog, type CatalogItem } from './services/catalog'
 import { fetchUpcomingReleases, type ReleaseItem } from './services/releases'
 import {
@@ -44,6 +44,12 @@ const tabs = [
   { id: 'rank', label: 'Top', icon: Trophy },
 ] as const
 type Tab = typeof tabs[number]['id']
+
+function SafeImage({ src, alt = '', ...props }: ImgHTMLAttributes<HTMLImageElement>) {
+  const [failed, setFailed] = useState(false)
+  const fallback = `${import.meta.env.BASE_URL}poster-fallback.svg`
+  return <SafeImage {...props} src={!failed && src ? src : fallback} alt={alt} onError={() => setFailed(true)} />
+}
 
 function Poster({ work, onClick, compact = false }: { work: Work; onClick: () => void; compact?: boolean }) {
   return (
@@ -161,11 +167,18 @@ function App() {
     const point = event.touches[0]
     touch.current = { x: point.clientX, y: point.clientY }
   }
+  const onTouchMove = (event: TouchEvent<HTMLElement>) => {
+    if (!touch.current) return
+    const dx = event.touches[0].clientX - touch.current.x
+    const dy = event.touches[0].clientY - touch.current.y
+    if (Math.abs(dx) > Math.abs(dy) * 1.15) event.currentTarget.style.setProperty('--swipe-x', dx + 'px')
+  }
   const onTouchEnd = (event: TouchEvent<HTMLElement>) => {
     if (!touch.current) return
     const dx = event.changedTouches[0].clientX - touch.current.x
     const dy = event.changedTouches[0].clientY - touch.current.y
     touch.current = null
+    event.currentTarget.style.removeProperty('--swipe-x')
     if (Math.abs(dx) < 65 || Math.abs(dx) < Math.abs(dy) * 1.25) return
     const nextIndex = Math.max(0, Math.min(tabs.length - 1, activeIndex + (dx < 0 ? 1 : -1)))
     if (nextIndex !== activeIndex) changeTab(tabs[nextIndex].id)
@@ -174,11 +187,11 @@ function App() {
   const openWork = (work: Work) => setSelected(work)
 
   return (
-    <div className="app-shell" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+    <div className="app-shell" onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd}>
       <div className="ambient ambient-one" /><div className="ambient ambient-two" />
       <header className="topbar">
         <button className="brand" onClick={() => changeTab('home')} aria-label="MOVISTICS accueil">
-          <span className="brand-mark">M<span>.</span></span>
+          <img className="brand-mark-image" src={`${import.meta.env.BASE_URL}movistics-mark.svg`} alt="" />
           <span className="brand-word">MOVISTICS</span>
         </button>
         <div className="topbar-actions">
@@ -230,7 +243,7 @@ function HomePage({ onOpen, onExplore, onLibrary }: { onOpen: (work: Work) => vo
   const featured = works[0]
   return (
     <section className="home-page">
-      <div className="welcome-row"><div><div className="eyebrow"><span className="eyebrow-line"/> TON ESPACE PERSONNEL</div><h1>Bonsoir, Paul<span className="accent">.</span></h1><p className="muted">Prêt à explorer ton univers ?</p></div><div className="date-pill"><Sparkles size={14}/> TON BILAN</div></div>
+      <div className="welcome-row"><h1>Bonsoir, Paul</h1></div>
       <button className="hero-card" onClick={() => onOpen(featured)}>
         <img className="hero-backdrop" src={featured.backdrop} alt="" />
         <div className="hero-shade"/>
@@ -250,10 +263,6 @@ function HomePage({ onOpen, onExplore, onLibrary }: { onOpen: (work: Work) => vo
       </section>
       <section className="continue-card">
         <div className="continue-icon"><Flame size={18}/></div><div className="continue-copy"><strong>Reprends là où tu en étais</strong><span>Attack on Titan · Saison 3</span><div className="progress-track"><i style={{width:'68%'}}/></div></div><button className="round-arrow" onClick={onLibrary}><ArrowRight size={17}/></button>
-      </section>
-      <section className="bottom-promo">
-        <div><span className="eyebrow">TA COLLECTION</span><h3>Tes histoires.<br/><em>Tes statistiques.</em></h3><p>Retrouve tout ce que tu as regardé au même endroit.</p><button className="outline-button" onClick={onLibrary}>Voir ma collection <ArrowRight size={15}/></button></div>
-        <div className="promo-orbit"><div className="orbit-ring"/><div className="orbit-core"><Activity size={27}/></div><span className="orbit-dot dot-a"/><span className="orbit-dot dot-b"/></div>
       </section>
     </section>
   )
@@ -297,8 +306,8 @@ function UpcomingPage() {
   const hasTmdb = releases.some((item) => item.source === 'TMDB')
   return (
     <section className="page-section upcoming-page">
-      <div className="eyebrow"><span className="eyebrow-line"/> LE RADAR DES SORTIES</div>
-      <div className="page-heading-row"><div><h1>À venir<span className="accent">.</span></h1><p className="muted">Les prochaines histoires à ne pas manquer.</p></div><button className="soft-icon" onClick={() => setRefreshKey((value) => value + 1)} aria-label="Actualiser le calendrier" disabled={loading}><Activity size={18}/></button></div>
+      
+      <div className="page-heading-row"><div><h1>À venir<span className="accent">.</span></h1></div><button className="soft-icon" onClick={() => setRefreshKey((value) => value + 1)} aria-label="Actualiser le calendrier" disabled={loading}><Activity size={18}/></button></div>
       <div className="release-hero"><div><span className="release-kicker"><Sparkles size={13}/> TON AGENDA CULTUREL</span><strong>Les prochaines sorties,<br/><em>en un seul endroit.</em></strong><p>Un calendrier actualisé depuis les catalogues spécialisés.</p></div><CalendarDays size={43}/></div>
       <div className="filter-row">{(['Tout','Film','Série','Animé'] as const).map((item)=><button key={item} className={kind===item?'filter-chip active':'filter-chip'} onClick={()=>setKind(item)}>{item}</button>)}</div>
       <div className="release-status-row"><span>{shown.length} SORTIES RÉFÉRENCÉES</span><span>{lastUpdated ? `Actualisé à ${lastUpdated.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}` : 'Mise à jour automatique à l’ouverture'}</span></div>
@@ -332,16 +341,16 @@ function LibraryPage({ items, onOpen, onExplore }: { items: Work[]; onOpen: (wor
 }
 
 function StatsPage() {
-  return <section className="page-section"><div className="eyebrow"><span className="eyebrow-line"/> TON ANNÉE EN IMAGES</div><div className="page-heading-row"><div><h1>Statistiques<span className="accent">.</span></h1><p className="muted">Chaque minute raconte une histoire.</p></div><button className="period-button"><CalendarDays size={15}/> 2026 <ChevronRight size={14}/></button></div><div className="stats-feature"><div><span className="stats-label">TEMPS DE VISIONNAGE TOTAL</span><strong>248<span>h</span> 36<span>min</span></strong><p><span className="positive">+12,8%</span> par rapport à la période précédente</p></div><div className="stats-graphic"><div className="graphic-ring"><span>68<small>%</small></span></div></div></div><div className="stats-grid"><div className="metric-card"><Film size={17}/><strong>42</strong><span>Films regardés</span></div><div className="metric-card"><Tv size={17}/><strong>18</strong><span>Séries suivies</span></div><div className="metric-card"><Layers3 size={17}/><strong>386</strong><span>Épisodes vus</span></div><div className="metric-card"><Star size={17}/><strong>8,4</strong><span>Note moyenne</span></div></div><div className="chart-card"><div className="section-title-row"><div><span className="eyebrow">RÉGULARITÉ</span><h3>Ton activité</h3></div><span className="chart-legend"><i/> Heures regardées</span></div><div className="bar-chart">{[32,48,38,70,55,86,62,46,76,58,94,68].map((height,i)=><div className="bar-column" key={i}><i style={{height:`${height}%`}}/><span>{['JAN','FÉV','MAR','AVR','MAI','JUN','JUI','AOÛ','SEP','OCT','NOV','DÉC'][i]}</span></div>)}</div></div><div className="insight-card"><Sparkles size={18}/><div><strong>Ton moment préféré</strong><p>Tu regardes principalement tes films et séries en soirée, entre 20 h et 23 h.</p></div></div><p className="demo-note">Données de démonstration — les statistiques seront calculées à partir de tes visionnages réels.</p></section>
+  return <section className="page-section"><div className="eyebrow"><span className="eyebrow-line"/> TON ANNÉE EN IMAGES</div><div className="page-heading-row"><div><h1>Statistiques<span className="accent">.</span></h1><p className="muted">Chaque minute raconte une histoire.</p></div><button className="period-button"><CalendarDays size={15}/> 2026 <ChevronRight size={14}/></button></div><div className="stats-feature"><div><span className="stats-label">TEMPS DE VISIONNAGE TOTAL</span><strong>248<span>h</span> 36<span>min</span></strong><p><span className="positive">+12,8%</span> par rapport à la période précédente</p></div><div className="stats-graphic"><div className="graphic-ring"><span>68<small>%</small></span></div></div></div><div className="stats-grid"><div className="metric-card"><Film size={17}/><strong>42</strong><span>Films regardés</span></div><div className="metric-card"><Tv size={17}/><strong>18</strong><span>Séries suivies</span></div><div className="metric-card"><Layers3 size={17}/><strong>386</strong><span>Épisodes vus</span></div><div className="metric-card"><Star size={17}/><strong>8,4</strong><span>Note moyenne</span></div></div><p className="demo-note">Données de démonstration — les statistiques seront calculées à partir de tes visionnages réels.</p></section>
 }
 
 function RankPage({ kind, setKind, onOpen }: { kind: Kind; setKind: (kind: Kind) => void; onOpen: (work: Work) => void }) {
   const ranked = works.filter((work)=>work.kind===kind).sort((a,b)=>b.rating-a.rating)
-  return <section className="page-section"><div className="eyebrow"><span className="eyebrow-line"/> TON PALMARÈS</div><div className="page-heading-row"><div><h1>Classements<span className="accent">.</span></h1><p className="muted">Tes coups de cœur, à ta façon.</p></div><Trophy className="heading-art" size={27}/></div><div className="rank-tabs">{(['Film','Série','Animé'] as const).map((item)=><button key={item} className={kind===item?'rank-tab active':'rank-tab'} onClick={()=>setKind(item)}>{item}s</button>)}</div><div className="rank-feature"><span className="rank-crown"><Trophy size={18}/></span><div><span className="eyebrow">TON TOP PERSONNEL</span><h3>Le classement ultime.</h3><p>Classe tes œuvres préférées et compose ton Top 50.</p></div><span className="top-count">TOP<br/><b>50</b></span></div><div className="rank-list">{ranked.map((work,index)=><button className="rank-row" key={work.id} onClick={()=>onOpen(work)}><span className={index===0?'rank-number first':'rank-number'}>{String(index+1).padStart(2,'0')}</span><img src={work.poster} alt=""/><span className="rank-info"><strong>{work.title}</strong><small>{work.year} · {work.genre}</small></span><span className="rank-score"><Star size={12} fill="currentColor"/>{work.rating.toFixed(1)}</span><ChevronRight size={16} className="rank-chevron"/></button>)}</div><p className="demo-note">Classement provisoire basé sur des notes fictives. Ton Top 50 sera personnalisable.</p></section>
+  return <section className="page-section"><div className="eyebrow"><span className="eyebrow-line"/> TON PALMARÈS</div><div className="page-heading-row"><div><h1>Classements<span className="accent">.</span></h1><p className="muted">Tes coups de cœur, à ta façon.</p></div><Trophy className="heading-art" size={27}/></div><div className="rank-tabs">{(['Film','Série','Animé'] as const).map((item)=><button key={item} className={kind===item?'rank-tab active':'rank-tab'} onClick={()=>setKind(item)}>{item}s</button>)}</div><div className="rank-feature"><span className="rank-crown"><Trophy size={18}/></span><div><h3>Top 50 des {kind === 'Animé' ? 'animés' : kind.toLowerCase() + 's'}</h3></div><span className="top-count">TOP<br/><b>50</b></span></div><div className="rank-list">{ranked.map((work,index)=><button className="rank-row" key={work.id} onClick={()=>onOpen(work)}><span className={index===0?'rank-number first':'rank-number'}>{String(index+1).padStart(2,'0')}</span><img src={work.poster} alt=""/><span className="rank-info"><strong>{work.title}</strong><small>{work.year} · {work.genre}</small></span><ChevronRight size={18} className="rank-chevron"/></button>)}</div><p className="demo-note">Classement provisoire basé sur des notes fictives. Ton Top 50 sera personnalisable.</p></section>
 }
 
 function DetailModal({ work, inCollection, onClose, onToggle }: { work: Work; inCollection: boolean; onClose: () => void; onToggle: () => void }) {
-  return <div className="modal-backdrop" onClick={onClose}><section className="detail-sheet" onClick={(event)=>event.stopPropagation()}><div className="detail-grab"/><button className="detail-close" onClick={onClose}><X size={18}/></button><div className="detail-backdrop"><img src={work.backdrop} alt=""/><div/></div><div className="detail-body"><div className="detail-main"><img className="detail-poster" src={work.poster} alt=""/><div className="detail-heading"><span className="eyebrow">{work.kind.toUpperCase()} · {work.year}</span><h2>{work.title}</h2><span className="detail-rating"><Star size={14} fill="currentColor"/>{work.rating.toFixed(1)} <small>/ 10</small></span></div></div><div className="detail-tags"><span>{work.genre}</span><span>{work.duration}</span><span>Tout public</span></div><h3>Synopsis</h3><p className="detail-synopsis">{work.synopsis}</p><div className="detail-facts"><div><small>FORMAT</small><strong>{work.kind}</strong></div><div><small>ANNÉE</small><strong>{work.year}</strong></div><div><small>DURÉE</small><strong>{work.duration}</strong></div></div><button className={inCollection?'collection-action added':'collection-action'} onClick={onToggle}>{inCollection?<><Check size={17}/> Dans ma collection</>:<><Plus size={17}/> Ajouter à ma collection</>}</button><p className="demo-note">Fiche de démonstration. Les informations complètes seront alimentées par les catalogues partenaires.</p></div></section></div>
+  return <div className="modal-backdrop" onClick={onClose}><section className="detail-sheet" onClick={(event)=>event.stopPropagation()}><button className="detail-close" onClick={onClose}><X size={18}/></button><div className="detail-backdrop"><img src={work.backdrop} alt=""/><div/></div><div className="detail-body"><div className="detail-main"><img className="detail-poster" src={work.poster} alt=""/><div className="detail-heading"><span className="eyebrow">{work.kind.toUpperCase()} · {work.year}</span><h2>{work.title}</h2><span className="detail-rating"><Star size={14} fill="currentColor"/>{work.rating.toFixed(1)} <small>/ 10</small></span></div></div><div className="detail-tags"><span>{work.genre}</span><span>{work.duration}</span><span>Tout public</span></div><h3>Synopsis</h3><p className="detail-synopsis">{work.synopsis}</p><div className="detail-facts"><div><small>FORMAT</small><strong>{work.kind}</strong></div><div><small>ANNÉE</small><strong>{work.year}</strong></div><div><small>DURÉE</small><strong>{work.duration}</strong></div></div><button className={inCollection?'collection-action added':'collection-action'} onClick={onToggle}>{inCollection?<><Check size={17}/> Dans ma collection</>:<><Plus size={17}/> Ajouter à ma collection</>}</button><p className="demo-note">Fiche de démonstration. Les informations complètes seront alimentées par les catalogues partenaires.</p></div></section></div>
 }
 
 export default App
