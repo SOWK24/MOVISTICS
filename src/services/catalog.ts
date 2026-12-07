@@ -198,16 +198,25 @@ export type SeriesGuide = {
   seasons: SeriesSeason[]
 }
 
-export async function fetchSeriesGuide(title: string, year: number, signal: AbortSignal): Promise<SeriesGuide | null> {
+export async function fetchSeriesGuide(title: string, year: number, signal: AbortSignal, aliases: string[] = []): Promise<SeriesGuide | null> {
   const key = import.meta.env.VITE_TMDB_API_KEY
   if (!key) return null
-  const params = new URLSearchParams({ api_key: key, language: 'fr-FR', query: title, first_air_date_year: year ? String(year) : '' })
-  const searchResponse = await fetch(`https://api.themoviedb.org/3/search/tv?${params}`, { signal })
-  if (!searchResponse.ok) return null
-  const searchData = await searchResponse.json() as { results?: Array<{ id: number; name: string; first_air_date?: string }> }
-  const candidates = searchData.results || []
   const normalized = (value: string) => value.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('fr-FR').replace(/[^a-z0-9]/g, '')
-  const match = candidates.find(item => normalized(item.name) === normalized(title)) || candidates.sort((a,b) => Math.abs((Number((a.first_air_date || '').slice(0,4)) || year)-year)-Math.abs((Number((b.first_air_date || '').slice(0,4)) || year)-year))[0]
+  const queries = [...new Set([title, ...aliases].map(value => value.trim()).filter(Boolean))]
+  const results: Array<{ id: number; name: string; first_air_date?: string }> = []
+  for (const query of queries) {
+    const params = new URLSearchParams({ api_key: key, language: 'fr-FR', query, first_air_date_year: year ? String(year) : '' })
+    const response = await fetch(`https://api.themoviedb.org/3/search/tv?${params}`, { signal })
+    if (!response.ok) continue
+    const data = await response.json() as { results?: Array<{ id: number; name: string; first_air_date?: string; original_name?: string }> }
+    for (const item of data.results || []) {
+      if (!results.some(existing => existing.id === item.id)) results.push({ id: item.id, name: item.name || item.original_name || '', first_air_date: item.first_air_date })
+    }
+    const exact = results.find(item => normalized(item.name) === normalized(title) || aliases.some(alias => normalized(item.name) === normalized(alias)))
+    if (exact) break
+  }
+  const match = results.find(item => normalized(item.name) === normalized(title) || aliases.some(alias => normalized(item.name) === normalized(alias)))
+    || results.sort((a,b) => Math.abs((Number((a.first_air_date || '').slice(0,4)) || year)-year)-Math.abs((Number((b.first_air_date || '').slice(0,4)) || year)-year))[0]
   if (!match) return null
   const detailResponse = await fetch(`https://api.themoviedb.org/3/tv/${match.id}?api_key=${key}&language=fr-FR`, { signal })
   if (!detailResponse.ok) return null
