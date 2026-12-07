@@ -171,7 +171,7 @@ function App() {
     return [...merged.values()].filter((work) => filter === 'Tout' || work.kind === filter)
   }, [query, filter, remoteResults])
 
-  const allWorks = [...works, ...Object.values(catalogCache)].map(work => { const originalStatus = 'status' in work ? work.status : undefined; return { ...work, status: watchStatuses[work.id] } })
+  const allWorks = [...works, ...Object.values(catalogCache)].map(work => ({ ...work, status: watchStatuses[work.id] }))
   const myWorks = allWorks.filter((work) => collection.includes(work.id))
   const wishlistWorks = allWorks.filter(work => watchlist.includes(work.id))
   const notify = (message: string) => {
@@ -201,7 +201,7 @@ function App() {
   const runtimeMinutes = (duration: string) => { const hours = duration.match(/([0-9]+)\s*h/i); const minutes = duration.match(/([0-9]+)\s*min/i) || duration.match(/h\s*([0-9]+)/i); return (hours ? Number(hours[1]) * 60 : 0) + (minutes ? Number(minutes[1]) : 0) }
   const collectedMovies = myWorks.filter(work => work.kind === 'Film')
   const collectedSeries = myWorks.filter(work => work.kind === 'Série' || work.kind === 'Animé')
-  const completedMovieIds = new Set(collectedMovies.filter(work => watchStatuses[work.id] === 'Terminé' || work.status === 'Vu').map(work => work.id))
+  const completedMovieIds = new Set(collectedMovies.filter(work => watchStatuses[work.id] === 'Terminé').map(work => work.id))
   const watchedEpisodeCount = myWorks.reduce((total, work) => total + (episodeProgress[work.id] || []).length, 0)
   const totalWatchMinutes = myWorks.filter(work => completedMovieIds.has(work.id)).reduce((total, work) => total + runtimeMinutes(work.duration), 0) + myWorks.reduce((total, work) => total + (episodeProgress[work.id] || []).reduce((sum, id) => sum + (episodeRuntimes[work.id]?.[id] || 0), 0), 0)
   const ratedWorks = myWorks.filter(work => Number.isFinite(work.rating) && work.rating > 0)
