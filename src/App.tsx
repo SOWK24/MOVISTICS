@@ -462,16 +462,17 @@ function SeriesTracker({ work, status, watchedEpisodes, onToggleEpisode }: { wor
     fetchSeriesGuide(work.title, work.year, controller.signal).then(result => { if (!controller.signal.aborted) { setGuide(result); setExpanded(result?.seasons.filter(season => season.seasonNumber > 0)[0]?.seasonNumber ?? 0) } }).catch(() => undefined).finally(() => { if (!controller.signal.aborted) setLoading(false) })
     return () => controller.abort()
   }, [work.id, work.title, work.year])
-  if (loading) return <section className="series-tracker"><div className="series-section-heading"><Tv size={17}/> <h3>Saisons et épisodes</h3></div><p className="series-loading">Récupération des saisons et des épisodes…</p></section>
-  if (!guide) return <section className="series-tracker"><div className="series-section-heading"><Tv size={17}/> <h3>Saisons et épisodes</h3></div><p className="series-loading">Le détail des épisodes n’est pas disponible pour cette série pour le moment.</p></section>
-  const orderedEpisodes = guide.seasons.flatMap(season => season.episodes)
+  const today = new Date().toISOString().slice(0, 10)
+  const orderedEpisodes = guide?.seasons.flatMap(season => season.episodes).filter(episode => !episode.airDate || episode.airDate <= today) || []
   const allEpisodeIds = orderedEpisodes.map(episode => episode.id)
   const allEpisodeRuntimes = Object.fromEntries(orderedEpisodes.filter(episode => episode.runtime).map(episode => [episode.id, episode.runtime as number]))
   const allEpisodes = allEpisodeIds.length
   const watchedCount = orderedEpisodes.filter(episode => watchedEpisodes.includes(episode.id)).length
   useEffect(() => {
     if (status === 'Terminé' && allEpisodeIds.length && watchedCount < allEpisodeIds.length) onToggleEpisode(allEpisodeIds, allEpisodeRuntimes)
-  }, [status, guide.id, watchedCount, allEpisodes])
+  }, [status, guide?.id, watchedCount, allEpisodes])
+  if (loading) return <section className="series-tracker"><div className="series-section-heading"><Tv size={17}/> <h3>Saisons et épisodes</h3></div><p className="series-loading">Récupération des saisons et des épisodes…</p></section>
+  if (!guide) return <section className="series-tracker"><div className="series-section-heading"><Tv size={17}/> <h3>Saisons et épisodes</h3></div><p className="series-loading">Le détail des épisodes n’est pas disponible pour cette série pour le moment.</p></section>
   return <section className="series-tracker">
     <div className="series-section-heading"><Tv size={17}/><h3>Saisons et épisodes</h3><span>{watchedCount}/{allEpisodes} vus</span></div>
     {guide.nextEpisode && <div className="next-episode-card"><span className="next-episode-label"><ClockIcon size={13}/> PROCHAINEMENT</span><strong>{guide.nextEpisode.name}</strong><small>Saison {guide.nextEpisode.seasonNumber} · Épisode {guide.nextEpisode.episodeNumber}{guide.nextEpisode.airDate ? ' · ' + new Date(guide.nextEpisode.airDate + 'T12:00:00').toLocaleDateString('fr-FR') : ''}</small></div>}
