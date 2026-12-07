@@ -424,7 +424,7 @@ function SeriesTracker({ work, watchedEpisodes, onToggleEpisode }: { work: Work;
   return <section className="series-tracker">
     <div className="series-section-heading"><Tv size={17}/><h3>Saisons et épisodes</h3><span>{watchedCount}/{allEpisodes} vus</span></div>
     {guide.nextEpisode && <div className="next-episode-card"><span className="next-episode-label"><ClockIcon size={13}/> PROCHAINEMENT</span><strong>{guide.nextEpisode.name}</strong><small>Saison {guide.nextEpisode.seasonNumber} · Épisode {guide.nextEpisode.episodeNumber}{guide.nextEpisode.airDate ? ' · ' + new Date(guide.nextEpisode.airDate + 'T12:00:00').toLocaleDateString('fr-FR') : ''}</small></div>}
-    <div className="series-season-list">{guide.seasons.map(season => {
+    <div className="series-season-list" aria-label="Liste des saisons">{guide.seasons.map(season => {
       const seasonWatched = season.episodes.filter(episode => watchedEpisodes.includes(episode.id)).length
       const isFuture = season.airDate && season.airDate > new Date().toISOString().slice(0,10)
       return <div className="series-season" key={season.id}>
