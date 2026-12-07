@@ -9,6 +9,7 @@
 - Interface mobile-first et thème cinéma sombre
 - PWA : manifest, icône et service worker
 - Recherche catalogue : TMDB (films/séries) et AniList (animés)
+- Calendrier des sorties à venir : films, séries et épisodes d'animés
 - Collection locale persistée dans le navigateur
 
 ## Lancer le projet
