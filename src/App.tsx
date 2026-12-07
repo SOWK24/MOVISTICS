@@ -1,0 +1,212 @@
+import { useMemo, useRef, useState } from 'react'
+import {
+  Activity, ArrowDownRight, ArrowLeft, ArrowRight, Bookmark, Check, ChevronRight,
+  Clapperboard, Clock3, Film, Flame, Grid2X2, Heart, Home, Library, ListFilter,
+  MoreHorizontal, Play, Plus, Search, Settings2, Sparkles, Star, Trophy, Tv, UserRound,
+  X, BarChart3, CalendarDays, Eye, Layers3,
+} from 'lucide-react'
+
+type Kind = 'Film' | 'Série' | 'Animé'
+type Work = {
+  id: number
+  title: string
+  year: number
+  kind: Kind
+  genre: string
+  duration: string
+  rating: number
+  poster: string
+  backdrop: string
+  synopsis: string
+  status?: 'Vu' | 'En cours' | 'À voir'
+}
+
+const works: Work[] = [
+  { id: 1, title: 'Dune : Deuxième partie', year: 2024, kind: 'Film', genre: 'Science-fiction', duration: '2 h 46', rating: 8.5, poster: 'https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg', backdrop: 'https://image.tmdb.org/t/p/w1280/xOMo8BRK7PfcJv9JCx6ml7gpXFT.jpg', synopsis: 'Paul Atréides rejoint Chani et les Fremen tout en préparant sa vengeance contre les conspirateurs qui ont détruit sa famille.', status: 'Vu' },
+  { id: 2, title: 'Interstellar', year: 2014, kind: 'Film', genre: 'Science-fiction', duration: '2 h 49', rating: 9.0, poster: 'https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg', backdrop: 'https://image.tmdb.org/t/p/w1280/xJHokMbljSS1pahK8fD4G6gW6W.jpg', synopsis: 'Une équipe d’explorateurs voyage au-delà de cette galaxie pour découvrir si l’humanité peut avoir un avenir parmi les étoiles.', status: 'Vu' },
+  { id: 3, title: 'Breaking Bad', year: 2008, kind: 'Série', genre: 'Drame · Thriller', duration: '5 saisons', rating: 9.5, poster: 'https://image.tmdb.org/t/p/w500/3xnWaLQ23z2T6U0Xx2aW5F5jJz9.jpg', backdrop: 'https://image.tmdb.org/t/p/w1280/eSzpy96DwBujGFj0xMbXBcGcfxX.jpg', synopsis: 'Un professeur de chimie atteint d’un cancer se tourne vers la fabrication de méthamphétamine pour assurer l’avenir financier de sa famille.', status: 'Vu' },
+  { id: 4, title: 'Attack on Titan', year: 2013, kind: 'Animé', genre: 'Action · Fantastique', duration: '4 saisons', rating: 9.3, poster: 'https://image.tmdb.org/t/p/w500/hTP1DtLGFamjfu8WqjnuQdP1n4i.jpg', backdrop: 'https://image.tmdb.org/t/p/w1280/4XM8DUTQb3lhLemJC51Jx4a2EuA.jpg', synopsis: 'L’humanité vit retranchée derrière d’immenses murs pour se protéger de créatures gigantesques appelées Titans.', status: 'En cours' },
+  { id: 5, title: 'The Batman', year: 2022, kind: 'Film', genre: 'Action · Policier', duration: '2 h 56', rating: 8.1, poster: 'https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg', backdrop: 'https://image.tmdb.org/t/p/w1280/b0PlSFdDwbyK0cf5RxwDpaOJQvQ.jpg', synopsis: 'Dans sa deuxième année de lutte contre le crime, Batman découvre la corruption qui gangrène Gotham et remonte la piste d’un tueur énigmatique.', status: 'À voir' },
+  { id: 6, title: 'Jujutsu Kaisen', year: 2020, kind: 'Animé', genre: 'Action · Surnaturel', duration: '2 saisons', rating: 8.7, poster: 'https://image.tmdb.org/t/p/w500/fHpKWq9ayzSk8nSwqRuaAUemRKh.jpg', backdrop: 'https://image.tmdb.org/t/p/w1280/5hoS3nEkGGXUfmnu39yw1k52JX5.jpg', synopsis: 'Yuji Itadori rejoint une école d’exorcisme après avoir avalé un objet maudit pour sauver ses amis.', status: 'À voir' },
+  { id: 7, title: 'The Last of Us', year: 2023, kind: 'Série', genre: 'Drame · Post-apocalyptique', duration: '2 saisons', rating: 8.8, poster: 'https://image.tmdb.org/t/p/w500/uKvVjHNqB5VmOrDXqAt2F7J78ED.jpg', backdrop: 'https://image.tmdb.org/t/p/w1280/9FA5pksWt6n9kZzjTbwPrlH5xJp.jpg', synopsis: 'Dans un monde ravagé, Joel escorte Ellie à travers les États-Unis, dans l’espoir de trouver un remède.', status: 'En cours' },
+  { id: 8, title: 'Spider-Man: Across the Spider-Verse', year: 2023, kind: 'Film', genre: 'Animation · Aventure', duration: '2 h 20', rating: 8.6, poster: 'https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg', backdrop: 'https://image.tmdb.org/t/p/w1280/4HodYYKEIsGOdinkGi2Ucz6X9i0.jpg', synopsis: 'Miles Morales retrouve Gwen Stacy et traverse le multivers pour rencontrer une équipe de Spider-Héros.', status: 'Vu' },
+]
+
+const tabs = [
+  { id: 'home', label: 'Accueil', icon: Home },
+  { id: 'search', label: 'Explorer', icon: Search },
+  { id: 'library', label: 'Collection', icon: Library },
+  { id: 'stats', label: 'Stats', icon: BarChart3 },
+  { id: 'rank', label: 'Top', icon: Trophy },
+] as const
+type Tab = typeof tabs[number]['id']
+
+function Poster({ work, onClick, compact = false }: { work: Work; onClick: () => void; compact?: boolean }) {
+  return (
+    <button className={`poster-card ${compact ? 'poster-card--compact' : ''}`} onClick={onClick} aria-label={`Ouvrir ${work.title}`}>
+      <div className="poster-image-wrap">
+        <img src={work.poster} alt={`Affiche de ${work.title}`} loading="lazy" />
+        <span className="poster-rating"><Star size={11} fill="currentColor" /> {work.rating.toFixed(1)}</span>
+        {work.status === 'Vu' && <span className="poster-seen"><Check size={11} /></span>}
+      </div>
+      <span className="poster-title">{work.title}</span>
+      <span className="poster-meta">{work.year} <i /> {work.kind}</span>
+    </button>
+  )
+}
+
+function App() {
+  const [active, setActive] = useState<Tab>('home')
+  const [query, setQuery] = useState('')
+  const [filter, setFilter] = useState<'Tout' | Kind>('Tout')
+  const [collection, setCollection] = useState<number[]>([1, 2, 3, 4, 8])
+  const [selected, setSelected] = useState<Work | null>(null)
+  const [toast, setToast] = useState('')
+  const [rankFilter, setRankFilter] = useState<'Film' | 'Série' | 'Animé'>('Film')
+  const [direction, setDirection] = useState(1)
+  const touch = useRef<{ x: number; y: number } | null>(null)
+  const activeIndex = tabs.findIndex((tab) => tab.id === active)
+
+  const changeTab = (next: Tab) => {
+    const nextIndex = tabs.findIndex((tab) => tab.id === next)
+    if (nextIndex === activeIndex) return
+    setDirection(nextIndex > activeIndex ? 1 : -1)
+    setActive(next)
+    setSelected(null)
+  }
+
+  const filtered = useMemo(() => works.filter((work) => {
+    const matchesQuery = work.title.toLowerCase().includes(query.toLowerCase()) || work.genre.toLowerCase().includes(query.toLowerCase())
+    return matchesQuery && (filter === 'Tout' || work.kind === filter)
+  }), [query, filter])
+
+  const myWorks = works.filter((work) => collection.includes(work.id))
+  const notify = (message: string) => {
+    setToast(message)
+    window.setTimeout(() => setToast(''), 2200)
+  }
+  const toggleCollection = (work: Work) => {
+    setCollection((current) => current.includes(work.id) ? current.filter((id) => id !== work.id) : [...current, work.id])
+    notify(collection.includes(work.id) ? 'Retiré de ta collection' : 'Ajouté à ta collection')
+  }
+
+  const onTouchStart = (event: React.TouchEvent<HTMLElement>) => {
+    const target = event.target as HTMLElement
+    if (target.closest('button, input, textarea, a, [data-no-swipe]')) return
+    const point = event.touches[0]
+    touch.current = { x: point.clientX, y: point.clientY }
+  }
+  const onTouchEnd = (event: React.TouchEvent<HTMLElement>) => {
+    if (!touch.current) return
+    const dx = event.changedTouches[0].clientX - touch.current.x
+    const dy = event.changedTouches[0].clientY - touch.current.y
+    touch.current = null
+    if (Math.abs(dx) < 65 || Math.abs(dx) < Math.abs(dy) * 1.25) return
+    const nextIndex = Math.max(0, Math.min(tabs.length - 1, activeIndex + (dx < 0 ? 1 : -1)))
+    if (nextIndex !== activeIndex) changeTab(tabs[nextIndex].id)
+  }
+
+  const openWork = (work: Work) => setSelected(work)
+
+  return (
+    <div className="app-shell" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+      <div className="ambient ambient-one" /><div className="ambient ambient-two" />
+      <header className="topbar">
+        <button className="brand" onClick={() => changeTab('home')} aria-label="MOVISTICS accueil">
+          <span className="brand-mark">M<span>.</span></span>
+          <span className="brand-word">MOVISTICS</span>
+        </button>
+        <div className="topbar-actions">
+          <button className="icon-button" onClick={() => changeTab('search')} aria-label="Rechercher"><Search size={19} /></button>
+          <button className="avatar" onClick={() => notify('Profil bientôt disponible')}>P</button>
+        </div>
+      </header>
+
+      <main className="main-content" key={active}>
+        <div className={`page-enter ${direction > 0 ? 'from-right' : 'from-left'}`}>
+          {active === 'home' && <HomePage onOpen={openWork} onExplore={() => changeTab('search')} onLibrary={() => changeTab('library')} />}
+          {active === 'search' && (
+            <section className="page-section">
+              <div className="eyebrow"><span className="eyebrow-line" /> CATALOGUE</div>
+              <div className="page-heading-row"><div><h1>Explorer<span className="accent">.</span></h1><p className="muted">Trouve ta prochaine histoire.</p></div><button className="soft-icon"><ListFilter size={18}/></button></div>
+              <label className="search-field"><Search size={19}/><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Film, série, animé, genre..." autoComplete="off"/>{query && <button onClick={() => setQuery('')}><X size={16}/></button>}</label>
+              <div className="filter-row">{(['Tout', 'Film', 'Série', 'Animé'] as const).map((item) => <button key={item} className={filter === item ? 'filter-chip active' : 'filter-chip'} onClick={() => setFilter(item)}>{item}</button>)}</div>
+              <div className="results-caption">{filtered.length} ŒUVRES <span>· Catalogue de démonstration</span></div>
+              <div className="poster-grid">{filtered.map((work) => <Poster key={work.id} work={work} onClick={() => openWork(work)} />)}</div>
+            </section>
+          )}
+          {active === 'library' && <LibraryPage items={myWorks} onOpen={openWork} onExplore={() => changeTab('search')} />}
+          {active === 'stats' && <StatsPage />}
+          {active === 'rank' && <RankPage kind={rankFilter} setKind={setRankFilter} onOpen={openWork} />}
+        </div>
+      </main>
+
+      <nav className="bottom-nav" aria-label="Navigation principale">
+        {tabs.map(({ id, label, icon: Icon }) => (
+          <button key={id} className={active === id ? 'nav-item active' : 'nav-item'} onClick={() => changeTab(id)}>
+            <span className="nav-icon-wrap"><Icon size={19} strokeWidth={active === id ? 2.3 : 1.8}/></span>
+            <span>{label}</span>
+            {active === id && <i className="nav-indicator" />}
+          </button>
+        ))}
+      </nav>
+
+      {selected && <DetailModal work={selected} inCollection={collection.includes(selected.id)} onClose={() => setSelected(null)} onToggle={() => toggleCollection(selected)} />}
+      {toast && <div className="toast"><Check size={15}/>{toast}</div>}
+    </div>
+  )
+}
+
+function HomePage({ onOpen, onExplore, onLibrary }: { onOpen: (work: Work) => void; onExplore: () => void; onLibrary: () => void }) {
+  const featured = works[0]
+  return (
+    <section className="home-page">
+      <div className="welcome-row"><div><div className="eyebrow"><span className="eyebrow-line"/> TON ESPACE PERSONNEL</div><h1>Bonsoir, Paul<span className="accent">.</span></h1><p className="muted">Prêt à explorer ton univers ?</p></div><div className="date-pill"><Sparkles size={14}/> TON BILAN</div></div>
+      <button className="hero-card" onClick={() => onOpen(featured)}>
+        <img className="hero-backdrop" src={featured.backdrop} alt="" />
+        <div className="hero-shade"/>
+        <div className="hero-content"><span className="hero-kicker"><span/> À LA UNE · SÉLECTION CINÉMA</span><h2>Dune :<br/>Deuxième partie</h2><p>Le destin d'un univers se joue dans le désert.</p><span className="hero-cta"><Play size={13} fill="currentColor"/> DÉCOUVRIR LE FILM <ArrowRight size={14}/></span></div>
+        <div className="hero-poster"><img src={featured.poster} alt="Affiche de Dune : Deuxième partie"/></div>
+      </button>
+
+      <div className="quick-stats">
+        <div className="quick-stat"><span className="stat-icon gold"><Clock3 size={16}/></span><div><strong>248<span>h</span></strong><small>Temps regardé</small></div><ArrowDownRight className="stat-trend" size={16}/></div>
+        <div className="quick-stat"><span className="stat-icon violet"><Eye size={16}/></span><div><strong>126</strong><small>Œuvres suivies</small></div><ArrowDownRight className="stat-trend" size={16}/></div>
+        <div className="quick-stat"><span className="stat-icon blue"><Star size={16}/></span><div><strong>8.4</strong><small>Note moyenne</small></div><ArrowDownRight className="stat-trend" size={16}/></div>
+      </div>
+
+      <section className="content-block">
+        <div className="section-title-row"><div><div className="eyebrow">À DÉCOUVRIR</div><h3>Dans ton univers</h3></div><button className="text-link" onClick={onExplore}>Tout explorer <ChevronRight size={15}/></button></div>
+        <div className="horizontal-posters">{works.slice(0, 6).map((work) => <Poster key={work.id} work={work} onClick={() => onOpen(work)} compact/>)}</div>
+      </section>
+      <section className="continue-card">
+        <div className="continue-icon"><Flame size={18}/></div><div className="continue-copy"><strong>Reprends là où tu en étais</strong><span>Attack on Titan · Saison 3</span><div className="progress-track"><i style={{width:'68%'}}/></div></div><button className="round-arrow" onClick={onLibrary}><ArrowRight size={17}/></button>
+      </section>
+      <section className="bottom-promo">
+        <div><span className="eyebrow">TA COLLECTION</span><h3>Tes histoires.<br/><em>Tes statistiques.</em></h3><p>Retrouve tout ce que tu as regardé au même endroit.</p><button className="outline-button" onClick={onLibrary}>Voir ma collection <ArrowRight size={15}/></button></div>
+        <div className="promo-orbit"><div className="orbit-ring"/><div className="orbit-core"><Activity size={27}/></div><span className="orbit-dot dot-a"/><span className="orbit-dot dot-b"/></div>
+      </section>
+    </section>
+  )
+}
+
+function LibraryPage({ items, onOpen, onExplore }: { items: Work[]; onOpen: (work: Work) => void; onExplore: () => void }) {
+  const [kind, setKind] = useState<'Tout' | Kind>('Tout')
+  const shown = items.filter((work) => kind === 'Tout' || work.kind === kind)
+  return <section className="page-section"><div className="eyebrow"><span className="eyebrow-line"/> TON CATALOGUE PERSONNEL</div><div className="page-heading-row"><div><h1>Ma collection<span className="accent">.</span></h1><p className="muted">{items.length} œuvres enregistrées</p></div><button className="soft-icon" onClick={onExplore}><Plus size={19}/></button></div><div className="library-summary"><div><strong>{items.filter(w=>w.status==='Vu').length}</strong><span>Terminées</span></div><div><strong>{items.filter(w=>w.status==='En cours').length}</strong><span>En cours</span></div><div><strong>{items.filter(w=>w.status==='À voir').length}</strong><span>À découvrir</span></div></div><div className="filter-row">{(['Tout','Film','Série','Animé'] as const).map((item)=><button key={item} className={kind===item?'filter-chip active':'filter-chip'} onClick={()=>setKind(item)}>{item}</button>)}</div>{shown.length ? <div className="poster-grid">{shown.map((work)=><Poster key={work.id} work={work} onClick={()=>onOpen(work)}/>)}</div> : <div className="empty-state"><Library size={30}/><strong>Ta collection est vide</strong><p>Ajoute tes premières œuvres depuis l'exploration.</p><button className="primary-button" onClick={onExplore}>Explorer le catalogue</button></div>}</section>
+}
+
+function StatsPage() {
+  return <section className="page-section"><div className="eyebrow"><span className="eyebrow-line"/> TON ANNÉE EN IMAGES</div><div className="page-heading-row"><div><h1>Statistiques<span className="accent">.</span></h1><p className="muted">Chaque minute raconte une histoire.</p></div><button className="period-button"><CalendarDays size={15}/> 2026 <ChevronRight size={14}/></button></div><div className="stats-feature"><div><span className="stats-label">TEMPS DE VISIONNAGE TOTAL</span><strong>248<span>h</span> 36<span>min</span></strong><p><span className="positive">+12,8%</span> par rapport à la période précédente</p></div><div className="stats-graphic"><div className="graphic-ring"><span>68<small>%</small></span></div></div></div><div className="stats-grid"><div className="metric-card"><Film size={17}/><strong>42</strong><span>Films regardés</span></div><div className="metric-card"><Tv size={17}/><strong>18</strong><span>Séries suivies</span></div><div className="metric-card"><Layers3 size={17}/><strong>386</strong><span>Épisodes vus</span></div><div className="metric-card"><Star size={17}/><strong>8,4</strong><span>Note moyenne</span></div></div><div className="chart-card"><div className="section-title-row"><div><span className="eyebrow">RÉGULARITÉ</span><h3>Ton activité</h3></div><span className="chart-legend"><i/> Heures regardées</span></div><div className="bar-chart">{[32,48,38,70,55,86,62,46,76,58,94,68].map((height,i)=><div className="bar-column" key={i}><i style={{height:`${height}%`}}/><span>{['JAN','FÉV','MAR','AVR','MAI','JUN','JUI','AOÛ','SEP','OCT','NOV','DÉC'][i]}</span></div>)}</div></div><div className="insight-card"><Sparkles size={18}/><div><strong>Ton moment préféré</strong><p>Tu regardes principalement tes films et séries en soirée, entre 20 h et 23 h.</p></div></div><p className="demo-note">Données de démonstration — les statistiques seront calculées à partir de tes visionnages réels.</p></section>
+}
+
+function RankPage({ kind, setKind, onOpen }: { kind: Kind; setKind: (kind: Kind) => void; onOpen: (work: Work) => void }) {
+  const ranked = works.filter((work)=>work.kind===kind).sort((a,b)=>b.rating-a.rating)
+  return <section className="page-section"><div className="eyebrow"><span className="eyebrow-line"/> TON PALMARÈS</div><div className="page-heading-row"><div><h1>Classements<span className="accent">.</span></h1><p className="muted">Tes coups de cœur, à ta façon.</p></div><Trophy className="heading-art" size={27}/></div><div className="rank-tabs">{(['Film','Série','Animé'] as const).map((item)=><button key={item} className={kind===item?'rank-tab active':'rank-tab'} onClick={()=>setKind(item)}>{item}s</button>)}</div><div className="rank-feature"><span className="rank-crown"><Trophy size={18}/></span><div><span className="eyebrow">TON TOP PERSONNEL</span><h3>Le classement ultime.</h3><p>Classe tes œuvres préférées et compose ton Top 50.</p></div><span className="top-count">TOP<br/><b>50</b></span></div><div className="rank-list">{ranked.map((work,index)=><button className="rank-row" key={work.id} onClick={()=>onOpen(work)}><span className={index===0?'rank-number first':'rank-number'}>{String(index+1).padStart(2,'0')}</span><img src={work.poster} alt=""/><span className="rank-info"><strong>{work.title}</strong><small>{work.year} · {work.genre}</small></span><span className="rank-score"><Star size={12} fill="currentColor"/>{work.rating.toFixed(1)}</span><ChevronRight size={16} className="rank-chevron"/></button>)}</div><p className="demo-note">Classement provisoire basé sur des notes fictives. Ton Top 50 sera personnalisable.</p></section>
+}
+
+function DetailModal({ work, inCollection, onClose, onToggle }: { work: Work; inCollection: boolean; onClose: () => void; onToggle: () => void }) {
+  return <div className="modal-backdrop" onClick={onClose}><section className="detail-sheet" onClick={(event)=>event.stopPropagation()}><div className="detail-grab"/><button className="detail-close" onClick={onClose}><X size={18}/></button><div className="detail-backdrop"><img src={work.backdrop} alt=""/><div/></div><div className="detail-body"><div className="detail-main"><img className="detail-poster" src={work.poster} alt=""/><div className="detail-heading"><span className="eyebrow">{work.kind.toUpperCase()} · {work.year}</span><h2>{work.title}</h2><span className="detail-rating"><Star size={14} fill="currentColor"/>{work.rating.toFixed(1)} <small>/ 10</small></span></div></div><div className="detail-tags"><span>{work.genre}</span><span>{work.duration}</span><span>Tout public</span></div><h3>Synopsis</h3><p className="detail-synopsis">{work.synopsis}</p><div className="detail-facts"><div><small>FORMAT</small><strong>{work.kind}</strong></div><div><small>ANNÉE</small><strong>{work.year}</strong></div><div><small>DURÉE</small><strong>{work.duration}</strong></div></div><button className={inCollection?'collection-action added':'collection-action'} onClick={onToggle}>{inCollection?<><Check size={17}/> Dans ma collection</>:<><Plus size={17}/> Ajouter à ma collection</>}</button><p className="demo-note">Fiche de démonstration. Les informations complètes seront alimentées par les catalogues partenaires.</p></div></section></div>
+}
+
+export default App
