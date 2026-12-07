@@ -94,7 +94,7 @@ function App() {
   const [selected, setSelected] = useState<Work | null>(null)
   const [toast, setToast] = useState('')
   const [watchStatuses, setWatchStatuses] = useState<Record<number, 'Terminé' | 'En cours'>>(() => {
-    try { const saved = window.localStorage.getItem('movistics:watch-status'); if (saved) return JSON.parse(saved) as Record<number, 'Terminé' | 'En cours'> } catch { /* use initial demo statuses */ }
+    try { const saved = window.localStorage.getItem('movistics:watch-status'); if (saved) { const parsed = JSON.parse(saved) as Record<number, 'Terminé' | 'En cours'>; const keys = Object.keys(parsed).sort().join(','); if (keys === '1,2,3,4,8' && parsed[1] === 'Terminé' && parsed[2] === 'Terminé' && parsed[3] === 'Terminé' && parsed[4] === 'En cours' && parsed[8] === 'Terminé') return {}; return parsed } } catch { /* start with an empty personal watch history */ }
     return {}
   })
   const [watchlist, setWatchlist] = useState<number[]>(() => { try { const saved = window.localStorage.getItem('movistics:watchlist'); return saved ? JSON.parse(saved) as number[] : [] } catch { return [] } })
