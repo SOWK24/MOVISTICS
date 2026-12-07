@@ -55,7 +55,7 @@ function Poster({ work, onClick, compact = false }: { work: Work; onClick: () =>
   return (
     <button className={`poster-card ${compact ? 'poster-card--compact' : ''}`} onClick={onClick} aria-label={`Ouvrir ${work.title}`}>
       <div className="poster-image-wrap">
-        <img src={work.poster} alt={`Affiche de ${work.title}`} loading="lazy" />
+        <SafeImage src={work.poster} alt={`Affiche de ${work.title}`} loading="lazy" />
         <span className="poster-rating"><Star size={11} fill="currentColor" /> {work.rating.toFixed(1)}</span>
         {work.status === 'Vu' && <span className="poster-seen"><Check size={11} /></span>}
       </div>
@@ -191,7 +191,7 @@ function App() {
       <div className="ambient ambient-one" /><div className="ambient ambient-two" />
       <header className="topbar">
         <button className="brand" onClick={() => changeTab('home')} aria-label="MOVISTICS accueil">
-          <img className="brand-mark-image" src={`${import.meta.env.BASE_URL}movistics-mark.svg`} alt="" />
+          <SafeImage className="brand-mark-image" src={`${import.meta.env.BASE_URL}movistics-mark.svg`} alt="" />
           <span className="brand-word">MOVISTICS</span>
         </button>
         <div className="topbar-actions">
@@ -245,10 +245,10 @@ function HomePage({ onOpen, onExplore, onLibrary }: { onOpen: (work: Work) => vo
     <section className="home-page">
       <div className="welcome-row"><h1>Bonsoir, Paul</h1></div>
       <button className="hero-card" onClick={() => onOpen(featured)}>
-        <img className="hero-backdrop" src={featured.backdrop} alt="" />
+        <SafeImage className="hero-backdrop" src={featured.backdrop} alt="" />
         <div className="hero-shade"/>
         <div className="hero-content"><span className="hero-kicker"><span/> À LA UNE · SÉLECTION CINÉMA</span><h2>Dune :<br/>Deuxième partie</h2><p>Le destin d'un univers se joue dans le désert.</p><span className="hero-cta"><Play size={13} fill="currentColor"/> DÉCOUVRIR LE FILM <ArrowRight size={14}/></span></div>
-        <div className="hero-poster"><img src={featured.poster} alt="Affiche de Dune : Deuxième partie"/></div>
+        <div className="hero-poster"><SafeImage src={featured.poster} alt="Affiche de Dune : Deuxième partie"/></div>
       </button>
 
       <div className="quick-stats">
@@ -321,7 +321,7 @@ function UpcomingPage() {
             {items.map((item) => (
               <article className="release-card" key={item.id}>
                 <div className="release-date"><strong>{new Date(item.releaseDate.length === 10 ? `${item.releaseDate}T12:00:00` : item.releaseDate).toLocaleDateString('fr-FR',{day:'2-digit',timeZone:'Europe/Paris'})}</strong><span>{new Date(item.releaseDate.length === 10 ? `${item.releaseDate}T12:00:00` : item.releaseDate).toLocaleDateString('fr-FR',{weekday:'short',timeZone:'Europe/Paris'}).replace('.','')}</span></div>
-                {item.poster ? <img className="release-poster" src={item.poster} alt={`Affiche de ${item.title}`} loading="lazy"/> : <div className="release-poster release-poster-placeholder"><Film size={19}/></div>}
+                {item.poster ? <SafeImage className="release-poster" src={item.poster} alt={`Affiche de ${item.title}`} loading="lazy"/> : <div className="release-poster release-poster-placeholder"><Film size={19}/></div>}
                 <div className="release-info"><div className="release-meta"><span>{item.kind}</span><span>{item.source}</span></div><strong>{item.title}</strong><p>{item.overview}</p><small>{item.dateStatus}</small></div>
               </article>
             ))}
@@ -346,11 +346,11 @@ function StatsPage() {
 
 function RankPage({ kind, setKind, onOpen }: { kind: Kind; setKind: (kind: Kind) => void; onOpen: (work: Work) => void }) {
   const ranked = works.filter((work)=>work.kind===kind).sort((a,b)=>b.rating-a.rating)
-  return <section className="page-section"><div className="eyebrow"><span className="eyebrow-line"/> TON PALMARÈS</div><div className="page-heading-row"><div><h1>Classements<span className="accent">.</span></h1><p className="muted">Tes coups de cœur, à ta façon.</p></div><Trophy className="heading-art" size={27}/></div><div className="rank-tabs">{(['Film','Série','Animé'] as const).map((item)=><button key={item} className={kind===item?'rank-tab active':'rank-tab'} onClick={()=>setKind(item)}>{item}s</button>)}</div><div className="rank-feature"><span className="rank-crown"><Trophy size={18}/></span><div><h3>Top 50 des {kind === 'Animé' ? 'animés' : kind.toLowerCase() + 's'}</h3></div><span className="top-count">TOP<br/><b>50</b></span></div><div className="rank-list">{ranked.map((work,index)=><button className="rank-row" key={work.id} onClick={()=>onOpen(work)}><span className={index===0?'rank-number first':'rank-number'}>{String(index+1).padStart(2,'0')}</span><img src={work.poster} alt=""/><span className="rank-info"><strong>{work.title}</strong><small>{work.year} · {work.genre}</small></span><ChevronRight size={18} className="rank-chevron"/></button>)}</div></section>
+  return <section className="page-section"><div className="eyebrow"><span className="eyebrow-line"/> TON PALMARÈS</div><div className="page-heading-row"><div><h1>Classements<span className="accent">.</span></h1><p className="muted">Tes coups de cœur, à ta façon.</p></div><Trophy className="heading-art" size={27}/></div><div className="rank-tabs">{(['Film','Série','Animé'] as const).map((item)=><button key={item} className={kind===item?'rank-tab active':'rank-tab'} onClick={()=>setKind(item)}>{item}s</button>)}</div><div className="rank-feature"><span className="rank-crown"><Trophy size={18}/></span><div><h3>Top 50 des {kind === 'Animé' ? 'animés' : kind.toLowerCase() + 's'}</h3></div><span className="top-count">TOP<br/><b>50</b></span></div><div className="rank-list">{ranked.map((work,index)=><button className="rank-row" key={work.id} onClick={()=>onOpen(work)}><span className={index===0?'rank-number first':'rank-number'}>{String(index+1).padStart(2,'0')}</span><SafeImage src={work.poster} alt=""/><span className="rank-info"><strong>{work.title}</strong><small>{work.year} · {work.genre}</small></span><ChevronRight size={18} className="rank-chevron"/></button>)}</div></section>
 }
 
 function DetailModal({ work, inCollection, onClose, onToggle }: { work: Work; inCollection: boolean; onClose: () => void; onToggle: () => void }) {
-  return <div className="modal-backdrop" onClick={onClose}><section className="detail-sheet" onClick={(event)=>event.stopPropagation()}><button className="detail-close" onClick={onClose}><X size={18}/></button><div className="detail-backdrop"><img src={work.backdrop} alt=""/><div/></div><div className="detail-body"><div className="detail-main"><img className="detail-poster" src={work.poster} alt=""/><div className="detail-heading"><span className="eyebrow">{work.kind.toUpperCase()} · {work.year}</span><h2>{work.title}</h2><span className="detail-rating"><Star size={14} fill="currentColor"/>{work.rating.toFixed(1)} <small>/ 10</small></span></div></div><div className="detail-tags"><span>{work.genre}</span><span>{work.duration}</span><span>Tout public</span></div><h3>Synopsis</h3><p className="detail-synopsis">{work.synopsis}</p><div className="detail-facts"><div><small>FORMAT</small><strong>{work.kind}</strong></div><div><small>ANNÉE</small><strong>{work.year}</strong></div><div><small>DURÉE</small><strong>{work.duration}</strong></div></div><button className={inCollection?'collection-action added':'collection-action'} onClick={onToggle}>{inCollection?<><Check size={17}/> Dans ma collection</>:<><Plus size={17}/> Ajouter à ma collection</>}</button></div></section></div>
+  return <div className="modal-backdrop" onClick={onClose}><section className="detail-sheet" onClick={(event)=>event.stopPropagation()}><button className="detail-close" onClick={onClose}><X size={18}/></button><div className="detail-backdrop"><SafeImage src={work.backdrop} alt=""/><div/></div><div className="detail-body"><div className="detail-main"><SafeImage className="detail-poster" src={work.poster} alt=""/><div className="detail-heading"><span className="eyebrow">{work.kind.toUpperCase()} · {work.year}</span><h2>{work.title}</h2><span className="detail-rating"><Star size={14} fill="currentColor"/>{work.rating.toFixed(1)} <small>/ 10</small></span></div></div><div className="detail-tags"><span>{work.genre}</span><span>{work.duration}</span><span>Tout public</span></div><h3>Synopsis</h3><p className="detail-synopsis">{work.synopsis}</p><div className="detail-facts"><div><small>FORMAT</small><strong>{work.kind}</strong></div><div><small>ANNÉE</small><strong>{work.year}</strong></div><div><small>DURÉE</small><strong>{work.duration}</strong></div></div><button className={inCollection?'collection-action added':'collection-action'} onClick={onToggle}>{inCollection?<><Check size={17}/> Dans ma collection</>:<><Plus size={17}/> Ajouter à ma collection</>}</button></div></section></div>
 }
 
 export default App
