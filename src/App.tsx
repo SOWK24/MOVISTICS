@@ -93,7 +93,6 @@ function App() {
   const [selected, setSelected] = useState<Work | null>(null)
   const [toast, setToast] = useState('')
   const [rankFilter, setRankFilter] = useState<'Film' | 'Série' | 'Animé'>('Film')
-  const [direction, setDirection] = useState(1)
   const touch = useRef<{ x: number; y: number } | null>(null)
   const pendingSwipe = useRef<Tab | null>(null)
   const artworkController = useRef<AbortController | null>(null)
@@ -123,7 +122,6 @@ function App() {
     const nextIndex = tabs.findIndex((tab) => tab.id === next)
     if (nextIndex === activeIndex || swipeAnimating) return
     const side = nextIndex > activeIndex ? 'left' : 'right'
-    setDirection(side === 'left' ? 1 : -1)
     setSwipeDirection(side)
     setSwipePreview(next)
     setSwipeOffset(side === 'left' ? -window.innerWidth : window.innerWidth)
@@ -208,7 +206,7 @@ function App() {
   const onTrackTransitionEnd = (event: TransitionEvent<HTMLElement>) => {
     if (event.target !== event.currentTarget || event.propertyName !== 'transform' || !swipeAnimating) return
     const next = pendingSwipe.current
-    if (next) { setDirection(tabs.findIndex(tab => tab.id === next) > activeIndex ? 1 : -1); setActive(next); setSelected(null) }
+    if (next) { setActive(next); setSelected(null) }
     pendingSwipe.current = null
     setSwipePreview(null); setSwipeDirection(null); setSwipeOffset(0); setSwipeAnimating(false)
   }
