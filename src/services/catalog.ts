@@ -164,3 +164,79 @@ export async function fetchArtwork(title: string, kind: CatalogKind, year: numbe
   const backdrop = item.backdrop_path ? `${TMDB_IMAGE}/w1280${item.backdrop_path}` : poster
   return { poster, backdrop }
 }
+
+export type SeriesEpisode = {
+  id: number
+  episodeNumber: number
+  name: string
+  overview: string
+  airDate: string
+  still: string
+  runtime: number | null
+}
+export type SeriesSeason = {
+  id: number
+  seasonNumber: number
+  name: string
+  overview: string
+  airDate: string
+  poster: string
+  episodes: SeriesEpisode[]
+}
+export type SeriesGuide = {
+  id: number
+  name: string
+  status: string
+  nextEpisode: { name: string; airDate: string; seasonNumber: number; episodeNumber: number } | null
+  seasons: SeriesSeason[]
+}
+
+export async function fetchSeriesGuide(title: string, year: number, signal: AbortSignal): Promise<SeriesGuide | null> {
+  const key = import.meta.env.VITE_TMDB_API_KEY
+  if (!key) return null
+  const params = new URLSearchParams({ api_key: key, language: 'fr-FR', query: title, first_air_date_year: year ? String(year) : '' })
+  const searchResponse = await fetch(`https://api.themoviedb.org/3/search/tv?${params}`, { signal })
+  if (!searchResponse.ok) return null
+  const searchData = await searchResponse.json() as { results?: Array<{ id: number; name: string; first_air_date?: string }> }
+  const candidates = searchData.results || []
+  const normalized = (value: string) => value.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('fr-FR').replace(/[^a-z0-9]/g, '')
+  const match = candidates.find(item => normalized(item.name) === normalized(title)) || candidates.sort((a,b) => Math.abs((Number((a.first_air_date || '').slice(0,4)) || year)-year)-Math.abs((Number((b.first_air_date || '').slice(0,4)) || year)-year))[0]
+  if (!match) return null
+  const detailResponse = await fetch(`https://api.themoviedb.org/3/tv/${match.id}?api_key=${key}&language=fr-FR`, { signal })
+  if (!detailResponse.ok) return null
+  const detail = await detailResponse.json() as {
+    id: number; name: string; status?: string
+    seasons?: Array<{ id: number; season_number: number; name: string; overview?: string; air_date?: string; poster_path?: string | null }>
+    next_episode_to_air?: { name?: string; air_date?: string; season_number: number; episode_number: number } | null
+  }
+  const seasons = (detail.seasons || []).filter(season => season.season_number >= 0)
+  const seasonDetails = await Promise.all(seasons.map(async season => {
+    const response = await fetch(`https://api.themoviedb.org/3/tv/${match.id}/season/${season.season_number}?api_key=${key}&language=fr-FR`, { signal })
+    if (!response.ok) return { ...season, episodes: [] as SeriesEpisode[] }
+    const data = await response.json() as { episodes?: Array<{ id: number; episode_number: number; name?: string; overview?: string; air_date?: string; still_path?: string | null; runtime?: number | null }> }
+    return {
+      ...season,
+      episodes: (data.episodes || []).map(episode => ({
+        id: episode.id, episodeNumber: episode.episode_number, name: episode.name || `Épisode ${episode.episode_number}`,
+        overview: episode.overview || '', airDate: episode.air_date || '',
+        still: episode.still_path ? `https://image.tmdb.org/t/p/w500${episode.still_path}` : '',
+        runtime: episode.runtime ?? null,
+      })),
+    }
+  }))
+  return {
+    id: detail.id, name: detail.name, status: detail.status || 'Statut inconnu',
+    nextEpisode: detail.next_episode_to_air ? {
+      name: detail.next_episode_to_air.name || 'Prochain épisode',
+      airDate: detail.next_episode_to_air.air_date || '',
+      seasonNumber: detail.next_episode_to_air.season_number,
+      episodeNumber: detail.next_episode_to_air.episode_number,
+    } : null,
+    seasons: seasonDetails.map(season => ({
+      id: season.id, seasonNumber: season.season_number, name: season.name || `Saison ${season.season_number}`,
+      overview: season.overview || '', airDate: season.air_date || '',
+      poster: season.poster_path ? `https://image.tmdb.org/t/p/w500${season.poster_path}` : '',
+      episodes: season.episodes,
+    })),
+  }
+}
