@@ -198,6 +198,31 @@ export type SeriesGuide = {
   seasons: SeriesSeason[]
 }
 
+
+type ExploreFeed = { popular: CatalogItem[]; trending: CatalogItem[]; fresh: CatalogItem[] }
+export async function fetchExploreSelections(signal: AbortSignal): Promise<ExploreFeed> {
+  const key = import.meta.env.VITE_TMDB_API_KEY
+  const tmdb = async (path: string, mediaType: 'movie'|'tv') => {
+    if (!key) return [] as CatalogItem[]
+    const params = new URLSearchParams({ api_key:key, language:'fr-FR', region:'FR', page:'1' })
+    const response = await fetch(`https://api.themoviedb.org/3/${path}?${params}`,{signal})
+    if (!response.ok) return []
+    const data = await response.json() as { results?: TmdbItem[] }
+    return (data.results||[]).map(item=>mapTmdb({...item,media_type:mediaType})).filter((item):item is CatalogItem=>Boolean(item))
+  }
+  const anime = async () => {
+    const response = await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},signal,body:JSON.stringify({query:`query { Page(page:1,perPage:30) { media(type:ANIME,sort:TRENDING_DESC) { id title { romaji english native } synonyms startDate { year } format episodes duration averageScore genres description(asHtml:false) coverImage { extraLarge large } bannerImage } } }`})})
+    if (!response.ok) return [] as CatalogItem[]
+    const data = await response.json() as {data?:{Page?:{media?:AniListItem[]}}}
+    return (data.data?.Page?.media||[]).map(mapAniList)
+  }
+  const [pm,ps,tm,ts,nm,ns,an] = await Promise.all([tmdb('movie/popular','movie'),tmdb('tv/popular','tv'),tmdb('trending/movie/week','movie'),tmdb('trending/tv/week','tv'),tmdb('movie/now_playing','movie'),tmdb('tv/on_the_air','tv'),anime()])
+  if(signal.aborted) return {popular:[],trending:[],fresh:[]}
+  const day=Math.floor(Date.now()/86400000)
+  const rotate=(items:CatalogItem[],salt:number)=>{const unique=[...new Map(items.map(item=>[item.id,item])).values()];const offset=(day+salt)%Math.max(1,unique.length);return [...unique.slice(offset),...unique.slice(0,offset)]}
+  return {popular:rotate([...pm,...ps,...an],13).slice(0,18),trending:rotate([...tm,...ts,...an],29).slice(0,18),fresh:rotate([...nm,...ns,...an.filter(item=>item.year>=new Date().getFullYear()-1)],43).slice(0,18)}
+}
+
 export async function fetchSeriesGuide(title: string, year: number, signal: AbortSignal, aliases: string[] = []): Promise<SeriesGuide | null> {
   const key = import.meta.env.VITE_TMDB_API_KEY
   if (!key) return null
