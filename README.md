@@ -1,38 +1,59 @@
 # MOVISTICS
 
-**Your watching universe.** A cinematic personal tracker for films, series and anime.
+**Your watching universe.** Ton espace personnel pour les films, séries et animés.
 
-## Stack
+## Stack technique
 
-- React + TypeScript
-- Vite
-- Custom CSS design system and page transitions
-- PWA manifest + service worker
-- Lucide icons
+- React 18 + TypeScript
+- Vite 6
+- Interface mobile-first et thème cinéma sombre
+- PWA : manifest, icône et service worker
+- Recherche catalogue : TMDB (films/séries) et AniList (animés)
+- Collection locale persistée dans le navigateur
 
-## Run locally
+## Lancer le projet
 
 ```bash
 npm install
 npm run dev
 ```
 
-Create a production build with:
+Build de production :
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Current foundation
+## Recherche catalogue
 
-- Dark cinematic interface with responsive mobile-first layout
-- Five primary sections: Home, Explore, Collection, Statistics and Rankings
-- Horizontal touch navigation between the primary sections
-- Reusable poster cards and a detail sheet
-- Local demo collection interactions
-- PWA manifest, app icon and basic offline app-shell caching
+La recherche AniList fonctionne directement pour les animés.
 
-## Important
+Pour activer les recherches de films et séries via TMDB :
 
-The catalogue, ratings, viewing history and statistics currently contain demonstration data. No external catalogue API or account database is connected yet. TMDB and AniList integrations, Supabase persistence, real watch-time calculations and a fully populated Top 50 are planned for later milestones.
+1. Créer une clé API v3 depuis son compte développeur TMDB.
+2. Copier `.env.example` vers `.env.local`.
+3. Renseigner `VITE_TMDB_API_KEY=ta_cle_api_v3`.
+4. Redémarrer le serveur Vite.
+
+Ne jamais renseigner un Read Access Token TMDB dans cette variable. Une variable préfixée par `VITE_` est intégrée au JavaScript livré au navigateur : la clé API v3 sera donc visible côté client. Pour une mise en production publique, il faudra idéalement faire passer les requêtes TMDB par un proxy serveur et stocker la clé dans une variable secrète côté serveur.
+
+Les résultats trouvés peuvent être ajoutés à la collection. Les fiches récupérées et les identifiants de collection sont conservés localement sur l'appareil.
+
+## État actuel
+
+- Navigation entre Accueil, Explorer, Collection, Stats et Top
+- Navigation horizontale par swipe sur mobile
+- Recherche AniList active pour les animés
+- Recherche TMDB prête à être activée avec une clé API
+- Cache local des œuvres ajoutées à la collection
+- Fiches détaillées alimentées par les métadonnées des catalogues
+- Statistiques et classements encore en démonstration
+
+## Prochaines étapes
+
+- Connexion d'un backend et synchronisation multi-appareils
+- Suivi des saisons et épisodes vus
+- Calcul du temps de visionnage réel
+- Notes et Top 50 personnalisés
+- Proxy sécurisé pour les appels TMDB en production
