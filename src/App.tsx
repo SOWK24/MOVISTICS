@@ -198,7 +198,7 @@ function App() {
     next.splice(from, 1); next.splice(Math.max(0, Math.min(next.length, position - 1)), 0, workId)
     setRankOrders(current => ({ ...current, [kind]: next }))
   }
-  const runtimeMinutes = (duration: string) => { const hours = duration.match(/([0-9]+)\\s*h/i); const minutes = duration.match(/([0-9]+)\\s*min/i) || duration.match(/h\\s*([0-9]+)/i); return (hours ? Number(hours[1]) * 60 : 0) + (minutes ? Number(minutes[1]) : 0) }
+  const runtimeMinutes = (duration: string) => { const hours = duration.match(/([0-9]+)\s*h/i); const minutes = duration.match(/([0-9]+)\s*min/i) || duration.match(/h\s*([0-9]+)/i); return (hours ? Number(hours[1]) * 60 : 0) + (minutes ? Number(minutes[1]) : 0) }
   const collectedMovies = myWorks.filter(work => work.kind === 'Film')
   const collectedSeries = myWorks.filter(work => work.kind === 'Série' || work.kind === 'Animé')
   const completedMovieIds = new Set(collectedMovies.filter(work => watchStatuses[work.id] === 'Terminé' || work.status === 'Vu').map(work => work.id))
