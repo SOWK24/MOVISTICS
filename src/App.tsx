@@ -253,7 +253,7 @@ function App() {
     artworkController.current = controller
     fetchArtwork(work.title, work.kind, work.year, controller.signal).then(artwork => {
       if (!artwork || controller.signal.aborted) return
-      setSelected(current => current?.id === work.id ? { ...current, poster: artwork.poster || current.poster, backdrop: artwork.backdrop || artwork.poster || current.poster } : current)
+      setSelected(current => current?.id === work.id ? { ...current, poster: artwork.poster || current.poster, backdrop: artwork.backdrop || artwork.poster || current.poster, duration: artwork.duration || current.duration } : current)
       setCatalogCache(current => current[work.id] ? { ...current, [work.id]: { ...current[work.id], ...artwork } } : current)
     }).catch(() => undefined)
   }
