@@ -106,7 +106,7 @@
 .remove-collection-action{width:100%;margin-top:9px;padding:10px;border:1px solid #b66c6c55;border-radius:8px;background:#351d201c;color:#d99494;font-size:10px}
 .detail-sheet{transition:transform .28s cubic-bezier(.2,.8,.2,1)}
 .detail-sheet.dragging{transition:none;will-change:transform}
-.detail-backdrop{touch-action:pan-y;cursor:grab}
+.detail-backdrop{touch-action:none;cursor:grab}
 .detail-backdrop:active{cursor:grabbing}
 .modal-backdrop.closing{animation:fadeOut .28s ease forwards}
 .detail-sheet.closing{animation:sheetOut .28s cubic-bezier(.4,0,.8,.3) forwards}
