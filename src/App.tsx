@@ -240,20 +240,19 @@ function App() {
           <span className="brand-word">MOVISTICS</span>
         </button>
         <div className="topbar-actions">
-          <button className="icon-button" onClick={() => changeTab('search')} aria-label="Rechercher"><Search size={19} /></button>
           <button className="avatar" onClick={() => notify('Profil bientôt disponible')}>P</button>
         </div>
       </header>
 
       <main className="main-content">
         <div className="page-track" onTransitionEnd={onTrackTransitionEnd} style={{ '--swipe-offset': swipeOffset + 'px', '--swipe-base': swipeDirection === 'right' ? '-50%' : '0%', '--swipe-duration': swipeAnimating ? '340ms' : '0ms' } as CSSProperties}>
-          {swipePreview && swipeDirection === 'right' && <div className="page-slide">{renderPage(swipePreview)}</div>}
-          <div className="page-slide">{renderPage(active)}</div>
-          {swipePreview && swipeDirection === 'left' && <div className="page-slide">{renderPage(swipePreview)}</div>}
+          {swipePreview && swipeDirection === 'right' && <div className="page-slide" key={swipePreview}>{renderPage(swipePreview)}</div>}
+          <div className="page-slide" key={active}>{renderPage(active)}</div>
+          {swipePreview && swipeDirection === 'left' && <div className="page-slide" key={swipePreview}>{renderPage(swipePreview)}</div>}
         </div>
       </main>
 
-      <nav className="bottom-nav" aria-label="Navigation principale">
+      {!selected && <nav className="bottom-nav" aria-label="Navigation principale">
         {tabs.map(({ id, label, icon: Icon }) => (
           <button key={id} className={active === id ? 'nav-item active' : 'nav-item'} onClick={() => changeTab(id)}>
             <span className="nav-icon-wrap"><Icon size={19} strokeWidth={active === id ? 2.3 : 1.8}/></span>
@@ -261,7 +260,7 @@ function App() {
             {active === id && <i className="nav-indicator" />}
           </button>
         ))}
-      </nav>
+      </nav>}
 
       {selected && <DetailModal work={selected} inCollection={collection.includes(selected.id)} onClose={() => setSelected(null)} onToggle={() => toggleCollection(selected)} />}
       {toast && <div className="toast"><Check size={15}/>{toast}</div>}
@@ -338,7 +337,6 @@ function UpcomingPage() {
     <section className="page-section upcoming-page">
       
       <div className="page-heading-row"><div><h1>À venir<span className="accent">.</span></h1></div><button className="soft-icon" onClick={() => setRefreshKey((value) => value + 1)} aria-label="Actualiser le calendrier" disabled={loading}><Activity size={18}/></button></div>
-      <div className="release-hero"><div><span className="release-kicker"><Sparkles size={13}/> TON AGENDA CULTUREL</span><strong>Les prochaines sorties,<br/><em>en un seul endroit.</em></strong><p>Un calendrier actualisé depuis les catalogues spécialisés.</p></div><CalendarDays size={43}/></div>
       <div className="filter-row">{(['Tout','Film','Série','Animé'] as const).map((item)=><button key={item} className={kind===item?'filter-chip active':'filter-chip'} onClick={()=>setKind(item)}>{item}</button>)}</div>
       <div className="release-status-row"><span>{shown.length} SORTIES RÉFÉRENCÉES</span><span>{lastUpdated ? `Actualisé à ${lastUpdated.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}` : 'Mise à jour automatique à l’ouverture'}</span></div>
       {loading && <div className="release-empty"><Activity size={20}/><span>Actualisation des calendriers…</span></div>}
@@ -371,7 +369,7 @@ function LibraryPage({ items, onOpen, onExplore }: { items: Work[]; onOpen: (wor
 }
 
 function StatsPage() {
-  return <section className="page-section"><div className="page-heading-row"><div><h1>Statistiques<span className="accent">.</span></h1></div><button className="period-button"><CalendarDays size={15}/> 2026 <ChevronRight size={14}/></button></div><div className="stats-feature"><div><span className="stats-label">TEMPS DE VISIONNAGE TOTAL</span><strong>248<span>h</span> 36<span>min</span></strong><p><span className="positive">+12,8%</span> par rapport à la période précédente</p></div><div className="stats-graphic"><div className="graphic-ring"><span>68<small>%</small></span></div></div></div><div className="stats-grid"><div className="metric-card"><Film size={17}/><strong>42</strong><span>Films regardés</span></div><div className="metric-card"><Tv size={17}/><strong>18</strong><span>Séries suivies</span></div><div className="metric-card"><Layers3 size={17}/><strong>386</strong><span>Épisodes vus</span></div><div className="metric-card"><Star size={17}/><strong>8,4</strong><span>Note moyenne</span></div></div></section>
+  return <section className="page-section stats-page"><div className="page-heading-row"><div><h1>Statistiques<span className="accent">.</span></h1></div><button className="period-button"><CalendarDays size={15}/> 2026 <ChevronRight size={14}/></button></div><div className="stats-feature"><div className="stats-feature-copy"><span className="stats-label">TEMPS DE VISIONNAGE TOTAL</span><strong>248<span>h</span> 36<span>min</span></strong><p><span className="positive">+12,8%</span> par rapport à la période précédente</p></div><div className="stats-graphic"><div className="graphic-ring"><span>68<small>%</small></span></div></div></div><div className="stats-grid"><div className="metric-card"><span className="metric-icon"><Film size={20}/></span><strong>42</strong><span className="metric-label">Films regardés</span></div><div className="metric-card"><span className="metric-icon"><Tv size={20}/></span><strong>18</strong><span className="metric-label">Séries suivies</span></div><div className="metric-card"><span className="metric-icon"><Layers3 size={20}/></span><strong>386</strong><span className="metric-label">Épisodes vus</span></div><div className="metric-card"><span className="metric-icon"><Star size={20}/></span><strong>8,4</strong><span className="metric-label">Note moyenne</span></div></div><div className="watch-equivalent"><div className="watch-equivalent-heading"><span>TON TEMPS À L’ÉCRAN</span><small>Équivalent de 248 h 36</small></div><div className="watch-equivalent-grid"><div><strong>10,4</strong><span>jours</span></div><div><strong>0,35</strong><span>mois</span></div><div><strong>0,03</strong><span>année</span></div></div></div></section>
 }
 
 function RankPage({ kind, setKind, onOpen }: { kind: Kind; setKind: (kind: Kind) => void; onOpen: (work: Work) => void }) {
@@ -380,7 +378,10 @@ function RankPage({ kind, setKind, onOpen }: { kind: Kind; setKind: (kind: Kind)
 }
 
 function DetailModal({ work, inCollection, onClose, onToggle }: { work: Work; inCollection: boolean; onClose: () => void; onToggle: () => void }) {
-  return <div className="modal-backdrop" onClick={onClose}><section className="detail-sheet" onClick={(event)=>event.stopPropagation()}><button className="detail-close" onClick={onClose}><X size={18}/></button><div className="detail-backdrop"><SafeImage src={work.backdrop} fallbackSrc={work.poster} alt=""/><div/></div><div className="detail-body"><div className="detail-main"><SafeImage className="detail-poster" src={work.poster} fallbackSrc={work.backdrop} alt=""/><div className="detail-heading"><span className="eyebrow">{work.kind.toUpperCase()} · {work.year}</span><h2>{work.title}</h2><span className="detail-rating"><Star size={14} fill="currentColor"/>{work.rating.toFixed(1)} <small>/ 10</small></span></div></div><div className="detail-tags"><span>{work.genre}</span><span>{work.duration}</span><span>Tout public</span></div><h3>Synopsis</h3><p className="detail-synopsis">{work.synopsis}</p><div className="detail-facts"><div><small>FORMAT</small><strong>{work.kind}</strong></div><div><small>ANNÉE</small><strong>{work.year}</strong></div><div><small>DURÉE</small><strong>{work.duration}</strong></div></div><button className={inCollection?'collection-action added':'collection-action'} onClick={onToggle}>{inCollection?<><Check size={17}/> Dans ma collection</>:<><Plus size={17}/> Ajouter à ma collection</>}</button></div></section></div>
+  const detailTouch = useRef<{ x: number; y: number } | null>(null)
+  const handleTouchStart = (event: TouchEvent<HTMLElement>) => { const point = event.touches[0]; detailTouch.current = { x: point.clientX, y: point.clientY } }
+  const handleTouchEnd = (event: TouchEvent<HTMLElement>) => { if (!detailTouch.current) return; const dy = event.changedTouches[0].clientY - detailTouch.current.y; const dx = event.changedTouches[0].clientX - detailTouch.current.x; detailTouch.current = null; if (dy > 90 && dy > Math.abs(dx) * 1.25) onClose() }
+  return <div className="modal-backdrop" onClick={onClose}><section className="detail-sheet" onClick={(event)=>event.stopPropagation()} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}><button className="detail-close" onClick={onClose} aria-label="Fermer la fiche"><X size={18}/></button><div className="detail-backdrop"><SafeImage src={work.backdrop} fallbackSrc={work.poster} alt=""/><div/></div><div className="detail-body"><div className="detail-main"><SafeImage className="detail-poster" src={work.poster} fallbackSrc={work.backdrop} alt=""/><div className="detail-heading"><span className="eyebrow">{work.kind.toUpperCase()} · {work.year}</span><h2>{work.title}</h2><span className="detail-rating"><Star size={14} fill="currentColor"/>{work.rating.toFixed(1)} <small>/ 10</small></span></div></div><div className="detail-tags"><span>{work.genre}</span><span>{work.duration}</span><span>Tout public</span></div><h3>Synopsis</h3><p className="detail-synopsis">{work.synopsis}</p><div className="detail-facts"><div><small>FORMAT</small><strong>{work.kind}</strong></div><div><small>ANNÉE</small><strong>{work.year}</strong></div><div><small>DURÉE</small><strong>{work.duration}</strong></div></div><button className={inCollection?'collection-action added':'collection-action'} onClick={onToggle}>{inCollection?<><Check size={17}/> Dans ma collection</>:<><Plus size={17}/> Ajouter à ma collection</>}</button></div></section></div>
 }
 
 export default App
