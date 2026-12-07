@@ -288,7 +288,6 @@ function UpcomingPage() {
     return [...groups.entries()]
   }, [shown])
   const monthLabel = (key: string) => new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric', timeZone: 'Europe/Paris' }).format(new Date(`${key}-01T12:00:00`))
-  const dayLabel = (value: string) => new Intl.DateTimeFormat('fr-FR', { weekday: 'short', day: '2-digit', month: 'short', timeZone: 'Europe/Paris' }).format(new Date(value.length === 10 ? `${value}T12:00:00` : value))
   const hasTmdb = releases.some((item) => item.source === 'TMDB')
   return (
     <section className="page-section upcoming-page">
