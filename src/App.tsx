@@ -20,6 +20,7 @@ type Work = {
   poster: string
   backdrop: string
   synopsis: string
+  aliases?: string[]
   status?: 'Vu' | 'En cours' | 'À voir'
 }
 
@@ -135,7 +136,7 @@ function App() {
   const filtered = useMemo(() => {
     const normalizedQuery = query.trim().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('fr-FR')
     const matchesText = (value: string) => value.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('fr-FR').includes(normalizedQuery)
-    const localMatches = works.filter((work) => normalizedQuery.length === 0 || matchesText(work.title) || matchesText(work.genre))
+    const localMatches = works.filter((work) => normalizedQuery.length === 0 || matchesText(work.title) || (work.aliases || []).some(matchesText) || matchesText(work.genre))
     const merged = new Map<number, CatalogItem | Work>()
     localMatches.forEach((work) => merged.set(work.id, work))
     remoteResults.forEach((work) => merged.set(work.id, work))
