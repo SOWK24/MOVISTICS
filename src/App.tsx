@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { TouchEvent } from 'react'
+import { searchCatalog, type CatalogItem } from './services/catalog'
 import {
   Activity, ArrowDownRight, ArrowRight, BarChart3, CalendarDays, Check,
   ChevronRight, Clock3, Eye, Film, Flame, Home, Layers3, Library, ListFilter,
@@ -59,13 +60,20 @@ function App() {
   const [active, setActive] = useState<Tab>('home')
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<'Tout' | Kind>('Tout')
+  const [remoteResults, setRemoteResults] = useState<CatalogItem[]>([])
+  const [isSearching, setIsSearching] = useState(false)
+  const [searchError, setSearchError] = useState('')
+  const [catalogCache, setCatalogCache] = useState<Record<number, CatalogItem>>(() => {
+    try { return JSON.parse(window.localStorage.getItem('movistics:catalogue-cache') || '{}') as Record<number, CatalogItem> }
+    catch { return {} }
+  })
   const [collection, setCollection] = useState<number[]>(() => {
     try {
       const saved = window.localStorage.getItem('movistics:collection')
       if (!saved) return [1, 2, 3, 4, 8]
       const parsed: unknown = JSON.parse(saved)
       return Array.isArray(parsed)
-        ? parsed.filter((id): id is number => Number.isInteger(id) && works.some((work) => work.id === id))
+        ? parsed.filter((id): id is number => Number.isInteger(id))
         : [1, 2, 3, 4, 8]
     } catch {
       return [1, 2, 3, 4, 8]
@@ -77,6 +85,14 @@ function App() {
   const [direction, setDirection] = useState(1)
   const touch = useRef<{ x: number; y: number } | null>(null)
   const activeIndex = tabs.findIndex((tab) => tab.id === active)
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('movistics:catalogue-cache', JSON.stringify(catalogCache))
+    } catch {
+      // Cached catalogue items are optional; collection IDs remain available.
+    }
+  }, [catalogCache])
 
   useEffect(() => {
     try {
@@ -94,17 +110,39 @@ function App() {
     setSelected(null)
   }
 
-  const filtered = useMemo(() => works.filter((work) => {
+  useEffect(() => {
+    const normalized = query.trim()
+    if (normalized.length < 2) { setRemoteResults([]); setSearchError(''); setIsSearching(false); return }
+    const controller = new AbortController()
+    const timeout = window.setTimeout(async () => {
+      setIsSearching(true)
+      setSearchError('')
+      try {
+        const results = await searchCatalog(normalized, filter, controller.signal)
+        setRemoteResults(results)
+        setCatalogCache((current) => ({ ...current, ...Object.fromEntries(results.map((item) => [item.id, item])) }))
+      } catch (error) {
+        if (!controller.signal.aborted) setSearchError(error instanceof Error ? error.message : 'Recherche impossible pour le moment.')
+      } finally {
+        if (!controller.signal.aborted) setIsSearching(false)
+      }
+    }, 350)
+    return () => { window.clearTimeout(timeout); controller.abort() }
+  }, [query, filter])
+
+  const filtered = useMemo(() => [...works, ...remoteResults].filter((work) => {
     const matchesQuery = work.title.toLowerCase().includes(query.toLowerCase()) || work.genre.toLowerCase().includes(query.toLowerCase())
     return matchesQuery && (filter === 'Tout' || work.kind === filter)
   }), [query, filter])
 
-  const myWorks = works.filter((work) => collection.includes(work.id))
+  const allWorks = [...works, ...Object.values(catalogCache)]
+  const myWorks = allWorks.filter((work) => collection.includes(work.id))
   const notify = (message: string) => {
     setToast(message)
     window.setTimeout(() => setToast(''), 2200)
   }
   const toggleCollection = (work: Work) => {
+    if (!works.some((item) => item.id === work.id)) setCatalogCache((current) => ({ ...current, [work.id]: work }))
     setCollection((current) => current.includes(work.id) ? current.filter((id) => id !== work.id) : [...current, work.id])
     notify(collection.includes(work.id) ? 'Retiré de ta collection' : 'Ajouté à ta collection')
   }
@@ -150,7 +188,10 @@ function App() {
               <div className="page-heading-row"><div><h1>Explorer<span className="accent">.</span></h1><p className="muted">Trouve ta prochaine histoire.</p></div><button className="soft-icon"><ListFilter size={18}/></button></div>
               <label className="search-field"><Search size={19}/><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Film, série, animé, genre..." autoComplete="off"/>{query && <button onClick={() => setQuery('')}><X size={16}/></button>}</label>
               <div className="filter-row">{(['Tout', 'Film', 'Série', 'Animé'] as const).map((item) => <button key={item} className={filter === item ? 'filter-chip active' : 'filter-chip'} onClick={() => setFilter(item)}>{item}</button>)}</div>
-              <div className="results-caption">{filtered.length} ŒUVRES <span>· Catalogue de démonstration</span></div>
+              <div className="results-caption">{filtered.length} ŒUVRES <span>· Catalogue connecté</span></div>
+              {isSearching && <p className="search-feedback">Recherche dans les catalogues…</p>}
+              {searchError && <p className="search-feedback search-feedback--error">{searchError}</p>}
+              {!isSearching && query.trim().length >= 2 && filtered.length === 0 && !searchError && <p className="search-feedback">Aucun résultat. Essaie un autre titre.</p>}
               <div className="poster-grid">{filtered.map((work) => <Poster key={work.id} work={work} onClick={() => openWork(work)} />)}</div>
             </section>
           )}
