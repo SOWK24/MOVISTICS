@@ -40,6 +40,10 @@ type AniListSchedule = {
 
 const IMAGE = 'https://image.tmdb.org/t/p/w500'
 
+function parisToday() {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
+}
+
 function tmdbKey() {
   return import.meta.env.VITE_TMDB_API_KEY as string | undefined
 }
@@ -143,5 +147,8 @@ export async function fetchUpcomingReleases(signal: AbortSignal): Promise<Releas
   }
   const unique = new Map<string, ReleaseItem>()
   available.forEach((item) => unique.set(item.id, item))
-  return [...unique.values()].sort((a, b) => a.releaseDate.localeCompare(b.releaseDate) || b.popularity - a.popularity)
+  const today = parisToday()
+  return [...unique.values()]
+    .filter((item) => item.releaseDate.slice(0, 10) >= today)
+    .sort((a, b) => a.releaseDate.localeCompare(b.releaseDate) || b.popularity - a.popularity)
 }
