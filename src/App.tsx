@@ -112,6 +112,7 @@ function App() {
   const pendingSwipe = useRef<Tab | null>(null)
   const artworkController = useRef<AbortController | null>(null)
   const artworkRepairing = useRef<number | null>(null)
+  const artworkVerified = useRef(new Set<number>())
   const [swipeOffset, setSwipeOffset] = useState(0)
   const [swipePreview, setSwipePreview] = useState<Tab | null>(null)
   const [swipeDirection, setSwipeDirection] = useState<'left' | 'right' | null>(null)
@@ -304,12 +305,12 @@ function App() {
     artworkController.current?.abort()
     const controller = new AbortController()
     artworkController.current = controller
-    if (work.poster && work.backdrop) return
+    if (artworkVerified.current.has(work.id)) return
     fetchArtwork(work.title, work.kind, work.year, controller.signal, work.aliases).then(artwork => {
       if (!artwork || controller.signal.aborted) return
       setSelected(current => current?.id === work.id ? { ...current, poster: artwork.poster || current.poster, backdrop: artwork.backdrop || artwork.poster || current.poster, duration: artwork.duration || current.duration } : current)
       setCatalogCache(current => ({ ...current, [work.id]: { ...(current[work.id] || work), ...artwork } }))
-    }).catch(() => undefined)
+    }).catch(() => undefined).finally(() => { if (!controller.signal.aborted) artworkVerified.current.add(work.id) })
   }
 
   const repairSelectedArtwork = (work: Work) => {
