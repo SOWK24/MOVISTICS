@@ -129,16 +129,16 @@ export async function fetchUpcomingReleases(signal: AbortSignal): Promise<Releas
   const feedPromise = fetch(`${import.meta.env.BASE_URL}releases.json`, { signal, cache: 'no-cache' })
     .then(async (response) => response.ok ? await response.json() as PublishedFeed : { releases: [] })
     .catch(() => ({ releases: [] as ReleaseItem[] }))
-  const [feed, ...liveResults] = await Promise.all([
+  const [feed, liveResults] = await Promise.all([
     feedPromise,
     Promise.allSettled([tmdbReleases(signal), aniListReleases(signal)]),
   ])
   if (signal.aborted) return []
   const available = [
     ...(feed.releases || []),
-    ...liveResults[0].flatMap((result) => result.status === 'fulfilled' ? result.value : []),
+    ...liveResults.flatMap((result) => result.status === 'fulfilled' ? result.value : []),
   ]
-  if (available.length === 0 && liveResults[0].every((result) => result.status === 'rejected')) {
+  if (available.length === 0 && liveResults.every((result) => result.status === 'rejected')) {
     throw new Error('Impossible de récupérer les sorties pour le moment. Réessaie dans quelques instants.')
   }
   const unique = new Map<string, ReleaseItem>()
