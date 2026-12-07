@@ -5,7 +5,11 @@ const IMAGE = 'https://image.tmdb.org/t/p/w500'
 const today = new Date()
 const end = new Date(today)
 end.setMonth(end.getMonth() + 6)
-const date = (value) => value.toISOString().slice(0, 10)
+const parisDate = (value) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(value)
+const todayKey = parisDate(today)
+const endKey = parisDate(end)
+const date = (value) => parisDate(value)
+const isWithinReleaseWindow = (value) => Boolean(value && value >= todayKey && value <= endKey)
 const output = []
 
 async function tmdb(path, params) {
@@ -25,7 +29,7 @@ async function collectTmdb() {
   for (let page = 1; page <= 3; page += 1) {
     const movies = await tmdb('movie/upcoming', { region: 'FR', page: String(page) })
     for (const item of movies) {
-      if (!item.release_date || !item.title) continue
+      if (!isWithinReleaseWindow(item.release_date) || !item.title) continue
       output.push({
         id: `tmdb-Film-${item.id}`, title: item.title, kind: 'Film',
         releaseDate: item.release_date,
@@ -42,7 +46,7 @@ async function collectTmdb() {
       page: String(page),
     })
     for (const item of shows) {
-      if (!item.first_air_date || !item.name) continue
+      if (!isWithinReleaseWindow(item.first_air_date) || !item.name) continue
       output.push({
         id: `tmdb-Série-${item.id}`, title: item.name, kind: 'Série',
         releaseDate: item.first_air_date,
