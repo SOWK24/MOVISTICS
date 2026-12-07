@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { TouchEvent, ImgHTMLAttributes } from 'react'
-import { searchCatalog, type CatalogItem } from './services/catalog'
+import { fetchArtwork, searchCatalog, type CatalogItem } from './services/catalog'
 import { fetchUpcomingReleases, type ReleaseItem } from './services/releases'
 import {
   Activity, ArrowDownRight, ArrowRight, BarChart3, CalendarDays, Check,
@@ -45,10 +45,12 @@ const tabs = [
 ] as const
 type Tab = typeof tabs[number]['id']
 
-function SafeImage({ src, alt = '', ...props }: ImgHTMLAttributes<HTMLImageElement>) {
-  const [failed, setFailed] = useState(false)
+function SafeImage({ src, fallbackSrc, alt = '', ...props }: ImgHTMLAttributes<HTMLImageElement> & { fallbackSrc?: string }) {
+  const [attempt, setAttempt] = useState(0)
+  useEffect(() => setAttempt(0), [src, fallbackSrc])
   const fallback = `${import.meta.env.BASE_URL}poster-fallback.svg`
-  return <img {...props} src={!failed && src ? src : fallback} alt={alt} onError={() => setFailed(true)} />
+  const currentSrc = attempt === 0 ? (src || fallbackSrc || fallback) : attempt === 1 ? (fallbackSrc || fallback) : fallback
+  return <img {...props} src={currentSrc} alt={alt} onError={() => setAttempt(value => Math.min(value + 1, 2))} />
 }
 
 function Poster({ work, onClick, compact = false }: { work: Work; onClick: () => void; compact?: boolean }) {
@@ -93,6 +95,12 @@ function App() {
   const [rankFilter, setRankFilter] = useState<'Film' | 'Série' | 'Animé'>('Film')
   const [direction, setDirection] = useState(1)
   const touch = useRef<{ x: number; y: number } | null>(null)
+  const pendingSwipe = useRef<Tab | null>(null)
+  const artworkController = useRef<AbortController | null>(null)
+  const [swipeOffset, setSwipeOffset] = useState(0)
+  const [swipePreview, setSwipePreview] = useState<Tab | null>(null)
+  const [swipeDirection, setSwipeDirection] = useState<'left' | 'right' | null>(null)
+  const [swipeAnimating, setSwipeAnimating] = useState(false)
   const activeIndex = tabs.findIndex((tab) => tab.id === active)
 
   useEffect(() => {
@@ -113,9 +121,14 @@ function App() {
 
   const changeTab = (next: Tab) => {
     const nextIndex = tabs.findIndex((tab) => tab.id === next)
-    if (nextIndex === activeIndex) return
-    setDirection(nextIndex > activeIndex ? 1 : -1)
-    setActive(next)
+    if (nextIndex === activeIndex || swipeAnimating) return
+    const side = nextIndex > activeIndex ? 'left' : 'right'
+    setDirection(side === 'left' ? 1 : -1)
+    setSwipeDirection(side)
+    setSwipePreview(next)
+    setSwipeOffset(side === 'left' ? -window.innerWidth : window.innerWidth)
+    pendingSwipe.current = next
+    setSwipeAnimating(true)
     setSelected(null)
   }
 
@@ -162,29 +175,63 @@ function App() {
   }
 
   const onTouchStart = (event: TouchEvent<HTMLElement>) => {
+    if (swipeAnimating || selected) return
     const target = event.target as HTMLElement
-    if (target.closest('input, textarea, a, [data-no-swipe], .horizontal-posters')) return
+    if (target.closest('button, input, textarea, a, [data-no-swipe], .horizontal-posters')) return
     const point = event.touches[0]
     touch.current = { x: point.clientX, y: point.clientY }
   }
   const onTouchMove = (event: TouchEvent<HTMLElement>) => {
-    if (!touch.current) return
+    if (!touch.current || swipeAnimating) return
     const dx = event.touches[0].clientX - touch.current.x
     const dy = event.touches[0].clientY - touch.current.y
-    if (Math.abs(dx) > Math.abs(dy) * 1.15) event.currentTarget.style.setProperty('--swipe-x', dx + 'px')
+    if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy) * 1.15) return
+    const nextIndex = Math.max(0, Math.min(tabs.length - 1, activeIndex + (dx < 0 ? 1 : -1)))
+    if (nextIndex === activeIndex) return
+    const side = dx < 0 ? 'left' : 'right'
+    if (swipeDirection !== side || swipePreview !== tabs[nextIndex].id) { setSwipeDirection(side); setSwipePreview(tabs[nextIndex].id) }
+    setSwipeOffset(dx)
   }
   const onTouchEnd = (event: TouchEvent<HTMLElement>) => {
-    if (!touch.current) return
+    if (!touch.current || swipeAnimating) return
     const dx = event.changedTouches[0].clientX - touch.current.x
     const dy = event.changedTouches[0].clientY - touch.current.y
     touch.current = null
-    event.currentTarget.style.removeProperty('--swipe-x')
-    if (Math.abs(dx) < 65 || Math.abs(dx) < Math.abs(dy) * 1.25) return
-    const nextIndex = Math.max(0, Math.min(tabs.length - 1, activeIndex + (dx < 0 ? 1 : -1)))
-    if (nextIndex !== activeIndex) changeTab(tabs[nextIndex].id)
+    if (!swipePreview || Math.abs(dx) < 65 || Math.abs(dx) < Math.abs(dy) * 1.25) {
+      if (swipePreview) { pendingSwipe.current = null; setSwipeAnimating(true); setSwipeOffset(0) }
+      return
+    }
+    pendingSwipe.current = swipePreview
+    setSwipeAnimating(true)
+    setSwipeOffset(dx < 0 ? -window.innerWidth : window.innerWidth)
+  }
+  const onTrackTransitionEnd = (event: React.TransitionEvent<HTMLElement>) => {
+    if (event.target !== event.currentTarget || event.propertyName !== 'transform' || !swipeAnimating) return
+    const next = pendingSwipe.current
+    if (next) { setDirection(tabs.findIndex(tab => tab.id === next) > activeIndex ? 1 : -1); setActive(next); setSelected(null) }
+    pendingSwipe.current = null
+    setSwipePreview(null); setSwipeDirection(null); setSwipeOffset(0); setSwipeAnimating(false)
+  }
+  const openWork = (work: Work) => {
+    setSelected(work)
+    artworkController.current?.abort()
+    const controller = new AbortController()
+    artworkController.current = controller
+    fetchArtwork(work.title, work.kind, work.year, controller.signal).then(artwork => {
+      if (!artwork || controller.signal.aborted) return
+      setSelected(current => current?.id === work.id ? { ...current, poster: artwork.poster || current.poster, backdrop: artwork.backdrop || artwork.poster || current.poster } : current)
+      setCatalogCache(current => current[work.id] ? { ...current, [work.id]: { ...current[work.id], ...artwork } } : current)
+    }).catch(() => undefined)
   }
 
-  const openWork = (work: Work) => setSelected(work)
+  const renderPage = (tab: Tab) => {
+    if (tab === 'home') return <HomePage onOpen={openWork} onExplore={() => changeTab('search')} onLibrary={() => changeTab('library')} />
+    if (tab === 'search') return <section className="page-section"><div className="page-heading-row"><div><h1>Explorer<span className="accent">.</span></h1><p className="muted">Trouve ta prochaine histoire.</p></div><button className="soft-icon"><ListFilter size={18}/></button></div><label className="search-field"><Search size={19}/><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Film, série, animé, genre..." autoComplete="off"/>{query && <button onClick={() => setQuery('')}><X size={16}/></button>}</label><div className="filter-row">{(['Tout', 'Film', 'Série', 'Animé'] as const).map((item) => <button key={item} className={filter === item ? 'filter-chip active' : 'filter-chip'} onClick={() => setFilter(item)}>{item}</button>)}</div><div className="results-caption">{filtered.length} ŒUVRES <span>· Catalogue connecté</span></div>{isSearching && <p className="search-feedback">Recherche dans les catalogues…</p>}{searchError && <p className="search-feedback search-feedback--error">{searchError}</p>}{!isSearching && query.trim().length >= 2 && filtered.length === 0 && !searchError && <p className="search-feedback">Aucun résultat. Essaie un autre titre.</p>}<div className="poster-grid">{filtered.map((work) => <Poster key={work.id} work={work} onClick={() => openWork(work)} />)}</div></section>
+    if (tab === 'upcoming') return <UpcomingPage />
+    if (tab === 'library') return <LibraryPage items={myWorks} onOpen={openWork} onExplore={() => changeTab('search')} />
+    if (tab === 'stats') return <StatsPage />
+    return <RankPage kind={rankFilter} setKind={setRankFilter} onOpen={openWork} />
+  }
 
   return (
     <div className="app-shell" onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd}>
@@ -200,26 +247,11 @@ function App() {
         </div>
       </header>
 
-      <main className="main-content" key={active}>
-        <div className={`page-enter ${direction > 0 ? 'from-right' : 'from-left'}`}>
-          {active === 'home' && <HomePage onOpen={openWork} onExplore={() => changeTab('search')} onLibrary={() => changeTab('library')} />}
-          {active === 'search' && (
-            <section className="page-section">
-              <div className="eyebrow"><span className="eyebrow-line" /> CATALOGUE</div>
-              <div className="page-heading-row"><div><h1>Explorer<span className="accent">.</span></h1><p className="muted">Trouve ta prochaine histoire.</p></div><button className="soft-icon"><ListFilter size={18}/></button></div>
-              <label className="search-field"><Search size={19}/><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Film, série, animé, genre..." autoComplete="off"/>{query && <button onClick={() => setQuery('')}><X size={16}/></button>}</label>
-              <div className="filter-row">{(['Tout', 'Film', 'Série', 'Animé'] as const).map((item) => <button key={item} className={filter === item ? 'filter-chip active' : 'filter-chip'} onClick={() => setFilter(item)}>{item}</button>)}</div>
-              <div className="results-caption">{filtered.length} ŒUVRES <span>· Catalogue connecté</span></div>
-              {isSearching && <p className="search-feedback">Recherche dans les catalogues…</p>}
-              {searchError && <p className="search-feedback search-feedback--error">{searchError}</p>}
-              {!isSearching && query.trim().length >= 2 && filtered.length === 0 && !searchError && <p className="search-feedback">Aucun résultat. Essaie un autre titre.</p>}
-              <div className="poster-grid">{filtered.map((work) => <Poster key={work.id} work={work} onClick={() => openWork(work)} />)}</div>
-            </section>
-          )}
-          {active === 'upcoming' && <UpcomingPage />}
-          {active === 'library' && <LibraryPage items={myWorks} onOpen={openWork} onExplore={() => changeTab('search')} />}
-          {active === 'stats' && <StatsPage />}
-          {active === 'rank' && <RankPage kind={rankFilter} setKind={setRankFilter} onOpen={openWork} />}
+      <main className="main-content" onTransitionEnd={onTrackTransitionEnd}>
+        <div className="page-track" style={{ '--swipe-offset': swipeOffset + 'px', '--swipe-base': swipeDirection === 'right' ? '-50%' : '0%', '--swipe-duration': swipeAnimating ? '340ms' : '0ms' } as React.CSSProperties}>
+          {swipePreview && swipeDirection === 'right' && <div className="page-slide">{renderPage(swipePreview)}</div>}
+          <div className="page-slide">{renderPage(active)}</div>
+          {swipePreview && swipeDirection === 'left' && <div className="page-slide">{renderPage(swipePreview)}</div>}
         </div>
       </main>
 
@@ -337,7 +369,7 @@ function UpcomingPage() {
 function LibraryPage({ items, onOpen, onExplore }: { items: Work[]; onOpen: (work: Work) => void; onExplore: () => void }) {
   const [kind, setKind] = useState<'Tout' | Kind>('Tout')
   const shown = items.filter((work) => kind === 'Tout' || work.kind === kind)
-  return <section className="page-section"><div className="eyebrow"><span className="eyebrow-line"/> TON CATALOGUE PERSONNEL</div><div className="page-heading-row"><div><h1>Ma collection<span className="accent">.</span></h1><p className="muted">{items.length} œuvres enregistrées</p></div><button className="soft-icon" onClick={onExplore}><Plus size={19}/></button></div><div className="library-summary"><div><strong>{items.filter(w=>w.status==='Vu').length}</strong><span>Terminées</span></div><div><strong>{items.filter(w=>w.status==='En cours').length}</strong><span>En cours</span></div><div><strong>{items.filter(w=>w.status==='À voir').length}</strong><span>À découvrir</span></div></div><div className="filter-row">{(['Tout','Film','Série','Animé'] as const).map((item)=><button key={item} className={kind===item?'filter-chip active':'filter-chip'} onClick={()=>setKind(item)}>{item}</button>)}</div>{shown.length ? <div className="poster-grid">{shown.map((work)=><Poster key={work.id} work={work} onClick={()=>onOpen(work)}/>)}</div> : <div className="empty-state"><Library size={30}/><strong>Ta collection est vide</strong><p>Ajoute tes premières œuvres depuis l'exploration.</p><button className="primary-button" onClick={onExplore}>Explorer le catalogue</button></div>}</section>
+  return <section className="page-section"><div className="page-heading-row"><div><h1>Ma collection<span className="accent">.</span></h1><p className="muted">{items.length} œuvres enregistrées</p></div><button className="soft-icon" onClick={onExplore}><Plus size={19}/></button></div><div className="library-summary"><div><strong>{items.filter(w=>w.status==='Vu').length}</strong><span>Terminées</span></div><div><strong>{items.filter(w=>w.status==='En cours').length}</strong><span>En cours</span></div><div><strong>{items.filter(w=>w.status==='À voir').length}</strong><span>À découvrir</span></div></div><div className="filter-row">{(['Tout','Film','Série','Animé'] as const).map((item)=><button key={item} className={kind===item?'filter-chip active':'filter-chip'} onClick={()=>setKind(item)}>{item}</button>)}</div>{shown.length ? <div className="poster-grid">{shown.map((work)=><Poster key={work.id} work={work} onClick={()=>onOpen(work)}/>)}</div> : <div className="empty-state"><Library size={30}/><strong>Ta collection est vide</strong><p>Ajoute tes premières œuvres depuis l'exploration.</p><button className="primary-button" onClick={onExplore}>Explorer le catalogue</button></div>}</section>
 }
 
 function StatsPage() {
@@ -346,11 +378,11 @@ function StatsPage() {
 
 function RankPage({ kind, setKind, onOpen }: { kind: Kind; setKind: (kind: Kind) => void; onOpen: (work: Work) => void }) {
   const ranked = works.filter((work)=>work.kind===kind).sort((a,b)=>b.rating-a.rating)
-  return <section className="page-section"><div className="eyebrow"><span className="eyebrow-line"/> TON PALMARÈS</div><div className="page-heading-row"><div><h1>Classements<span className="accent">.</span></h1><p className="muted">Tes coups de cœur, à ta façon.</p></div><Trophy className="heading-art" size={27}/></div><div className="rank-tabs">{(['Film','Série','Animé'] as const).map((item)=><button key={item} className={kind===item?'rank-tab active':'rank-tab'} onClick={()=>setKind(item)}>{item}s</button>)}</div><div className="rank-feature"><span className="rank-crown"><Trophy size={18}/></span><div><h3>Top 50 des {kind === 'Animé' ? 'animés' : kind.toLowerCase() + 's'}</h3></div><span className="top-count">TOP<br/><b>50</b></span></div><div className="rank-list">{ranked.map((work,index)=><button className="rank-row" key={work.id} onClick={()=>onOpen(work)}><span className={index===0?'rank-number first':'rank-number'}>{String(index+1).padStart(2,'0')}</span><SafeImage src={work.poster} alt=""/><span className="rank-info"><strong>{work.title}</strong><small>{work.year} · {work.genre}</small></span><ChevronRight size={18} className="rank-chevron"/></button>)}</div></section>
+  return <section className="page-section"><div className="page-heading-row"><div><h1>Classements<span className="accent">.</span></h1><p className="muted">Tes coups de cœur, à ta façon.</p></div><Trophy className="heading-art" size={27}/></div><div className="rank-tabs">{(['Film','Série','Animé'] as const).map((item)=><button key={item} className={kind===item?'rank-tab active':'rank-tab'} onClick={()=>setKind(item)}>{item}s</button>)}</div><div className="rank-feature"><span className="rank-crown"><Trophy size={18}/></span><div><h3>Top 50 des {kind === 'Animé' ? 'animés' : kind.toLowerCase() + 's'}</h3></div><span className="top-count">TOP<br/><b>50</b></span></div><div className="rank-list">{ranked.map((work,index)=><button className="rank-row" key={work.id} onClick={()=>onOpen(work)}><span className={index===0?'rank-number first':'rank-number'}>{String(index+1).padStart(2,'0')}</span><SafeImage src={work.poster} alt=""/><span className="rank-info"><strong>{work.title}</strong><small>{work.year} · {work.genre}</small></span><ChevronRight size={18} className="rank-chevron"/></button>)}</div></section>
 }
 
 function DetailModal({ work, inCollection, onClose, onToggle }: { work: Work; inCollection: boolean; onClose: () => void; onToggle: () => void }) {
-  return <div className="modal-backdrop" onClick={onClose}><section className="detail-sheet" onClick={(event)=>event.stopPropagation()}><button className="detail-close" onClick={onClose}><X size={18}/></button><div className="detail-backdrop"><SafeImage src={work.backdrop} alt=""/><div/></div><div className="detail-body"><div className="detail-main"><SafeImage className="detail-poster" src={work.poster} alt=""/><div className="detail-heading"><span className="eyebrow">{work.kind.toUpperCase()} · {work.year}</span><h2>{work.title}</h2><span className="detail-rating"><Star size={14} fill="currentColor"/>{work.rating.toFixed(1)} <small>/ 10</small></span></div></div><div className="detail-tags"><span>{work.genre}</span><span>{work.duration}</span><span>Tout public</span></div><h3>Synopsis</h3><p className="detail-synopsis">{work.synopsis}</p><div className="detail-facts"><div><small>FORMAT</small><strong>{work.kind}</strong></div><div><small>ANNÉE</small><strong>{work.year}</strong></div><div><small>DURÉE</small><strong>{work.duration}</strong></div></div><button className={inCollection?'collection-action added':'collection-action'} onClick={onToggle}>{inCollection?<><Check size={17}/> Dans ma collection</>:<><Plus size={17}/> Ajouter à ma collection</>}</button></div></section></div>
+  return <div className="modal-backdrop" onClick={onClose}><section className="detail-sheet" onClick={(event)=>event.stopPropagation()}><button className="detail-close" onClick={onClose}><X size={18}/></button><div className="detail-backdrop"><SafeImage src={work.backdrop} fallbackSrc={work.poster} alt=""/><div/></div><div className="detail-body"><div className="detail-main"><SafeImage className="detail-poster" src={work.poster} alt=""/><div className="detail-heading"><span className="eyebrow">{work.kind.toUpperCase()} · {work.year}</span><h2>{work.title}</h2><span className="detail-rating"><Star size={14} fill="currentColor"/>{work.rating.toFixed(1)} <small>/ 10</small></span></div></div><div className="detail-tags"><span>{work.genre}</span><span>{work.duration}</span><span>Tout public</span></div><h3>Synopsis</h3><p className="detail-synopsis">{work.synopsis}</p><div className="detail-facts"><div><small>FORMAT</small><strong>{work.kind}</strong></div><div><small>ANNÉE</small><strong>{work.year}</strong></div><div><small>DURÉE</small><strong>{work.duration}</strong></div></div><button className={inCollection?'collection-action added':'collection-action'} onClick={onToggle}>{inCollection?<><Check size={17}/> Dans ma collection</>:<><Plus size={17}/> Ajouter à ma collection</>}</button></div></section></div>
 }
 
 export default App
