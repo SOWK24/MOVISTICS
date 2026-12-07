@@ -1,15 +1,15 @@
 {
-  "id": "/",
+  "id": "/MOVISTICS/",
   "name": "MOVISTICS",
   "short_name": "MOVISTICS",
   "description": "Ton univers de films, séries et animés.",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "/MOVISTICS/",
+  "scope": "/MOVISTICS/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#090a0d",
   "theme_color": "#090a0d",
   "icons": [
-    { "src": "/movistics-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    { "src": "/MOVISTICS/movistics-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]
 }
