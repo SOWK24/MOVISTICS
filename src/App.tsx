@@ -55,8 +55,6 @@ function matchesDiscoveryFilter(work: Pick<CatalogItem, 'title' | 'genre' | 'syn
   const text = `${work.title} ${work.genre} ${work.synopsis}`.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('fr-FR')
   const contains = (values: string[]) => values.some(value => text.includes(value.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('fr-FR')))
   if (selected === 'Disney') return contains(disneyKeywords)
-  if (selected === 'Saga') return contains(sagaKeywords)
-  if (selected === 'Populaires') return work.rating >= 7.5
   return text.includes(selected.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('fr-FR'))
 }
 
