@@ -463,7 +463,7 @@ function App() {
           <button className="profile-export" onClick={() => { const payload = { app: 'MOVISTICS', version: 1, exportedAt: new Date().toISOString(), collection, watchStatuses, watchlist, episodeProgress, episodeRuntimes, rankOrders, rankSelections, catalogCache }; const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = `movistics-sauvegarde-${new Date().toISOString().slice(0,10)}.json`; link.click(); URL.revokeObjectURL(url) }}><Download size={16}/> Exporter une sauvegarde JSON</button>
           <p className="profile-footnote">L’export permet de conserver une copie de tes données. Garde une sauvegarde avant de supprimer les données du navigateur.</p>
         </section>
-      </div>
+      </div>}
       <main className="main-content">
         <div ref={pageTrackRef} className="page-track" onTransitionEnd={onTrackTransitionEnd} style={{ '--swipe-offset': swipeOffset + 'px', '--swipe-base': swipeDirection === 'right' ? '-50%' : '0%', '--swipe-duration': swipeAnimating ? '220ms' : '0ms' } as CSSProperties}>
           {swipePreview && swipeDirection === 'right' && <div className="page-slide" key={swipePreview}>{renderPage(swipePreview)}</div>}
