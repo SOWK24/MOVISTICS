@@ -441,3 +441,20 @@ html,body,#root,.app-shell,.main-content,.page-track,.page-slide,.detail-sheet,
 
 @keyframes detailArtworkShimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
 @media(prefers-reduced-motion:reduce){.detail-backdrop,.detail-poster{animation:none}}
+
+
+/* One tappable status badge per poster: neutral, in progress, completed, or wishlist. */
+.poster-status-control{
+  position:absolute;z-index:4;top:6px;right:6px;width:25px;height:25px;
+  display:grid;place-items:center;border-radius:50%;padding:0;
+  border:1px solid rgba(255,255,255,.48);color:#fff;
+  background:rgba(15,17,22,.48);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:0 2px 8px rgba(0,0,0,.28);cursor:pointer;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.poster-status-control:active{transform:scale(.9)}
+.poster-status-control.is-neutral{background:rgba(15,17,22,.38);border-color:rgba(255,255,255,.32);color:rgba(255,255,255,.78)}
+.poster-status-control.is-watching{background:#e39a32;border-color:#ffd18a;color:#211608;box-shadow:0 2px 9px rgba(0,0,0,.3),0 0 0 2px rgba(227,154,50,.2)}
+.poster-status-control.is-completed{background:#20a66a;border-color:#b3f0cb;color:#fff;box-shadow:0 2px 9px rgba(0,0,0,.3),0 0 0 2px rgba(32,166,106,.2)}
+.poster-status-control.is-discover{background:#8b6bd6;border-color:#c9b8ff;color:#fff;box-shadow:0 2px 9px rgba(0,0,0,.3),0 0 0 2px rgba(139,107,214,.22)}
