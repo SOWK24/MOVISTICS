@@ -70,7 +70,7 @@ function mapTmdb(item: TmdbItem): CatalogItem | null {
     duration: runtime ? (isMovie ? `${Math.floor(runtime / 60)} h ${runtime % 60}` : `${runtime} min / épisode`) : 'Durée inconnue',
     rating: Math.round((item.vote_average || 0) * 10) / 10,
     poster: item.poster_path ? `${TMDB_IMAGE}/w500${item.poster_path}` : '',
-    backdrop: item.backdrop_path ? `${TMDB_IMAGE}/w1280${item.backdrop_path}` : item.poster_path ? `${TMDB_IMAGE}/w1280${item.poster_path}` : '',
+    backdrop: item.backdrop_path ? `${TMDB_IMAGE}/w1280${item.backdrop_path}` : '',
     synopsis: item.overview || 'Aucun synopsis disponible pour le moment.',
   }
 }
@@ -87,7 +87,7 @@ function mapAniList(item: AniListItem): CatalogItem {
     duration: item.duration ? `${item.duration} min / épisode` : episodes,
     rating: Math.round((item.averageScore || 0) / 10 * 10) / 10,
     poster: item.coverImage?.extraLarge || item.coverImage?.large || '',
-    backdrop: item.bannerImage || item.coverImage?.extraLarge || item.coverImage?.large || '',
+    backdrop: item.bannerImage || '',
     synopsis: (item.description || 'Aucun synopsis disponible.').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&#039;/g, "'").trim(),
     aliases: [...new Set([item.title.romaji, item.title.english, item.title.native, ...(item.synonyms || [])].filter((value): value is string => Boolean(value && value.trim() && value.trim().toLocaleLowerCase() !== title.toLocaleLowerCase())).map((value) => value.trim()))],
   }
