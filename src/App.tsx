@@ -385,7 +385,7 @@ function App() {
       <div className="horizontal-posters">{exploreSelections.fresh.map(work => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] }} compact onClick={() => openWork(work)} onMarkComplete={work => setWorkStatus(work, 'Terminé')} onRepairArtwork={repairSelectedArtwork}/>)}</div>
       {!exploreLoading && !exploreSelections.popular.length && <p className="search-feedback">Les suggestions seront disponibles dès que les catalogues répondent.</p>}
     </div>}</section>
-    if (tab === 'upcoming') return <UpcomingPage />
+    if (tab === 'upcoming') return <UpcomingPage onOpen={openWork} />
     if (tab === 'library') return <LibraryPage items={myWorks} wishlist={wishlistWorks} onOpen={openWork} onExplore={() => changeTab('search')} onMarkComplete={work => setWorkStatus(work, 'Terminé')} onRepairArtwork={repairSelectedArtwork} />
     if (tab === 'stats') return <StatsPage movies={collectedMovies.length} series={collectedSeries.length} episodes={watchedEpisodeCount} average={averageRating} minutes={totalWatchMinutes} />
     return <RankPage kind={rankFilter} setKind={setRankFilter} items={rankedCollection} candidates={rankCandidates} onToggleSelection={toggleRankSelection} onOpen={openWork} onSetPosition={setRankPosition} onRepairArtwork={repairSelectedArtwork} />
@@ -429,7 +429,7 @@ function App() {
 }
 
 
-function UpcomingPage() {
+function UpcomingPage({ onOpen }: { onOpen: (work: Work) => void }) {
   const [releases, setReleases] = useState<ReleaseItem[]>([])
   const [kind, setKind] = useState<'Tout' | 'Film' | 'Série' | 'Animé'>('Tout')
   const [loading, setLoading] = useState(true)
@@ -496,7 +496,29 @@ function UpcomingPage() {
           <div className="release-month-heading"><span>{monthLabel(month)}</span><i/></div>
           <div className="release-list">
             {items.map((item) => (
-              <article className="release-card" key={item.id}>
+              <article className="release-card release-card--clickable" key={item.id} role="button" tabIndex={0} aria-label={`Ouvrir la fiche de ${item.title}`} onClick={() => onOpen({
+                id: item.source === 'TMDB' ? 2_000_000_000 + Number(item.id.split('-').at(-1)) : -Number(item.id.split('-')[1]),
+                title: item.title,
+                year: Number(item.releaseDate.slice(0, 4)) || new Date().getFullYear(),
+                kind: item.kind,
+                genre: item.kind === 'Animé' ? 'Animation' : 'À venir',
+                duration: 'À venir',
+                rating: 0,
+                poster: item.poster || '',
+                backdrop: '',
+                synopsis: item.overview || 'Synopsis à venir.',
+              })} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onOpen({
+                id: item.source === 'TMDB' ? 2_000_000_000 + Number(item.id.split('-').at(-1)) : -Number(item.id.split('-')[1]),
+                title: item.title,
+                year: Number(item.releaseDate.slice(0, 4)) || new Date().getFullYear(),
+                kind: item.kind,
+                genre: item.kind === 'Animé' ? 'Animation' : 'À venir',
+                duration: 'À venir',
+                rating: 0,
+                poster: item.poster || '',
+                backdrop: '',
+                synopsis: item.overview || 'Synopsis à venir.',
+              }) } }}>
                 <div className="release-date"><strong>{new Date(item.releaseDate.length === 10 ? `${item.releaseDate}T12:00:00` : item.releaseDate).toLocaleDateString('fr-FR',{day:'2-digit',timeZone:'Europe/Paris'})}</strong><span>{new Date(item.releaseDate.length === 10 ? `${item.releaseDate}T12:00:00` : item.releaseDate).toLocaleDateString('fr-FR',{weekday:'short',timeZone:'Europe/Paris'}).replace('.','')}</span></div>
                 {item.poster ? <SafeImage className="release-poster" src={item.poster} alt={`Affiche de ${item.title}`} loading="lazy" onRepair={() => repairReleaseArtwork(item)}/>: <div className="release-poster release-poster-placeholder"><Film size={19}/></div>}
                 <div className="release-info"><div className="release-meta"><span>{item.kind}</span><span>{item.source}</span></div><strong>{item.title}</strong><p>{item.overview}</p><small>{item.dateStatus}</small></div>
