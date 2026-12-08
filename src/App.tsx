@@ -367,7 +367,7 @@ function App() {
       <div className="horizontal-posters">{exploreSelections.fresh.map(work => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] }} compact onClick={() => openWork(work)} onMarkComplete={work => setWorkStatus(work, 'Terminé')} onRepairArtwork={repairSelectedArtwork}/>)}</div>
       {!exploreLoading && !exploreSelections.popular.length && <p className="search-feedback">Les suggestions seront disponibles dès que les catalogues répondent.</p>}
     </div>}</section>
-    if (tab === 'upcoming') return <UpcomingPage onRepairArtwork={repairSelectedArtwork} />
+    if (tab === 'upcoming') return <UpcomingPage />
     if (tab === 'library') return <LibraryPage items={myWorks} wishlist={wishlistWorks} onOpen={openWork} onExplore={() => changeTab('search')} onMarkComplete={work => setWorkStatus(work, 'Terminé')} onRepairArtwork={repairSelectedArtwork} />
     if (tab === 'stats') return <StatsPage movies={collectedMovies.length} series={collectedSeries.length} episodes={watchedEpisodeCount} average={averageRating} minutes={totalWatchMinutes} />
     return <RankPage kind={rankFilter} setKind={setRankFilter} items={rankedCollection} candidates={rankCandidates} onToggleSelection={toggleRankSelection} onOpen={openWork} onSetPosition={setRankPosition} onRepairArtwork={repairSelectedArtwork} />
@@ -411,13 +411,27 @@ function App() {
 }
 
 
-function UpcomingPage({ onRepairArtwork }: { onRepairArtwork: (work: Work) => void }) {
+function UpcomingPage() {
   const [releases, setReleases] = useState<ReleaseItem[]>([])
   const [kind, setKind] = useState<'Tout' | 'Film' | 'Série' | 'Animé'>('Tout')
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null)
   const [refreshKey, setRefreshKey] = useState(0)
+  const releaseRepairAttempted = useRef(new Set<string>())
+  const repairReleaseArtwork = (item: ReleaseItem) => {
+    if (releaseRepairAttempted.current.has(item.id)) return
+    releaseRepairAttempted.current.add(item.id)
+    const parts = item.id.split('-')
+    const providerId = item.source === 'TMDB' ? Number(parts[parts.length - 1]) : Number(parts[1])
+    if (!Number.isFinite(providerId)) return
+    const workId = item.source === 'TMDB' ? 2_000_000_000 + providerId : -providerId
+    const controller = new AbortController()
+    fetchArtwork(item.title, item.kind, Number(item.releaseDate.slice(0, 4)), controller.signal, [], workId).then(artwork => {
+      if (!artwork) return
+      setReleases(current => current.map(release => release.id === item.id ? { ...release, poster: artwork.poster } : release))
+    }).catch(() => undefined)
+  }
 
   useEffect(() => {
     const controller = new AbortController()
@@ -434,6 +448,10 @@ function UpcomingPage({ onRepairArtwork }: { onRepairArtwork: (work: Work) => vo
     })
     return () => controller.abort()
   }, [refreshKey])
+
+  useEffect(() => {
+    releases.filter(item => !item.poster).slice(0, 20).forEach(repairReleaseArtwork)
+  }, [releases])
 
   const shown = useMemo(() => releases.filter((item) => kind === 'Tout' || item.kind === kind), [releases, kind])
   const grouped = useMemo(() => {
