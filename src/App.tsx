@@ -4,7 +4,7 @@ import { fetchArtwork, fetchSeriesGuide, searchCatalog, type CatalogItem, type S
 import { fetchUpcomingReleases, type ReleaseItem } from './services/releases'
 import {
   Activity, BarChart3, CalendarDays, Check,
-  ChevronRight, Clock3, Film, Layers3, Library, ListFilter,
+  Clock3, Film, Layers3, Library, ListFilter,
   Play, Plus, Search, Star, Trophy, Tv, X, BookmarkPlus, CheckCircle2, Clock3 as ClockIcon, ChevronDown,
 } from 'lucide-react'
 
