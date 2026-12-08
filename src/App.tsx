@@ -5,7 +5,7 @@ import { fetchUpcomingReleases, type ReleaseItem } from './services/releases'
 import {
   Activity, BarChart3, CalendarDays, Check,
   Clock3, Film, Layers3, Library, ListFilter,
-  Play, Plus, Search, Star, Trophy, Tv, X, BookmarkPlus, CheckCircle2, Clock3 as ClockIcon, ChevronDown,
+  Play, Plus, Search, Star, Trophy, Tv, X, BookmarkPlus, CheckCircle2, Clock3 as ClockIcon, ChevronDown, UserRound, Cloud, Settings, Download,
 } from 'lucide-react'
 
 type Kind = 'Film' | 'Série' | 'Animé'
@@ -111,6 +111,8 @@ function App() {
   })
   const [selected, setSelected] = useState<Work | null>(null)
   const [toast, setToast] = useState('')
+  const [profileOpen, setProfileOpen] = useState(false)
+  const [lastLocalSave, setLastLocalSave] = useState<number>(() => Number(window.localStorage.getItem('movistics:last-local-save') || 0))
   const [watchStatuses, setWatchStatuses] = useState<Record<number, 'Terminé' | 'En cours'>>(() => {
     try { const saved = window.localStorage.getItem('movistics:watch-status'); if (saved) { const parsed = JSON.parse(saved) as Record<number, 'Terminé' | 'En cours'>; const keys = Object.keys(parsed).sort().join(','); if (keys === '1,2,3,4,8' && parsed[1] === 'Terminé' && parsed[2] === 'Terminé' && parsed[3] === 'Terminé' && parsed[4] === 'En cours' && parsed[8] === 'Terminé') return {}; return parsed } } catch { /* start with an empty personal watch history */ }
     return {}
@@ -154,6 +156,11 @@ function App() {
   useEffect(() => { try { window.localStorage.setItem('movistics:episode-runtimes', JSON.stringify(episodeRuntimes)) } catch { /* optional persistence */ } }, [episodeRuntimes])
   useEffect(() => { try { window.localStorage.setItem('movistics:rank-orders', JSON.stringify(rankOrders)) } catch { /* optional persistence */ } }, [rankOrders])
   useEffect(() => { try { window.localStorage.setItem('movistics:rank-selections', JSON.stringify(rankSelections)) } catch { /* optional persistence */ } }, [rankSelections])
+  useEffect(() => {
+    const savedAt = Date.now()
+    try { window.localStorage.setItem('movistics:last-local-save', String(savedAt)) } catch { /* best effort */ }
+    setLastLocalSave(savedAt)
+  }, [catalogCache, collection, watchStatuses, watchlist, episodeProgress, episodeRuntimes, rankOrders, rankSelections])
   useEffect(() => {
     if (active !== 'search' || query.trim().length >= 2) return
     const controller = new AbortController()
@@ -435,10 +442,28 @@ function App() {
           <span className="brand-word">MOVISTICS</span>
         </button>
         <div className="topbar-actions">
-          <button className="avatar" onClick={() => notify('Profil bientôt disponible')}>P</button>
+          <button className="avatar" onClick={() => setProfileOpen(true)} aria-label="Ouvrir mon profil"><UserRound size={17}/></button>
         </div>
       </header>
 
+      {profileOpen && <div className="profile-overlay" role="presentation" onClick={() => setProfileOpen(false)}>
+        <section className="profile-sheet" role="dialog" aria-modal="true" aria-labelledby="profile-title" onClick={event => event.stopPropagation()}>
+          <div className="profile-sheet-header">
+            <div className="profile-brand-mark"><SafeImage src={`${import.meta.env.BASE_URL}movistics-mark.svg`} alt="MOVISTICS"/></div>
+            <div className="profile-heading"><span className="profile-kicker">ESPACE PERSONNEL</span><h2 id="profile-title">Mon profil</h2><p>Ton univers, tes données, tes préférences.</p></div>
+            <button className="profile-close" onClick={() => setProfileOpen(false)} aria-label="Fermer"><X size={19}/></button>
+          </div>
+          <div className="profile-save-card"><div className="profile-save-icon"><Cloud size={19}/></div><div className="profile-save-copy"><strong>Sauvegarde locale automatique</strong><span>{lastLocalSave ? `Dernier enregistrement : ${new Date(lastLocalSave).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}` : 'En attente du premier enregistrement'}</span><small>Les modifications sont conservées sur cet appareil.</small></div><span className="profile-save-state"><i/> Actif</span></div>
+          <div className="profile-cloud-note"><Cloud size={15}/><span>Synchronisation entre appareils : non configurée. Tes données restent actuellement sur cet appareil.</span></div>
+          <div className="profile-section-title">MON ACTIVITÉ</div>
+          <div className="profile-metrics"><div><strong>{myWorks.length + wishlistWorks.length}</strong><span>Œuvres suivies</span></div><div><strong>{myWorks.filter(work => work.status === 'Terminé' || work.status === 'Vu').length}</strong><span>Terminées</span></div><div><strong>{myWorks.filter(work => work.status === 'En cours').length}</strong><span>En cours</span></div></div>
+          <div className="profile-section-title">APPARENCE & PRÉFÉRENCES</div>
+          <div className="profile-setting-row"><span className="profile-setting-icon"><Settings size={17}/></span><div><strong>Identité visuelle</strong><small>Violet ultraviolet · Fond noir</small></div><span className="profile-violet-dot"/></div>
+          <div className="profile-setting-row"><span className="profile-setting-icon"><Activity size={17}/></span><div><strong>Interface</strong><small>Mode sombre · Animations conservées</small></div></div>
+          <button className="profile-export" onClick={() => { const payload = { app: 'MOVISTICS', version: 1, exportedAt: new Date().toISOString(), collection, watchStatuses, watchlist, episodeProgress, episodeRuntimes, rankOrders, rankSelections, catalogCache }; const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = `movistics-sauvegarde-${new Date().toISOString().slice(0,10)}.json`; link.click(); URL.revokeObjectURL(url) }}><Download size={16}/> Exporter une sauvegarde JSON</button>
+          <p className="profile-footnote">L’export permet de conserver une copie de tes données. Garde une sauvegarde avant de supprimer les données du navigateur.</p>
+        </section>
+      </div>
       <main className="main-content">
         <div ref={pageTrackRef} className="page-track" onTransitionEnd={onTrackTransitionEnd} style={{ '--swipe-offset': swipeOffset + 'px', '--swipe-base': swipeDirection === 'right' ? '-50%' : '0%', '--swipe-duration': swipeAnimating ? '220ms' : '0ms' } as CSSProperties}>
           {swipePreview && swipeDirection === 'right' && <div className="page-slide" key={swipePreview}>{renderPage(swipePreview)}</div>}
