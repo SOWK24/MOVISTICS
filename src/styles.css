@@ -551,3 +551,10 @@ html,body,#root,.app-shell,.main-content,.page-track,.page-slide,.detail-sheet,
 /* Avoid spending paint time on inactive slides during a page transition. */
 .page-track{transition-duration:170ms!important}
 .page-slide{contain:layout style}
+
+.genre-filter-panel{margin:12px 0 18px;padding:13px;border:1px solid rgba(192,132,252,.2);border-radius:14px;background:rgba(22,17,31,.92);box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.genre-results-heading{margin-top:20px;margin-bottom:12px}
+.genre-results-heading h3{font-size:21px}
+.load-more-movies{display:block;width:100%;margin:18px 0 26px;padding:14px 16px;border:1px solid rgba(192,132,252,.38);border-radius:12px;background:rgba(168,85,247,.14);color:#eadcff;font-size:12px;font-weight:700}
+.load-more-movies:disabled{opacity:.55}
+.soft-icon.active{color:#e9d5ff;border-color:rgba(192,132,252,.55);background:rgba(168,85,247,.16)}
