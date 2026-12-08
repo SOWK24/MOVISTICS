@@ -480,7 +480,7 @@ function UpcomingPage() {
             {items.map((item) => (
               <article className="release-card" key={item.id}>
                 <div className="release-date"><strong>{new Date(item.releaseDate.length === 10 ? `${item.releaseDate}T12:00:00` : item.releaseDate).toLocaleDateString('fr-FR',{day:'2-digit',timeZone:'Europe/Paris'})}</strong><span>{new Date(item.releaseDate.length === 10 ? `${item.releaseDate}T12:00:00` : item.releaseDate).toLocaleDateString('fr-FR',{weekday:'short',timeZone:'Europe/Paris'}).replace('.','')}</span></div>
-                {item.poster ? <SafeImage className="release-poster" src={item.poster} alt={`Affiche de ${item.title}`} loading="lazy" onRepair={() => { const parts = item.id.split('-'); const numericId = item.source === 'TMDB' ? Number(parts[parts.length - 1]) : Number(parts[1]); if (Number.isFinite(numericId)) onRepairArtwork({ id: item.source === 'TMDB' ? 2_000_000_000 + numericId : -numericId, title: item.title, year: Number(item.releaseDate.slice(0,4)), kind: item.kind, genre: '', duration: '', rating: item.popularity, poster: item.poster, backdrop: '', synopsis: item.overview }) }}/>: <div className="release-poster release-poster-placeholder"><Film size={19}/></div>}
+                {item.poster ? <SafeImage className="release-poster" src={item.poster} alt={`Affiche de ${item.title}`} loading="lazy" onRepair={() => repairReleaseArtwork(item)}/>: <div className="release-poster release-poster-placeholder"><Film size={19}/></div>}
                 <div className="release-info"><div className="release-meta"><span>{item.kind}</span><span>{item.source}</span></div><strong>{item.title}</strong><p>{item.overview}</p><small>{item.dateStatus}</small></div>
               </article>
             ))}
