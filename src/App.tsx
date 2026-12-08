@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { TouchEvent, TransitionEvent, PointerEvent as ReactPointerEvent, MouseEvent as ReactMouseEvent, CSSProperties, ImgHTMLAttributes } from 'react'
-import { fetchArtwork, fetchSeriesGuide, searchCatalog, fetchMoviesByGenre, type CatalogItem, type SeriesGuide } from './services/catalog'
+import { fetchArtwork, fetchSeriesGuide, searchCatalog, fetchMoviesByGenre, fetchMoviesBySaga, type CatalogItem, type SeriesGuide } from './services/catalog'
 import { fetchUpcomingReleases, type ReleaseItem } from './services/releases'
 import {
   Activity, BarChart3, CalendarDays, Check,
@@ -44,9 +44,9 @@ const tabs = [
 
 ] as const
 type Tab = typeof tabs[number]['id']
-type DiscoveryFilter = 'Tout' | 'Action' | 'Aventure' | 'Horreur' | 'Animation' | 'Science-fiction' | 'Comédie' | 'Drame' | 'Thriller' | 'Fantastique' | 'Policier' | 'Romance' | 'Documentaire' | 'Familial' | 'Histoire' | 'Guerre' | 'Musique' | 'Western' | 'Disney'
+type DiscoveryFilter = 'Tout' | 'Action' | 'Aventure' | 'Horreur' | 'Animation' | 'Science-fiction' | 'Comédie' | 'Drame' | 'Thriller' | 'Fantastique' | 'Policier' | 'Romance' | 'Documentaire' | 'Familial' | 'Histoire' | 'Guerre' | 'Musique' | 'Saga' | 'Disney'
 
-const discoveryFilters: DiscoveryFilter[] = ['Tout', 'Action', 'Aventure', 'Horreur', 'Animation', 'Science-fiction', 'Comédie', 'Drame', 'Thriller', 'Fantastique', 'Policier', 'Romance', 'Documentaire', 'Familial', 'Histoire', 'Guerre', 'Musique', 'Western', 'Disney']
+const discoveryFilters: DiscoveryFilter[] = ['Tout', 'Action', 'Aventure', 'Horreur', 'Animation', 'Science-fiction', 'Comédie', 'Drame', 'Thriller', 'Fantastique', 'Policier', 'Romance', 'Documentaire', 'Familial', 'Histoire', 'Guerre', 'Musique', 'Saga', 'Disney']
 const disneyKeywords = ['disney', 'pixar', 'walt disney', 'frozen', 'la reine des neiges', 'vaiana', 'moana', 'encanto', 'zootopie', 'zootopia', 'le roi lion', 'lion king', 'toy story', 'finding nemo', 'le monde de nemo', 'ratatouille', 'vice-versa', 'inside out', 'coco', 'mulan', 'aladdin', 'aladin', 'raiponce', 'tangled', 'hercules', 'hercule', 'bambi', 'dumbo', 'lilo & stitch', 'lilo and stitch', 'monstres & cie', 'monsters inc', 'cars', 'les indestructibles', 'incredibles']
 
 function matchesDiscoveryFilter(work: Pick<CatalogItem, 'title' | 'genre' | 'synopsis' | 'rating' | 'year'>, selected: DiscoveryFilter) {
@@ -218,7 +218,7 @@ function App() {
     setGenreHasMore(false)
     setGenreError('')
     setGenreLoading(true)
-    fetchMoviesByGenre(discoveryFilter, 1, controller.signal, 5).then(batch => {
+    discoveryFilter === 'Saga' ? await fetchMoviesBySaga(1, controller.signal) : await fetchMoviesByGenre(discoveryFilter, 1, controller.signal, 5).then(batch => {
       if (controller.signal.aborted) return
       setGenreResults(batch.items)
       setGenreNextPage(batch.nextPage)
@@ -239,7 +239,7 @@ function App() {
     setGenreLoading(true)
     setGenreError('')
     try {
-      const batch = await fetchMoviesByGenre(discoveryFilter, genreNextPage, controller.signal, 5)
+      const batch = await discoveryFilter === 'Saga' ? await fetchMoviesBySaga(genreNextPage, controller.signal) : await fetchMoviesByGenre(discoveryFilter, genreNextPage, controller.signal, 5)
       setGenreResults(current => [...new Map([...current, ...batch.items].map(item => [item.id, item])).values()])
       setGenreNextPage(batch.nextPage)
       setGenreTotalResults(batch.totalResults)
@@ -504,7 +504,7 @@ function App() {
         {!isSearching && filtered.length === 0 && !searchError && <p className="search-feedback">Aucun résultat. Essaie un autre titre.</p>}
         <div className="poster-grid">{filtered.map(work => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] || (watchlist.includes(work.id) ? 'À voir' : undefined) }} onClick={() => openWork(work)} onSetStatus={setPosterStatus} onRepairArtwork={repairSelectedArtwork}/>)}</div>
       </> : discoveryFilter !== 'Tout' ? <>
-        <div className="explore-section-heading genre-results-heading"><div><span className="eyebrow">CATALOGUE MONDIAL · FILMS</span><h3>{discoveryFilter}</h3></div><span className="explore-live">{genreTotalResults.toLocaleString('fr-FR')} résultats référencés</span></div>
+        <div className="explore-section-heading genre-results-heading"><div><span className="eyebrow">CATALOGUE MONDIAL · FILMS</span><h3>{discoveryFilter}</h3></div><span className="explore-live">{discoveryFilter === 'Saga' ? 'Films rattachés à une collection TMDB' : `${genreTotalResults.toLocaleString('fr-FR')} résultats référencés`}</span></div>
         {genreError && <p className="search-feedback search-feedback--error">{genreError}</p>}
         {genreLoading && genreResults.length === 0 && <p className="search-feedback">Chargement des premiers films…</p>}
         <div className="poster-grid">{genreResults.map(work => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] || (watchlist.includes(work.id) ? 'À voir' : undefined) }} onClick={() => openWork(work)} onSetStatus={setPosterStatus} onRepairArtwork={repairSelectedArtwork}/>)}</div>
