@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { TouchEvent, TransitionEvent, PointerEvent as ReactPointerEvent, CSSProperties, ImgHTMLAttributes } from 'react'
+import type { TouchEvent, TransitionEvent, PointerEvent as ReactPointerEvent, MouseEvent as ReactMouseEvent, CSSProperties, ImgHTMLAttributes } from 'react'
 import { fetchArtwork, fetchSeriesGuide, searchCatalog, type CatalogItem, type SeriesGuide } from './services/catalog'
 import { fetchUpcomingReleases, type ReleaseItem } from './services/releases'
 import {
@@ -61,7 +61,7 @@ function Poster({ work, onClick, onSetStatus, onRepairArtwork, compact = false }
   const discover = work.status === 'À voir'
   const statusLabel = completed ? 'Terminé' : watching ? 'En cours' : discover ? 'À découvrir' : 'Sans statut'
   const hasStatus = completed || watching || discover
-  const chooseStatus = (event: React.MouseEvent<HTMLButtonElement>, status: 'Terminé' | 'En cours' | 'À voir') => {
+  const chooseStatus = (event: ReactMouseEvent<HTMLButtonElement>, status: 'Terminé' | 'En cours' | 'À voir') => {
     event.stopPropagation()
     setStatusMenuOpen(false)
     onSetStatus?.(work, status)
