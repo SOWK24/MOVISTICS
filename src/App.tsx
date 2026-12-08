@@ -344,7 +344,7 @@ function App() {
   const onTouchStart = (event: TouchEvent<HTMLElement>) => {
     if (swipeAnimating || selected) return
     const target = event.target as HTMLElement
-    if (target.closest('input, textarea, a, [data-no-swipe], .horizontal-posters, .filter-row')) return
+    if (target.closest('input, textarea, select, a, button, [role="button"], [data-no-swipe], .horizontal-posters, .filter-row, .poster-grid, .rank-list, .release-list')) return
     const point = event.touches[0]
     touch.current = { x: point.clientX, y: point.clientY, at: performance.now() }
   }
@@ -454,7 +454,7 @@ function App() {
       <div className="ambient ambient-one" /><div className="ambient ambient-two" />
       <header className="topbar">
         <button className="brand" onClick={() => changeTab('library')} aria-label="MOVISTICS collection">
-          <SafeImage className="brand-mark-image" src={`${import.meta.env.BASE_URL}movistics-logo.png?v=1`} alt="" />
+          <SafeImage className="brand-mark-image" src={`${import.meta.env.BASE_URL}movistics-mark.svg?v=3`} alt="" />
           <span className="brand-word">MOVISTICS</span>
         </button>
         <div className="topbar-actions">
@@ -465,7 +465,7 @@ function App() {
       {profileOpen && <div className="profile-overlay" role="presentation" onClick={() => setProfileOpen(false)}>
         <section className="profile-sheet" role="dialog" aria-modal="true" aria-labelledby="profile-title" onClick={event => event.stopPropagation()}>
           <div className="profile-sheet-header">
-            <div className="profile-brand-mark"><SafeImage src={`${import.meta.env.BASE_URL}movistics-logo.png?v=1`} alt="MOVISTICS"/></div>
+            <div className="profile-brand-mark"><SafeImage src={`${import.meta.env.BASE_URL}movistics-mark.svg?v=3`} alt="MOVISTICS"/></div>
             <div className="profile-heading"><span className="profile-kicker">ESPACE PERSONNEL</span><h2 id="profile-title">Mon profil</h2><p>Ton univers, tes données, tes préférences.</p></div>
             <button className="profile-close" onClick={() => setProfileOpen(false)} aria-label="Fermer"><X size={19}/></button>
           </div>
