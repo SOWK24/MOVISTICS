@@ -212,7 +212,7 @@ export async function fetchMoviesByGenre(
   const bufferedItems = allItems.slice(50)
   const totalPages = Math.min(500, Math.max(1, ...responses.map(data => data.total_pages || 1)))
   const totalResults = Math.max(0, ...responses.map(data => data.total_results || 0))
-  const nextPage = Math.min(500, requestedPages[requestedPages.length - 1] + 1, totalPages + 1)
+  const nextPage = Math.min(501, requestedPages[requestedPages.length - 1] + 1, totalPages + 1)
   return { items, bufferedItems, nextPage, totalPages, totalResults }
 }
 
