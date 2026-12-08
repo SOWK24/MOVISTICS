@@ -344,7 +344,7 @@ function App() {
   const onTouchStart = (event: TouchEvent<HTMLElement>) => {
     if (swipeAnimating || selected) return
     const target = event.target as HTMLElement
-    if (target.closest('input, textarea, a, [data-no-swipe], .horizontal-posters')) return
+    if (target.closest('input, textarea, a, [data-no-swipe], .horizontal-posters, .filter-row')) return
     const point = event.touches[0]
     touch.current = { x: point.clientX, y: point.clientY, at: performance.now() }
   }
