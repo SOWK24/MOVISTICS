@@ -432,3 +432,6 @@ html,body,#root,.app-shell,.main-content,.page-track,.page-slide,.detail-sheet,
 @media (prefers-reduced-motion:reduce){
   .poster-image-wrap img,.detail-sheet,.page-track,.nav-active-bubble{transition:none!important}
 }
+
+/* Recherche rapide dans le sélecteur du Top 50 */
+.rank-picker-search{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:9px;margin:10px 0;padding:0 11px;height:42px;border:1px solid #ffffff18;border-radius:8px;background:#191c23;color:#9da1aa}.rank-picker-search:focus-within{border-color:#d8aa6777}.rank-picker-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font-size:13px}.rank-picker-search input::placeholder{color:#777b84}.rank-picker-search>span{font-size:10px;color:var(--gold);font-variant-numeric:tabular-nums}.poster-quick-complete:disabled{cursor:default;opacity:1}.poster-quick-complete.is-complete{background:#5e9b70;border-color:#91c69d;color:#fff;box-shadow:0 0 0 2px #5e9b7030}
