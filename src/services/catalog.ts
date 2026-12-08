@@ -69,7 +69,7 @@ function mapTmdb(item: TmdbItem): CatalogItem | null {
     genre: (item.genre_ids || []).map((id) => TMDB_GENRES[id]).filter(Boolean).slice(0, 2).join(' · ') || 'Non renseigné',
     duration: runtime ? (isMovie ? `${Math.floor(runtime / 60)} h ${runtime % 60}` : `${runtime} min / épisode`) : 'Durée inconnue',
     rating: Math.round((item.vote_average || 0) * 10) / 10,
-    poster: item.poster_path ? `${TMDB_IMAGE}/w500${item.poster_path}` : item.backdrop_path ? `${TMDB_IMAGE}/w500${item.backdrop_path}` : '',
+    poster: item.poster_path ? `${TMDB_IMAGE}/w500${item.poster_path}` : '',
     backdrop: item.backdrop_path ? `${TMDB_IMAGE}/w1280${item.backdrop_path}` : item.poster_path ? `${TMDB_IMAGE}/w1280${item.poster_path}` : '',
     synopsis: item.overview || 'Aucun synopsis disponible pour le moment.',
   }
