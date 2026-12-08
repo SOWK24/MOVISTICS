@@ -339,7 +339,8 @@ function App() {
       if (!artwork || controller.signal.aborted) return
       setSelected(current => current?.id === work.id ? { ...current, poster: artwork.poster, backdrop: artwork.backdrop || artwork.poster, duration: artwork.duration || current.duration } : current)
       setCatalogCache(current => ({ ...current, [work.id]: { ...(current[work.id] || work), ...artwork, poster: artwork.poster, backdrop: artwork.backdrop || artwork.poster } }))
-    }).then(artwork => { if (artwork && !controller.signal.aborted) artworkVerified.current.add(work.id) }).catch(() => undefined)
+      artworkVerified.current.add(work.id)
+    }).catch(() => undefined)
   }
 
   const repairSelectedArtwork = (work: Work) => {
