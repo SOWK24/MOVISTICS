@@ -54,15 +54,19 @@ function SafeImage({ src, fallbackSrc, alt = '', onRepair, ...props }: ImgHTMLAt
   return <img {...props} key={currentSrc} decoding={props.decoding || 'async'} src={currentSrc} alt={alt} onError={() => setAttempt(value => { if (value === 0) { if (!repairCalled.current) { repairCalled.current = true; onRepair?.() } return 1 } if (value === 1) return 2; return 2 })} />
 }
 
-function Poster({ work, onClick, onMarkComplete, onRepairArtwork, compact = false }: { work: Work; onClick: () => void; onMarkComplete?: (work: Work) => void; onRepairArtwork?: (work: Work) => void; compact?: boolean }) {
+function Poster({ work, onClick, onCycleStatus, onRepairArtwork, compact = false }: { work: Work; onClick: () => void; onCycleStatus?: (work: Work) => void; onRepairArtwork?: (work: Work) => void; compact?: boolean }) {
+  const completed = work.status === 'Terminé' || work.status === 'Vu'
+  const watching = work.status === 'En cours'
+  const discover = work.status === 'À voir'
+  const statusLabel = completed ? 'Terminé' : watching ? 'En cours' : discover ? 'À découvrir' : 'Sans statut'
   return (
     <div className={`poster-card ${compact ? 'poster-card--compact' : ''}`} role="button" tabIndex={0} onClick={onClick} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onClick() } }} aria-label={`Ouvrir ${work.title}`}>
       <div className="poster-image-wrap">
         <SafeImage src={work.poster} alt={`Affiche de ${work.title}`} loading="lazy" onRepair={() => onRepairArtwork?.(work)} />
-        {onMarkComplete && <button type="button" disabled={work.status === 'Terminé' || work.status === 'Vu'} className={work.status === 'Terminé' || work.status === 'Vu' ? 'poster-quick-complete is-complete' : 'poster-quick-complete'} title={work.status === 'Terminé' || work.status === 'Vu' ? 'Déjà marqué comme vu' : 'Marquer comme terminé'} aria-label={'Marquer ' + work.title + ' comme terminé'} aria-pressed={work.status === 'Terminé' || work.status === 'Vu'} onClick={event => { event.stopPropagation(); if (work.status !== 'Terminé' && work.status !== 'Vu') onMarkComplete(work) }}><Check size={12}/></button>}
+        {onCycleStatus && <button type="button" className={`poster-status-control ${completed ? 'is-completed' : watching ? 'is-watching' : discover ? 'is-discover' : 'is-neutral'}`} title={`Statut : ${statusLabel}. Toucher pour changer.`} aria-label={`Changer le statut de ${work.title} : ${statusLabel}`} aria-pressed={Boolean(work.status)} onClick={event => { event.stopPropagation(); onCycleStatus(work) }}>
+          {completed ? <Check size={12} strokeWidth={3}/> : watching ? <Play size={10} fill="currentColor"/> : discover ? <BookmarkPlus size={11}/> : <Plus size={12}/>}
+        </button>}
         <span className="poster-rating"><Star size={11} fill="currentColor" /> {work.rating.toFixed(1)}</span>
-        {(work.status === 'Vu' || work.status === 'Terminé') && <span className="poster-seen poster-status" title="Terminé" aria-label="Terminé"><Check size={12} strokeWidth={3} /></span>}
-        {work.status === 'En cours' && <span className="poster-watching poster-status" title="En cours" aria-label="En cours"><Play size={10} fill="currentColor" /></span>}
       </div>
       <span className="poster-title">{work.title}</span>
       <span className="poster-meta">{work.year} <i /> {work.kind}</span>
@@ -200,7 +204,7 @@ function App() {
     return [...merged.values()].filter((work) => filter === 'Tout' || work.kind === filter)
   }, [query, filter, remoteResults, catalogCache])
 
-  const allWorks = [...new Map([...works, ...Object.values(catalogCache)].map(work => [work.id, work])).values()].map(work => ({ ...work, status: watchStatuses[work.id] }))
+  const allWorks = [...new Map([...works, ...Object.values(catalogCache)].map(work => [work.id, work])).values()].map(work => ({ ...work, status: watchStatuses[work.id] || (watchlist.includes(work.id) ? 'À voir' as const : undefined) }))
   const myWorks = allWorks.filter((work) => collection.includes(work.id))
   useEffect(() => {
     const targets = collection.map(id => allWorks.find(work => work.id === id)).filter((work): work is NonNullable<typeof work> => Boolean(work && (!work.poster || !work.backdrop) && !artworkVerified.current.has(work.id)))
@@ -240,6 +244,26 @@ function App() {
     setCollection(current => current.includes(work.id) ? current : [...new Set([...current, work.id])])
     setWatchStatuses(current => current[work.id] === status ? current : ({ ...current, [work.id]: status }))
     notify(status === 'Terminé' ? 'Œuvre marquée comme terminée' : 'Suivi démarré')
+  }
+  const cycleWorkStatus = (work: Work) => {
+    const current = work.status === 'Vu' ? 'Terminé' : work.status
+    const next = current === undefined ? 'En cours' : current === 'En cours' ? 'Terminé' : current === 'Terminé' ? 'À voir' : undefined
+    setCatalogCache(currentCache => ({ ...currentCache, [work.id]: { ...(currentCache[work.id] || {} as CatalogItem), ...work } }))
+    if (next === 'À voir') {
+      setWatchStatuses(currentStatuses => { const updated = { ...currentStatuses }; delete updated[work.id]; return updated })
+      setWatchlist(currentList => currentList.includes(work.id) ? currentList : [...currentList, work.id])
+      notify('Ajouté à À découvrir')
+    } else {
+      setWatchlist(currentList => currentList.filter(id => id !== work.id))
+      if (next === 'En cours' || next === 'Terminé') {
+        setCollection(currentList => currentList.includes(work.id) ? currentList : [...currentList, work.id])
+        setWatchStatuses(currentStatuses => ({ ...currentStatuses, [work.id]: next }))
+        notify(next === 'Terminé' ? 'Œuvre marquée comme terminée' : 'Suivi démarré')
+      } else {
+        setWatchStatuses(currentStatuses => { const updated = { ...currentStatuses }; delete updated[work.id]; return updated })
+        notify('Statut réinitialisé')
+      }
+    }
   }
   const toggleWatchlist = (work: Work) => {
     if (!works.some(item => item.id === work.id)) setCatalogCache(current => ({ ...current, [work.id]: work }))
@@ -375,7 +399,7 @@ function App() {
   }
 
   const renderPage = (tab: Tab) => {
-    if (tab === 'search') return <section className="page-section"><div className="page-heading-row"><div><h1>Explorer<span className="accent">.</span></h1><p className="muted">Trouve ta prochaine histoire.</p></div><button className="soft-icon"><ListFilter size={18}/></button></div><label className="search-field"><Search size={19}/><input type="text" inputMode="search" enterKeyHint="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Film, série, animé, genre..." autoComplete="off" autoCapitalize="none" spellCheck={false} style={{ fontSize: 17, WebkitTextSizeAdjust: "100%" }}/>{query && <button onClick={() => setQuery('')}><X size={16}/></button>}</label><div className="filter-row">{(['Tout', 'Film', 'Série', 'Animé'] as const).map((item) => <button key={item} className={filter === item ? 'filter-chip active' : 'filter-chip'} onClick={() => setFilter(item)}>{item}</button>)}</div>{isSearching && <p className="search-feedback">Recherche dans les catalogues…</p>}{searchError && <p className="search-feedback search-feedback--error">{searchError}</p>}{!isSearching && query.trim().length >= 2 && filtered.length === 0 && !searchError && <p className="search-feedback">Aucun résultat. Essaie un autre titre.</p>}<div className="poster-grid">{filtered.map((work) => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] }} onClick={() => openWork(work)} onMarkComplete={work => setWorkStatus(work, 'Terminé')} onRepairArtwork={repairSelectedArtwork} />)}</div>{query.trim().length < 2 && <div className="explore-discovery">
+    if (tab === 'search') return <section className="page-section"><div className="page-heading-row"><div><h1>Explorer<span className="accent">.</span></h1><p className="muted">Trouve ta prochaine histoire.</p></div><button className="soft-icon"><ListFilter size={18}/></button></div><label className="search-field"><Search size={19}/><input type="text" inputMode="search" enterKeyHint="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Film, série, animé, genre..." autoComplete="off" autoCapitalize="none" spellCheck={false} style={{ fontSize: 17, WebkitTextSizeAdjust: "100%" }}/>{query && <button onClick={() => setQuery('')}><X size={16}/></button>}</label><div className="filter-row">{(['Tout', 'Film', 'Série', 'Animé'] as const).map((item) => <button key={item} className={filter === item ? 'filter-chip active' : 'filter-chip'} onClick={() => setFilter(item)}>{item}</button>)}</div>{isSearching && <p className="search-feedback">Recherche dans les catalogues…</p>}{searchError && <p className="search-feedback search-feedback--error">{searchError}</p>}{!isSearching && query.trim().length >= 2 && filtered.length === 0 && !searchError && <p className="search-feedback">Aucun résultat. Essaie un autre titre.</p>}<div className="poster-grid">{filtered.map((work) => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] || (watchlist.includes(work.id) ? 'À voir' : undefined) }} onClick={() => openWork(work)} onCycleStatus={cycleWorkStatus} onRepairArtwork={repairSelectedArtwork} />)}</div>{query.trim().length < 2 && <div className="explore-discovery">
       <div className="explore-section-heading"><div><span className="eyebrow">SÉLECTION ÉVOLUTIVE</span><h3>Les incontournables</h3></div><span className="explore-live">Mis à jour chaque jour</span></div>
       {exploreLoading && !exploreSelections.popular.length && <p className="search-feedback">Préparation de ta sélection…</p>}
       <div className="horizontal-posters">{exploreSelections.popular.map(work => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] }} compact onClick={() => openWork(work)} onMarkComplete={work => setWorkStatus(work, 'Terminé')} onRepairArtwork={repairSelectedArtwork}/>)}</div>
