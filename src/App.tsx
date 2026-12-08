@@ -48,7 +48,7 @@ type Tab = typeof tabs[number]['id']
 function SafeImage({ src, fallbackSrc, alt = '', onRepair, ...props }: ImgHTMLAttributes<HTMLImageElement> & { fallbackSrc?: string; onRepair?: () => void }) {
   const [attempt, setAttempt] = useState(0)
   const repairCalled = useRef(false)
-  useEffect(() => { setAttempt(0); repairCalled.current = false }, [src, fallbackSrc])
+  useEffect(() => { setAttempt(0); repairCalled.current = false; if (!src && !repairCalled.current) { repairCalled.current = true; onRepair?.() } }, [src, fallbackSrc])
   const fallback = `${import.meta.env.BASE_URL}poster-fallback.svg`
   const currentSrc = attempt === 0 ? (src || fallbackSrc || fallback) : attempt === 1 ? (fallbackSrc || fallback) : fallback
   return <img {...props} decoding={props.decoding || 'async'} src={currentSrc} alt={alt} onError={() => setAttempt(value => { if (value === 0) { if (!repairCalled.current) { repairCalled.current = true; onRepair?.() } return 1 } if (value === 1) return 2; return 2 })} />
@@ -58,7 +58,7 @@ function Poster({ work, onClick, onMarkComplete, onRepairArtwork, compact = fals
   return (
     <div className={`poster-card ${compact ? 'poster-card--compact' : ''}`} role="button" tabIndex={0} onClick={onClick} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onClick() } }} aria-label={`Ouvrir ${work.title}`}>
       <div className="poster-image-wrap">
-        <SafeImage src={work.poster} fallbackSrc={work.backdrop} alt={`Affiche de ${work.title}`} loading="lazy" onRepair={() => onRepairArtwork?.(work)} />
+        <SafeImage src={work.poster} alt={`Affiche de ${work.title}`} loading="lazy" onRepair={() => onRepairArtwork?.(work)} />
         {onMarkComplete && <button type="button" disabled={work.status === 'Terminé' || work.status === 'Vu'} className={work.status === 'Terminé' || work.status === 'Vu' ? 'poster-quick-complete is-complete' : 'poster-quick-complete'} title={work.status === 'Terminé' || work.status === 'Vu' ? 'Déjà marqué comme vu' : 'Marquer comme terminé'} aria-label={'Marquer ' + work.title + ' comme terminé'} aria-pressed={work.status === 'Terminé' || work.status === 'Vu'} onClick={event => { event.stopPropagation(); if (work.status !== 'Terminé' && work.status !== 'Vu') onMarkComplete(work) }}><Check size={12}/></button>}
         <span className="poster-rating"><Star size={11} fill="currentColor" /> {work.rating.toFixed(1)}</span>
         {(work.status === 'Vu' || work.status === 'Terminé') && <span className="poster-seen" title="Terminé"><Check size={11} /></span>}
@@ -223,7 +223,7 @@ function App() {
               },
             }))
           } catch { /* a failed provider request can be retried when the work is opened */ }
-          finally { if (!controller.signal.aborted) artworkVerified.current.add(work.id) }
+          finally { /* only successful repairs are marked as verified */ }
         }))
       }
     })()
@@ -337,8 +337,8 @@ function App() {
     if (artworkVerified.current.has(work.id)) return
     fetchArtwork(work.title, work.kind, work.year, controller.signal, work.aliases, work.id).then(artwork => {
       if (!artwork || controller.signal.aborted) return
-      setSelected(current => current?.id === work.id ? { ...current, poster: artwork.poster || current.poster, backdrop: artwork.backdrop || artwork.poster || current.poster, duration: artwork.duration || current.duration } : current)
-      setCatalogCache(current => ({ ...current, [work.id]: { ...(current[work.id] || work), ...artwork, poster: artwork.poster || current[work.id]?.poster || work.poster, backdrop: artwork.backdrop || artwork.poster || current[work.id]?.backdrop || work.backdrop } }))
+      setSelected(current => current?.id === work.id ? { ...current, poster: artwork.poster, backdrop: artwork.backdrop || artwork.poster, duration: artwork.duration || current.duration } : current)
+      setCatalogCache(current => ({ ...current, [work.id]: { ...(current[work.id] || work), ...artwork, poster: artwork.poster, backdrop: artwork.backdrop || artwork.poster } }))
     }).catch(() => undefined).finally(() => { if (!controller.signal.aborted) artworkVerified.current.add(work.id) })
   }
 
@@ -596,7 +596,7 @@ function DetailModal({ work, status, inCollection, inWishlist, watchedEpisodes, 
     <button className="detail-close" onClick={beginClose} aria-label="Fermer la fiche"><X size={18}/></button>
     <div className="detail-backdrop" onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd}><SafeImage src={work.backdrop} fallbackSrc={work.poster} alt="" onRepair={onRepairArtwork}/><div/></div>
     <div className="detail-body">
-      <div className="detail-main"><SafeImage className="detail-poster" src={work.poster} fallbackSrc={work.backdrop} alt="" onRepair={onRepairArtwork}/><div className="detail-heading"><span className="eyebrow">{work.kind.toUpperCase()} · {work.year}</span><h2>{work.title}</h2><span className="detail-rating"><Star size={14} fill="currentColor"/>{work.rating.toFixed(1)} <small>/ 10</small></span></div></div>
+      <div className="detail-main"><SafeImage className="detail-poster" src={work.poster} alt="" onRepair={onRepairArtwork}/><div className="detail-heading"><span className="eyebrow">{work.kind.toUpperCase()} · {work.year}</span><h2>{work.title}</h2><span className="detail-rating"><Star size={14} fill="currentColor"/>{work.rating.toFixed(1)} <small>/ 10</small></span></div></div>
       <div className="detail-tags"><span>{work.genre}</span><span>{work.duration}</span><span>Tout public</span></div>
       <h3>Synopsis</h3><p className="detail-synopsis">{work.synopsis}</p>
       <div className="detail-facts"><div><small>FORMAT</small><strong>{work.kind}</strong></div><div><small>ANNÉE</small><strong>{work.year}</strong></div><div><small>DURÉE</small><strong>{work.duration}</strong></div></div>
