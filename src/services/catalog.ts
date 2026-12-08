@@ -136,6 +136,54 @@ export async function searchCatalog(query: string, kind: 'Tout' | CatalogKind, s
   return [...unique.values()]
 }
 
+
+const MOVIE_GENRE_IDS: Record<string, number> = {
+  Action: 28, Aventure: 12, Animation: 16, Drame: 18, Horreur: 27,
+  Comédie: 35, Thriller: 53, 'Science-fiction': 878, Fantastique: 14,
+  Policier: 80, Romance: 10749, Documentaire: 99,
+}
+
+export type GenreMovieBatch = {
+  items: CatalogItem[]
+  nextPage: number
+  totalPages: number
+  totalResults: number
+}
+
+export async function fetchMoviesByGenre(
+  genre: string,
+  startPage: number,
+  signal: AbortSignal,
+  pageCount = 5,
+): Promise<GenreMovieBatch> {
+  const key = import.meta.env.VITE_TMDB_API_KEY
+  if (!key) throw new Error('Le catalogue mondial est indisponible : la clé TMDB manque dans la configuration.')
+  const genreId = MOVIE_GENRE_IDS[genre]
+  if (!genreId) throw new Error('Ce filtre ne correspond pas à un genre de films TMDB.')
+  const firstPage = Math.max(1, startPage)
+  const requestedPages = Array.from({ length: pageCount }, (_, index) => firstPage + index).filter(page => page <= 500)
+  if (!requestedPages.length) return { items: [], nextPage: 501, totalPages: 500, totalResults: 0 }
+  const responses = await Promise.all(requestedPages.map(async page => {
+    const params = new URLSearchParams({
+      api_key: key,
+      language: 'fr-FR',
+      sort_by: 'popularity.desc',
+      include_adult: 'false',
+      include_video: 'false',
+      with_genres: String(genreId),
+      page: String(page),
+    })
+    const response = await fetch('https://api.themoviedb.org/3/discover/movie?' + params, { signal })
+    if (!response.ok) throw new Error('Impossible de charger ce catalogue pour le moment.')
+    return await response.json() as { results?: TmdbItem[]; total_pages?: number; total_results?: number }
+  }))
+  const items = responses.flatMap(data => (data.results || []).map(item => mapTmdb({ ...item, media_type: 'movie' })).filter((item): item is CatalogItem => Boolean(item)))
+  const totalPages = Math.min(500, Math.max(1, ...responses.map(data => data.total_pages || 1)))
+  const totalResults = Math.max(0, ...responses.map(data => data.total_results || 0))
+  const nextPage = Math.min(500, requestedPages[requestedPages.length - 1] + 1, totalPages + 1)
+  return { items, nextPage, totalPages, totalResults }
+}
+
 export async function fetchArtwork(title: string, kind: CatalogKind, year: number, signal: AbortSignal, aliases: string[] = [], workId?: number): Promise<{ poster: string; backdrop: string; duration?: string } | null> {
   const key = import.meta.env.VITE_TMDB_API_KEY
   const tmdbType = kind === 'Film' ? 'movie' : 'tv'
