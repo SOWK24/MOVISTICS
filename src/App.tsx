@@ -185,7 +185,7 @@ function App() {
     if (restoredCloudUser.current === cloudUser.id) return
     let cancelled = false
     setCloudReady(false); setCloudStatus('Récupération du cloud…')
-    const localPayload = { version: 1, collection, watchStatuses, watchlist, episodeProgress, episodeRuntimes, rankOrders, rankSelections, catalogCache }
+    const localPayload = { version: 1, collection, watchStatuses, watchlist, episodeProgress, episodeRuntimes, rankOrders, rankSelections }
     supabase.from('user_backups').select('payload, updated_at').eq('user_id', cloudUser.id).maybeSingle().then(async ({ data, error }) => {
       if (cancelled) return
       if (error) { setCloudStatus('Erreur de lecture cloud'); setCloudAuthMessage(error.message); return }
@@ -198,7 +198,6 @@ function App() {
         if (saved.episodeRuntimes && typeof saved.episodeRuntimes === 'object') setEpisodeRuntimes(saved.episodeRuntimes as Record<number, Record<number, number>>)
         if (saved.rankOrders && typeof saved.rankOrders === 'object') setRankOrders(saved.rankOrders as Record<string, number[]>)
         if (saved.rankSelections && typeof saved.rankSelections === 'object') setRankSelections(saved.rankSelections as Record<string, number[]>)
-        if (saved.catalogCache && typeof saved.catalogCache === 'object') setCatalogCache(saved.catalogCache as Record<number, CatalogItem>)
         setCloudSavedAt(data.updated_at ? new Date(data.updated_at).getTime() : 0); setCloudStatus('Données restaurées')
       } else {
         const { error: saveError } = await supabase.from('user_backups').upsert({ user_id: cloudUser.id, payload: localPayload, updated_at: new Date().toISOString() })
@@ -213,7 +212,7 @@ function App() {
 
   useEffect(() => {
     if (!cloudUser || !cloudReady) return
-    const payload = { version: 1, collection, watchStatuses, watchlist, episodeProgress, episodeRuntimes, rankOrders, rankSelections, catalogCache }
+    const payload = { version: 1, collection, watchStatuses, watchlist, episodeProgress, episodeRuntimes, rankOrders, rankSelections }
     const timer = window.setTimeout(async () => {
       if (!navigator.onLine) { setCloudStatus('Hors ligne · sauvegarde locale active'); return }
       setCloudStatus('Synchronisation…')
@@ -661,7 +660,7 @@ function App() {
           <div className="profile-section-title">APPARENCE & PRÉFÉRENCES</div>
           <div className="profile-setting-row"><span className="profile-setting-icon"><Settings size={17}/></span><div><strong>Identité visuelle</strong><small>Violet ultraviolet · Fond noir</small></div><span className="profile-violet-dot"/></div>
           <div className="profile-setting-row"><span className="profile-setting-icon"><Activity size={17}/></span><div><strong>Interface</strong><small>Mode sombre · Animations conservées</small></div></div>
-          <button className="profile-export" onClick={() => { const payload = { app: 'MOVISTICS', version: 1, exportedAt: new Date().toISOString(), collection, watchStatuses, watchlist, episodeProgress, episodeRuntimes, rankOrders, rankSelections, catalogCache }; const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = `movistics-sauvegarde-${new Date().toISOString().slice(0,10)}.json`; link.click(); URL.revokeObjectURL(url) }}><Download size={16}/> Exporter une sauvegarde JSON</button>
+          <button className="profile-export" onClick={() => { const payload = { app: 'MOVISTICS', version: 1, exportedAt: new Date().toISOString(), collection, watchStatuses, watchlist, episodeProgress, episodeRuntimes, rankOrders, rankSelections }; const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = `movistics-sauvegarde-${new Date().toISOString().slice(0,10)}.json`; link.click(); URL.revokeObjectURL(url) }}><Download size={16}/> Exporter une sauvegarde JSON</button>
           <p className="profile-footnote">L’export permet de conserver une copie de tes données. Garde une sauvegarde avant de supprimer les données du navigateur.</p>
         </section>
       </div>}
