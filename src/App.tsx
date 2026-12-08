@@ -203,7 +203,7 @@ function App() {
   const allWorks = [...new Map([...works, ...Object.values(catalogCache)].map(work => [work.id, work])).values()].map(work => ({ ...work, status: watchStatuses[work.id] }))
   const myWorks = allWorks.filter((work) => collection.includes(work.id))
   useEffect(() => {
-    const targets = collection.map(id => allWorks.find(work => work.id === id)).filter((work): work is Work => Boolean(work && (!work.poster || !work.backdrop) && !artworkVerified.current.has(work.id)))
+    const targets = collection.map(id => allWorks.find(work => work.id === id)).filter((work): work is NonNullable<typeof work> => Boolean(work && (!work.poster || !work.backdrop) && !artworkVerified.current.has(work.id)))
     if (!targets.length) return
     const controller = new AbortController()
     void (async () => {
