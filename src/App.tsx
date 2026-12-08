@@ -339,7 +339,7 @@ function App() {
       if (!artwork || controller.signal.aborted) return
       setSelected(current => current?.id === work.id ? { ...current, poster: artwork.poster, backdrop: artwork.backdrop || artwork.poster, duration: artwork.duration || current.duration } : current)
       setCatalogCache(current => ({ ...current, [work.id]: { ...(current[work.id] || work), ...artwork, poster: artwork.poster, backdrop: artwork.backdrop || artwork.poster } }))
-    }).catch(() => undefined).finally(() => { if (!controller.signal.aborted) artworkVerified.current.add(work.id) })
+    }).then(artwork => { if (artwork && !controller.signal.aborted) artworkVerified.current.add(work.id) }).catch(() => undefined)
   }
 
   const repairSelectedArtwork = (work: Work) => {
@@ -350,8 +350,8 @@ function App() {
     artworkController.current = controller
     fetchArtwork(work.title, work.kind, work.year, controller.signal, work.aliases, work.id).then(artwork => {
       if (!artwork || controller.signal.aborted) return
-      setSelected(current => current?.id === work.id ? { ...current, poster: artwork.poster || current.poster, backdrop: artwork.backdrop || artwork.poster || current.backdrop } : current)
-      setCatalogCache(current => ({ ...current, [work.id]: { ...(current[work.id] || work), ...artwork, poster: artwork.poster || current[work.id]?.poster || work.poster, backdrop: artwork.backdrop || artwork.poster || current[work.id]?.backdrop || work.backdrop } }))
+      setSelected(current => current?.id === work.id ? { ...current, poster: artwork.poster, backdrop: artwork.backdrop || artwork.poster } : current)
+      setCatalogCache(current => ({ ...current, [work.id]: { ...(current[work.id] || work), ...artwork, poster: artwork.poster, backdrop: artwork.backdrop || artwork.poster } }))
     }).catch(() => undefined).finally(() => { if (artworkRepairing.current === work.id) artworkRepairing.current = null })
   }
 
