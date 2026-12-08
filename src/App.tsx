@@ -47,17 +47,18 @@ type Tab = typeof tabs[number]['id']
 
 function SafeImage({ src, fallbackSrc, alt = '', onRepair, ...props }: ImgHTMLAttributes<HTMLImageElement> & { fallbackSrc?: string; onRepair?: () => void }) {
   const [attempt, setAttempt] = useState(0)
-  useEffect(() => setAttempt(0), [src, fallbackSrc])
+  const repairCalled = useRef(false)
+  useEffect(() => { setAttempt(0); repairCalled.current = false }, [src, fallbackSrc])
   const fallback = `${import.meta.env.BASE_URL}poster-fallback.svg`
   const currentSrc = attempt === 0 ? (src || fallbackSrc || fallback) : attempt === 1 ? (fallbackSrc || fallback) : fallback
-  return <img {...props} decoding={props.decoding || 'async'} src={currentSrc} alt={alt} onError={() => setAttempt(value => { const next = Math.min(value + 1, 2); if (next === 2) onRepair?.(); return next })} />
+  return <img {...props} decoding={props.decoding || 'async'} src={currentSrc} alt={alt} onError={() => setAttempt(value => { if (value === 0) return 1; if (value === 1) { if (!repairCalled.current) { repairCalled.current = true; onRepair?.() } return 2 } return 2 })} />
 }
 
-function Poster({ work, onClick, onMarkComplete, compact = false }: { work: Work; onClick: () => void; onMarkComplete?: (work: Work) => void; compact?: boolean }) {
+function Poster({ work, onClick, onMarkComplete, onRepairArtwork, compact = false }: { work: Work; onClick: () => void; onMarkComplete?: (work: Work) => void; onRepairArtwork?: (work: Work) => void; compact?: boolean }) {
   return (
     <div className={`poster-card ${compact ? 'poster-card--compact' : ''}`} role="button" tabIndex={0} onClick={onClick} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onClick() } }} aria-label={`Ouvrir ${work.title}`}>
       <div className="poster-image-wrap">
-        <SafeImage src={work.poster} fallbackSrc={work.backdrop} alt={`Affiche de ${work.title}`} loading="lazy" />
+        <SafeImage src={work.poster} fallbackSrc={work.backdrop} alt={`Affiche de ${work.title}`} loading="lazy" onRepair={() => onRepairArtwork?.(work)} />
         {onMarkComplete && <button type="button" disabled={work.status === 'Terminé' || work.status === 'Vu'} className={work.status === 'Terminé' || work.status === 'Vu' ? 'poster-quick-complete is-complete' : 'poster-quick-complete'} title={work.status === 'Terminé' || work.status === 'Vu' ? 'Déjà marqué comme vu' : 'Marquer comme terminé'} aria-label={'Marquer ' + work.title + ' comme terminé'} aria-pressed={work.status === 'Terminé' || work.status === 'Vu'} onClick={event => { event.stopPropagation(); if (work.status !== 'Terminé' && work.status !== 'Vu') onMarkComplete(work) }}><Check size={12}/></button>}
         <span className="poster-rating"><Star size={11} fill="currentColor" /> {work.rating.toFixed(1)}</span>
         {(work.status === 'Vu' || work.status === 'Terminé') && <span className="poster-seen" title="Terminé"><Check size={11} /></span>}
@@ -207,7 +208,7 @@ function App() {
     window.setTimeout(() => setToast(''), 2200)
   }
   const setWorkStatus = (work: Work, status: 'Terminé' | 'En cours') => {
-    if (!works.some(item => item.id === work.id)) setCatalogCache(current => current[work.id] ? current : ({ ...current, [work.id]: work }))
+    setCatalogCache(current => ({ ...current, [work.id]: { ...(current[work.id] || {} as CatalogItem), ...work, poster: work.poster || current[work.id]?.poster || '', backdrop: work.backdrop || current[work.id]?.backdrop || '' } }))
     setCollection(current => current.includes(work.id) ? current : [...new Set([...current, work.id])])
     setWatchStatuses(current => current[work.id] === status ? current : ({ ...current, [work.id]: status }))
     notify(status === 'Terminé' ? 'Œuvre marquée comme terminée' : 'Suivi démarré')
@@ -306,7 +307,7 @@ function App() {
     const controller = new AbortController()
     artworkController.current = controller
     if (artworkVerified.current.has(work.id)) return
-    fetchArtwork(work.title, work.kind, work.year, controller.signal, work.aliases).then(artwork => {
+    fetchArtwork(work.title, work.kind, work.year, controller.signal, work.aliases, work.id).then(artwork => {
       if (!artwork || controller.signal.aborted) return
       setSelected(current => current?.id === work.id ? { ...current, poster: artwork.poster || current.poster, backdrop: artwork.backdrop || artwork.poster || current.poster, duration: artwork.duration || current.duration } : current)
       setCatalogCache(current => ({ ...current, [work.id]: { ...(current[work.id] || work), ...artwork } }))
@@ -319,7 +320,7 @@ function App() {
     artworkController.current?.abort()
     const controller = new AbortController()
     artworkController.current = controller
-    fetchArtwork(work.title, work.kind, work.year, controller.signal, work.aliases).then(artwork => {
+    fetchArtwork(work.title, work.kind, work.year, controller.signal, work.aliases, work.id).then(artwork => {
       if (!artwork || controller.signal.aborted) return
       setSelected(current => current?.id === work.id ? { ...current, poster: artwork.poster || current.poster, backdrop: artwork.backdrop || artwork.poster || current.backdrop } : current)
       setCatalogCache(current => ({ ...current, [work.id]: { ...(current[work.id] || work), ...artwork } }))
@@ -337,10 +338,10 @@ function App() {
       <div className="horizontal-posters">{exploreSelections.fresh.map(work => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] }} compact onClick={() => openWork(work)} onMarkComplete={work => setWorkStatus(work, 'Terminé')}/>)}</div>
       {!exploreLoading && !exploreSelections.popular.length && <p className="search-feedback">Les suggestions seront disponibles dès que les catalogues répondent.</p>}
     </div>}</section>
-    if (tab === 'upcoming') return <UpcomingPage />
-    if (tab === 'library') return <LibraryPage items={myWorks} wishlist={wishlistWorks} onOpen={openWork} onExplore={() => changeTab('search')} onMarkComplete={work => setWorkStatus(work, 'Terminé')} />
+    if (tab === 'upcoming') return <UpcomingPage onRepairArtwork={repairSelectedArtwork} />
+    if (tab === 'library') return <LibraryPage items={myWorks} wishlist={wishlistWorks} onOpen={openWork} onExplore={() => changeTab('search')} onMarkComplete={work => setWorkStatus(work, 'Terminé')} onRepairArtwork={repairSelectedArtwork} />
     if (tab === 'stats') return <StatsPage movies={collectedMovies.length} series={collectedSeries.length} episodes={watchedEpisodeCount} average={averageRating} minutes={totalWatchMinutes} />
-    return <RankPage kind={rankFilter} setKind={setRankFilter} items={rankedCollection} candidates={rankCandidates} onToggleSelection={toggleRankSelection} onOpen={openWork} onSetPosition={setRankPosition} />
+    return <RankPage kind={rankFilter} setKind={setRankFilter} items={rankedCollection} candidates={rankCandidates} onToggleSelection={toggleRankSelection} onOpen={openWork} onSetPosition={setRankPosition} onRepairArtwork={repairSelectedArtwork} />
   }
 
   return (
@@ -381,7 +382,7 @@ function App() {
 }
 
 
-function UpcomingPage() {
+function UpcomingPage({ onRepairArtwork }: { onRepairArtwork: (work: Work) => void }) {
   const [releases, setReleases] = useState<ReleaseItem[]>([])
   const [kind, setKind] = useState<'Tout' | 'Film' | 'Série' | 'Animé'>('Tout')
   const [loading, setLoading] = useState(true)
@@ -432,7 +433,7 @@ function UpcomingPage() {
             {items.map((item) => (
               <article className="release-card" key={item.id}>
                 <div className="release-date"><strong>{new Date(item.releaseDate.length === 10 ? `${item.releaseDate}T12:00:00` : item.releaseDate).toLocaleDateString('fr-FR',{day:'2-digit',timeZone:'Europe/Paris'})}</strong><span>{new Date(item.releaseDate.length === 10 ? `${item.releaseDate}T12:00:00` : item.releaseDate).toLocaleDateString('fr-FR',{weekday:'short',timeZone:'Europe/Paris'}).replace('.','')}</span></div>
-                {item.poster ? <SafeImage className="release-poster" src={item.poster} alt={`Affiche de ${item.title}`} loading="lazy"/> : <div className="release-poster release-poster-placeholder"><Film size={19}/></div>}
+                {item.poster ? <SafeImage className="release-poster" src={item.poster} alt={`Affiche de ${item.title}`} loading="lazy" onRepair={() => { const numericId = Number(item.id.split('-').pop()); if (item.source === 'TMDB' && Number.isFinite(numericId)) onRepairArtwork({ id: 2_000_000_000 + numericId, title: item.title, year: Number(item.releaseDate.slice(0,4)), kind: item.kind, genre: '', duration: '', rating: item.popularity, poster: item.poster, backdrop: '', synopsis: item.overview }) }}/>: <div className="release-poster release-poster-placeholder"><Film size={19}/></div>}
                 <div className="release-info"><div className="release-meta"><span>{item.kind}</span><span>{item.source}</span></div><strong>{item.title}</strong><p>{item.overview}</p><small>{item.dateStatus}</small></div>
               </article>
             ))}
@@ -445,7 +446,7 @@ function UpcomingPage() {
   )
 }
 
-function LibraryPage({ items, wishlist, onOpen, onExplore, onMarkComplete }: { items: Work[]; wishlist: Work[]; onOpen: (work: Work) => void; onExplore: () => void; onMarkComplete: (work: Work) => void }) {
+function LibraryPage({ items, wishlist, onOpen, onExplore, onMarkComplete, onRepairArtwork }: { items: Work[]; wishlist: Work[]; onOpen: (work: Work) => void; onExplore: () => void; onMarkComplete: (work: Work) => void; onRepairArtwork: (work: Work) => void }) {
   const [view, setView] = useState<'collection' | 'wishlist'>('collection')
   const [kind, setKind] = useState<'Tout' | Kind>('Tout')
   const [statusFilter, setStatusFilter] = useState<'Tout' | 'Terminé' | 'En cours'>('Tout')
@@ -459,7 +460,7 @@ function LibraryPage({ items, wishlist, onOpen, onExplore, onMarkComplete }: { i
     {view === 'collection' && <div className="library-status-summary"><div className="library-status-pill completed"><CheckCircle2 size={16}/><strong>{completed}</strong><span>Terminés</span></div><div className="library-status-pill watching"><ClockIcon size={16}/><strong>{watching}</strong><span>En cours</span></div></div>}
     <div className="filter-row">{(['Tout','Film','Série','Animé'] as const).map(item => <button key={item} className={kind === item ? 'filter-chip active' : 'filter-chip'} onClick={() => setKind(item)}>{item}</button>)}</div>
     {view === 'collection' && <div className="library-status-filters">{(['Tout','Terminé','En cours'] as const).map(item => <button key={item} className={statusFilter === item ? 'status-filter active' : 'status-filter'} onClick={() => setStatusFilter(item)}>{item}</button>)}</div>}
-    {shown.length ? <div className="poster-grid">{shown.map(work => <Poster key={work.id} work={work} onClick={() => onOpen(work)} onMarkComplete={onMarkComplete}/>)}</div> : <div className="empty-state">{view === 'wishlist' ? <BookmarkPlus size={30}/> : <Library size={30}/>}<strong>{view === 'wishlist' ? 'Ta liste est encore vide' : 'Aucune œuvre dans cette sélection'}</strong><p>{view === 'wishlist' ? 'Ajoute les films et séries que tu souhaites découvrir.' : 'Ajoute tes premières œuvres depuis l’exploration.'}</p><button className="primary-button" onClick={onExplore}>Explorer le catalogue</button></div>}
+    {shown.length ? <div className="poster-grid">{shown.map(work => <Poster key={work.id} work={work} onClick={() => onOpen(work)} onMarkComplete={onMarkComplete} onRepairArtwork={onRepairArtwork}/>)}</div> : <div className="empty-state">{view === 'wishlist' ? <BookmarkPlus size={30}/> : <Library size={30}/>}<strong>{view === 'wishlist' ? 'Ta liste est encore vide' : 'Aucune œuvre dans cette sélection'}</strong><p>{view === 'wishlist' ? 'Ajoute les films et séries que tu souhaites découvrir.' : 'Ajoute tes premières œuvres depuis l’exploration.'}</p><button className="primary-button" onClick={onExplore}>Explorer le catalogue</button></div>}
   </section>
 }
 
@@ -474,7 +475,7 @@ function StatsPage({ movies, series, episodes, average, minutes }: { movies: num
   </section>
 }
 
-function RankPage({ kind, setKind, items, candidates, onToggleSelection, onOpen, onSetPosition }: { kind: Kind; setKind: (kind: Kind) => void; items: Work[]; candidates: Work[]; onToggleSelection: (kind: Kind, workId: number) => void; onOpen: (work: Work) => void; onSetPosition: (kind: Kind, workId: number, position: number, ids: number[]) => void }) {
+function RankPage({ kind, setKind, items, candidates, onToggleSelection, onOpen, onSetPosition, onRepairArtwork }: { kind: Kind; setKind: (kind: Kind) => void; items: Work[]; candidates: Work[]; onToggleSelection: (kind: Kind, workId: number) => void; onOpen: (work: Work) => void; onSetPosition: (kind: Kind, workId: number, position: number, ids: number[]) => void; onRepairArtwork: (work: Work) => void }) {
   const rankedItems = items.slice(0, 50)
   const ids = rankedItems.map(work => work.id)
   const [managing, setManaging] = useState(false)
