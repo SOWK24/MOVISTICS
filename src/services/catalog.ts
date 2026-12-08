@@ -135,52 +135,88 @@ export async function searchCatalog(query: string, kind: 'Tout' | CatalogKind, s
   return [...unique.values()]
 }
 
-export async function fetchArtwork(title: string, kind: CatalogKind, year: number, signal: AbortSignal, aliases: string[] = []): Promise<{ poster: string; backdrop: string; duration?: string } | null> {
+export async function fetchArtwork(title: string, kind: CatalogKind, year: number, signal: AbortSignal, aliases: string[] = [], workId?: number): Promise<{ poster: string; backdrop: string; duration?: string } | null> {
+  const key = import.meta.env.VITE_TMDB_API_KEY
+  const tmdbType = kind === 'Film' ? 'movie' : 'tv'
+  const imageUrl = (path?: string | null, size = 'w500') => path ? 'https://image.tmdb.org/t/p/' + size + path : ''
   const normalize = (value: string) => value.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('fr-FR').replace(/[^a-z0-9]/g, '')
   const expectedTitles = new Set([title, ...aliases].map(normalize).filter(Boolean))
+
+  // Prefer the provider ID: translated titles and aliases cannot change the identity of a work.
+  if (kind === 'Animé' && workId !== undefined && workId < 0) {
+    const response = await fetch('https://graphql.anilist.co', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal,
+      body: JSON.stringify({ query: 'query ($id: Int) { Media(id: $id, type: ANIME) { duration coverImage { extraLarge large } bannerImage } }', variables: { id: Math.abs(workId) } }),
+    })
+    if (!response.ok) return null
+    const data = await response.json() as { data?: { Media?: { duration?: number; coverImage?: { extraLarge?: string; large?: string }; bannerImage?: string } } }
+    const item = data.data?.Media
+    if (!item) return null
+    const poster = item.coverImage?.extraLarge || item.coverImage?.large || ''
+    const backdrop = item.bannerImage || ''
+    return poster || backdrop ? { poster, backdrop, duration: item.duration ? String(item.duration) + ' min / épisode' : undefined } : null
+  }
+
+  if (kind !== 'Animé' && key && workId !== undefined && workId >= 2_000_000_000) {
+    const providerId = workId - 2_000_000_000
+    const response = await fetch('https://api.themoviedb.org/3/' + tmdbType + '/' + providerId + '?api_key=' + key + '&language=fr-FR&append_to_response=images&include_image_language=fr,en,null', { signal })
+    if (response.ok) {
+      const item = await response.json() as TmdbItem & { images?: { posters?: Array<{ file_path?: string; iso_639_1?: string | null }>; backdrops?: Array<{ file_path?: string; iso_639_1?: string | null }> } }
+      const posterPath = item.poster_path || item.images?.posters?.find(image => image.iso_639_1 === 'fr')?.file_path || item.images?.posters?.[0]?.file_path
+      const backdropPath = item.backdrop_path || item.images?.backdrops?.find(image => image.iso_639_1 === null)?.file_path || item.images?.backdrops?.[0]?.file_path
+      const runtime = item.runtime || item.episode_run_time?.[0]
+      const poster = imageUrl(posterPath)
+      const backdrop = imageUrl(backdropPath, 'w1280')
+      const duration = runtime ? (tmdbType === 'movie' ? Math.floor(runtime / 60) + ' h ' + runtime % 60 : runtime + ' min / épisode') : undefined
+      if (poster || backdrop) return { poster, backdrop, duration }
+    }
+  }
+
+  // Local demo entries and old cached records without a provider ID are matched by exact title.
   if (kind === 'Animé') {
     const response = await fetch('https://graphql.anilist.co', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal,
-      body: JSON.stringify({ query: `query ($search: String) { Page(page: 1, perPage: 12) { media(search: $search, type: ANIME, sort: SEARCH_MATCH) { title { romaji english native } synonyms startDate { year } duration episodes coverImage { extraLarge large } bannerImage } } }`, variables: { search: title } }),
+      body: JSON.stringify({ query: 'query ($search: String) { Page(page: 1, perPage: 25) { media(search: $search, type: ANIME, sort: SEARCH_MATCH) { title { romaji english native } synonyms startDate { year } duration coverImage { extraLarge large } bannerImage } } }', variables: { search: title } }),
     })
     if (!response.ok) return null
-    const data = await response.json() as { data?: { Page?: { media?: Array<{ title: { romaji?: string; english?: string; native?: string }; synonyms?: string[]; startDate: { year?: number }; duration?: number; episodes?: number; coverImage?: { extraLarge?: string; large?: string }; bannerImage?: string }> } } }
-    const items = data.data?.Page?.media || []
-    const item = items.map(candidate => {
+    const data = await response.json() as { data?: { Page?: { media?: Array<{ title: { romaji?: string; english?: string; native?: string }; synonyms?: string[]; startDate: { year?: number }; duration?: number; coverImage?: { extraLarge?: string; large?: string }; bannerImage?: string }> } } }
+    const item = (data.data?.Page?.media || []).map(candidate => {
       const names = [candidate.title.romaji, candidate.title.english, candidate.title.native, ...(candidate.synonyms || [])].filter((value): value is string => Boolean(value))
-      const exact = names.some(name => expectedTitles.has(normalize(name)))
-      const yearDistance = Math.abs((candidate.startDate.year || year) - year)
-      return { candidate, exact, yearDistance }
-    }).filter(result => result.exact).sort((left,right) => left.yearDistance-right.yearDistance)[0]?.candidate
+      return { candidate, exact: names.some(name => expectedTitles.has(normalize(name))), distance: Math.abs((candidate.startDate.year || year) - year) }
+    }).filter(result => result.exact).sort((a,b) => a.distance-b.distance)[0]?.candidate
     if (!item) return null
     const poster = item.coverImage?.extraLarge || item.coverImage?.large || ''
-    const backdrop = item.bannerImage || poster
-    return poster || backdrop ? { poster, backdrop, duration: item.duration ? `${item.duration} min / épisode` : undefined } : null
+    const backdrop = item.bannerImage || ''
+    return poster || backdrop ? { poster, backdrop, duration: item.duration ? String(item.duration) + ' min / épisode' : undefined } : null
   }
-  const key = import.meta.env.VITE_TMDB_API_KEY
+
   if (!key) return null
-  const params = new URLSearchParams({ api_key:key, language:'fr-FR', query:title, include_adult:'false', page:'1' })
-  const response = await fetch(`https://api.themoviedb.org/3/search/multi?${params}`, { signal })
-  if (!response.ok) return null
-  const data = await response.json() as { results?: Array<TmdbItem & { media_type?: 'movie'|'tv'|'person' }> }
-  const expected = kind === 'Film' ? 'movie' : 'tv'
-  const candidates = (data.results || []).filter(item => item.media_type === expected && (item.poster_path || item.backdrop_path))
+  const queryNames = [...new Set([title, ...aliases].filter(Boolean))]
+  const candidates: TmdbItem[] = []
+  for (const query of queryNames) {
+    const params = new URLSearchParams({ api_key: key, language: 'fr-FR', query, include_adult: 'false', page: '1' })
+    const response = await fetch('https://api.themoviedb.org/3/search/' + tmdbType + '?' + params, { signal })
+    if (!response.ok) continue
+    const data = await response.json() as { results?: TmdbItem[] }
+    candidates.push(...(data.results || []))
+    const exact = candidates.find(item => [item.title, item.name, item.original_title, item.original_name].some(name => name && expectedTitles.has(normalize(name))))
+    if (exact) break
+  }
   const item = candidates.map(candidate => {
     const names = [candidate.title, candidate.name, candidate.original_title, candidate.original_name].filter((value): value is string => Boolean(value))
     const exact = names.some(name => expectedTitles.has(normalize(name)))
     const itemYear = Number((candidate.release_date || candidate.first_air_date || '').slice(0,4))
-    return { candidate, exact, yearDistance: itemYear && year ? Math.abs(itemYear-year) : 99 }
-  }).filter(result => result.exact).sort((left,right) => left.yearDistance-right.yearDistance)[0]?.candidate
+    return { candidate, exact, distance: itemYear && year ? Math.abs(itemYear-year) : 99 }
+  }).filter(result => result.exact).sort((a,b) => a.distance-b.distance)[0]?.candidate
   if (!item) return null
-  const poster = item.poster_path ? `${TMDB_IMAGE}/w500${item.poster_path}` : ''
-  const backdrop = item.backdrop_path ? `${TMDB_IMAGE}/w1280${item.backdrop_path}` : poster
-  const detailResponse = await fetch(`https://api.themoviedb.org/3/${expected}/${item.id}?api_key=${key}&language=fr-FR`, { signal })
-  let duration: string | undefined
-  if (detailResponse.ok) {
-    const detail = await detailResponse.json() as { runtime?: number; episode_run_time?: number[] }
-    const runtime = detail.runtime || detail.episode_run_time?.[0]
-    if (runtime) duration = expected === 'movie' ? `${Math.floor(runtime / 60)} h ${runtime % 60}` : `${runtime} min / épisode`
-  }
+  const detailResponse = await fetch('https://api.themoviedb.org/3/' + tmdbType + '/' + item.id + '?api_key=' + key + '&language=fr-FR&append_to_response=images&include_image_language=fr,en,null', { signal })
+  const detail = detailResponse.ok ? await detailResponse.json() as TmdbItem & { images?: { posters?: Array<{ file_path?: string; iso_639_1?: string | null }>; backdrops?: Array<{ file_path?: string; iso_639_1?: string | null }> } } : item
+  const posterPath = detail.poster_path || detail.images?.posters?.find(image => image.iso_639_1 === 'fr')?.file_path || detail.images?.posters?.[0]?.file_path
+  const backdropPath = detail.backdrop_path || detail.images?.backdrops?.find(image => image.iso_639_1 === null)?.file_path || detail.images?.backdrops?.[0]?.file_path
+  const runtime = detail.runtime || detail.episode_run_time?.[0]
+  const poster = imageUrl(posterPath)
+  const backdrop = imageUrl(backdropPath, 'w1280')
+  const duration = runtime ? (tmdbType === 'movie' ? Math.floor(runtime / 60) + ' h ' + runtime % 60 : runtime + ' min / épisode') : undefined
   return poster || backdrop ? { poster, backdrop, duration } : null
 }
 
