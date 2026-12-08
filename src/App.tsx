@@ -3,8 +3,8 @@ import type { TouchEvent, TransitionEvent, PointerEvent as ReactPointerEvent, CS
 import { fetchArtwork, fetchSeriesGuide, searchCatalog, type CatalogItem, type SeriesGuide } from './services/catalog'
 import { fetchUpcomingReleases, type ReleaseItem } from './services/releases'
 import {
-  Activity, ArrowRight, BarChart3, CalendarDays, Check,
-  ChevronRight, Clock3, Eye, Film, Flame, Home, Layers3, Library, ListFilter,
+  Activity, BarChart3, CalendarDays, Check,
+  ChevronRight, Clock3, Film, Layers3, Library, ListFilter,
   Play, Plus, Search, Star, Trophy, Tv, X, BookmarkPlus, CheckCircle2, Clock3 as ClockIcon, ChevronDown,
 } from 'lucide-react'
 
@@ -378,33 +378,6 @@ function App() {
       {selected && <DetailModal work={selected} status={watchStatuses[selected.id]} inCollection={collection.includes(selected.id)} inWishlist={watchlist.includes(selected.id)} watchedEpisodes={episodeProgress[selected.id] || []} onClose={() => setSelected(null)} onSetStatus={(status) => setWorkStatus(selected, status)} onRemove={() => { setCollection(current => current.filter(id => id !== selected.id)); setWatchStatuses(current => { const next = { ...current }; delete next[selected.id]; return next }); setSelected(null); notify('Retiré de ta collection') }} onToggleWishlist={() => toggleWatchlist(selected)} onToggleEpisode={(episodeIds, runtimes, throughEpisodeId) => updateEpisodeProgress(selected.id, episodeIds, runtimes, throughEpisodeId)} onRepairArtwork={() => repairSelectedArtwork(selected)} />}
       {toast && <div className="toast"><Check size={15}/>{toast}</div>}
     </div>
-  )
-}
-
-function HomePage({ onOpen, onExplore, onLibrary, onMarkComplete, minutes, count, average, currentWork }: { onOpen: (work: Work) => void; onExplore: () => void; onLibrary: () => void; onMarkComplete: (work: Work) => void; minutes: number; count: number; average: number; currentWork?: Work }) {
-  const featured = works[0]
-  return (
-    <section className="home-page">
-      <div className="welcome-row"><h1>Bonsoir, Paul</h1></div>
-      <button className="hero-card" onClick={() => onOpen(featured)}>
-        <SafeImage className="hero-backdrop" src={featured.backdrop} alt="" />
-        <div className="hero-shade"/>
-        <div className="hero-content"><span className="hero-kicker"><span/> À LA UNE · SÉLECTION CINÉMA</span><h2>Dune :<br/>Deuxième partie</h2><p>Le destin d'un univers se joue dans le désert.</p><span className="hero-cta"><Play size={13} fill="currentColor"/> DÉCOUVRIR LE FILM <ArrowRight size={14}/></span></div>
-        <div className="hero-poster"><SafeImage src={featured.poster} alt="Affiche de Dune : Deuxième partie"/></div>
-      </button>
-
-      <div className="quick-stats">
-        <div className="quick-stat"><span className="stat-icon gold"><Clock3 size={16}/></span><div><strong>{Math.floor(minutes / 60)}<span>h</span></strong><small>Temps regardé</small></div></div>
-        <div className="quick-stat"><span className="stat-icon violet"><Eye size={16}/></span><div><strong>{count}</strong><small>Œuvres suivies</small></div></div>
-        <div className="quick-stat"><span className="stat-icon blue"><Star size={16}/></span><div><strong>{average ? average.toFixed(1) : "—"}</strong><small>Note moyenne</small></div></div>
-      </div>
-
-      <section className="content-block">
-        <div className="section-title-row"><div><div className="eyebrow">À DÉCOUVRIR</div><h3>Dans ton univers</h3></div><button className="text-link" onClick={onExplore}>Tout explorer <ChevronRight size={15}/></button></div>
-        <div className="horizontal-posters">{works.slice(0, 6).map((work) => <Poster key={work.id} work={work} onClick={() => onOpen(work)} onMarkComplete={onMarkComplete} compact/>)}</div>
-      </section>
-      {currentWork ? <button className="continue-card" onClick={() => onOpen(currentWork)}><div className="continue-icon"><Flame size={18}/></div><div className="continue-copy"><strong>Reprends là où tu en étais</strong><span>{currentWork.title} · En cours</span></div><span className="round-arrow"><ArrowRight size={17}/></span></button> : <button className="continue-card" onClick={onLibrary}><div className="continue-icon"><Library size={18}/></div><div className="continue-copy"><strong>Ton suivi commence ici</strong><span>Ajoute des œuvres à ta collection pour suivre ta progression.</span></div><span className="round-arrow"><ArrowRight size={17}/></span></button>}
-    </section>
   )
 }
 
