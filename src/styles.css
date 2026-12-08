@@ -558,3 +558,17 @@ html,body,#root,.app-shell,.main-content,.page-track,.page-slide,.detail-sheet,
 .load-more-movies{display:block;width:100%;margin:18px 0 26px;padding:14px 16px;border:1px solid rgba(192,132,252,.38);border-radius:12px;background:rgba(168,85,247,.14);color:#eadcff;font-size:12px;font-weight:700}
 .load-more-movies:disabled{opacity:.55}
 .soft-icon.active{color:#e9d5ff;border-color:rgba(192,132,252,.55);background:rgba(168,85,247,.16)}
+
+
+/* Cloud account and automatic backup controls */
+.cloud-auth-panel,.cloud-account-panel{display:flex;flex-direction:column;gap:9px;margin:12px 0;padding:13px;border:1px solid rgba(192,132,252,.18);border-radius:13px;background:rgba(255,255,255,.025)}
+.cloud-auth-title{font-size:11px;font-weight:700;color:#eadcff;margin-bottom:2px}
+.cloud-auth-panel input{width:100%;min-height:42px;padding:0 12px;border:1px solid rgba(255,255,255,.1);border-radius:9px;background:rgba(0,0,0,.24);color:#fff;font:inherit;font-size:11px;outline:none}
+.cloud-auth-panel input:focus{border-color:rgba(192,132,252,.65)}
+.cloud-auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cloud-auth-button{min-height:39px;padding:9px 10px;border:1px solid rgba(192,132,252,.42);border-radius:9px;background:linear-gradient(120deg,rgba(168,85,247,.28),rgba(124,58,237,.18));color:#f2e8ff;font-size:10px;font-weight:700}
+.cloud-auth-button.secondary{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.1);color:#d7cde3}
+.cloud-auth-button:disabled{opacity:.5}
+.cloud-auth-message{margin:0;color:#d4b8ff;font-size:9px;line-height:1.45;overflow-wrap:anywhere}
+.cloud-account-user{display:flex;flex-direction:column;gap:3px}.cloud-account-user strong{font-size:11px;overflow-wrap:anywhere}.cloud-account-user small{font-size:9px;color:#9993a8}
+.profile-save-state--pending{color:#d6b7ff}.profile-save-state--pending i{background:#b58be8;box-shadow:0 0 8px #b58be8}

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { supabase } from './lib/supabase'
 import type { TouchEvent, TransitionEvent, PointerEvent as ReactPointerEvent, MouseEvent as ReactMouseEvent, CSSProperties, ImgHTMLAttributes } from 'react'
 import { fetchArtwork, fetchSeriesGuide, searchCatalog, fetchMoviesByGenre, fetchMoviesBySaga, type CatalogItem, type SeriesGuide } from './services/catalog'
 import { fetchUpcomingReleases, type ReleaseItem } from './services/releases'
@@ -134,6 +135,16 @@ function App() {
   const [selected, setSelected] = useState<Work | null>(null)
   const [toast, setToast] = useState('')
   const [profileOpen, setProfileOpen] = useState(false)
+  const [cloudUser, setCloudUser] = useState<{ id: string; email?: string } | null>(null)
+  const [cloudEmail, setCloudEmail] = useState('')
+  const [cloudPassword, setCloudPassword] = useState('')
+  const [cloudAuthBusy, setCloudAuthBusy] = useState(false)
+  const [cloudAuthMessage, setCloudAuthMessage] = useState('')
+  const [cloudStatus, setCloudStatus] = useState('Connexion requise')
+  const [cloudReady, setCloudReady] = useState(false)
+  const [cloudSavedAt, setCloudSavedAt] = useState(0)
+  const [syncPulse, setSyncPulse] = useState(0)
+  const restoredCloudUser = useRef<string | null>(null)
   const [lastLocalSave, setLastLocalSave] = useState<number>(() => Number(window.localStorage.getItem('movistics:last-local-save') || 0))
   const [watchStatuses, setWatchStatuses] = useState<Record<number, 'Terminé' | 'En cours'>>(() => {
     try { const saved = window.localStorage.getItem('movistics:watch-status'); if (saved) { const parsed = JSON.parse(saved) as Record<number, 'Terminé' | 'En cours'>; const keys = Object.keys(parsed).sort().join(','); if (keys === '1,2,3,4,8' && parsed[1] === 'Terminé' && parsed[2] === 'Terminé' && parsed[3] === 'Terminé' && parsed[4] === 'En cours' && parsed[8] === 'Terminé') return {}; return parsed } } catch { /* start with an empty personal watch history */ }
@@ -159,6 +170,59 @@ function App() {
   const [swipeDirection, setSwipeDirection] = useState<'left' | 'right' | null>(null)
   const [swipeAnimating, setSwipeAnimating] = useState(false)
   const activeIndex = tabs.findIndex((tab) => tab.id === active)
+
+  useEffect(() => {
+    let alive = true
+    supabase.auth.getSession().then(({ data }) => { if (alive) setCloudUser(data.session?.user ? { id: data.session.user.id, email: data.session.user.email } : null) })
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => { setCloudUser(session?.user ? { id: session.user.id, email: session.user.email } : null) })
+    const onOnline = () => setSyncPulse(value => value + 1)
+    window.addEventListener('online', onOnline)
+    return () => { alive = false; subscription.unsubscribe(); window.removeEventListener('online', onOnline) }
+  }, [])
+
+  useEffect(() => {
+    if (!cloudUser) { setCloudReady(false); restoredCloudUser.current = null; setCloudStatus('Connexion requise'); return }
+    if (restoredCloudUser.current === cloudUser.id) return
+    let cancelled = false
+    setCloudReady(false); setCloudStatus('Récupération du cloud…')
+    const localPayload = { version: 1, collection, watchStatuses, watchlist, episodeProgress, episodeRuntimes, rankOrders, rankSelections, catalogCache }
+    supabase.from('user_backups').select('payload, updated_at').eq('user_id', cloudUser.id).maybeSingle().then(async ({ data, error }) => {
+      if (cancelled) return
+      if (error) { setCloudStatus('Erreur de lecture cloud'); setCloudAuthMessage(error.message); return }
+      if (data?.payload && typeof data.payload === 'object') {
+        const saved = data.payload as Record<string, unknown>
+        if (Array.isArray(saved.collection)) setCollection(saved.collection as number[])
+        if (saved.watchStatuses && typeof saved.watchStatuses === 'object') setWatchStatuses(saved.watchStatuses as Record<number, 'Terminé' | 'En cours'>)
+        if (Array.isArray(saved.watchlist)) setWatchlist(saved.watchlist as number[])
+        if (saved.episodeProgress && typeof saved.episodeProgress === 'object') setEpisodeProgress(saved.episodeProgress as Record<number, number[]>)
+        if (saved.episodeRuntimes && typeof saved.episodeRuntimes === 'object') setEpisodeRuntimes(saved.episodeRuntimes as Record<number, Record<number, number>>)
+        if (saved.rankOrders && typeof saved.rankOrders === 'object') setRankOrders(saved.rankOrders as Record<string, number[]>)
+        if (saved.rankSelections && typeof saved.rankSelections === 'object') setRankSelections(saved.rankSelections as Record<string, number[]>)
+        if (saved.catalogCache && typeof saved.catalogCache === 'object') setCatalogCache(saved.catalogCache as Record<number, CatalogItem>)
+        setCloudSavedAt(data.updated_at ? new Date(data.updated_at).getTime() : 0); setCloudStatus('Données restaurées')
+      } else {
+        const { error: saveError } = await supabase.from('user_backups').upsert({ user_id: cloudUser.id, payload: localPayload, updated_at: new Date().toISOString() })
+        if (cancelled) return
+        if (saveError) { setCloudStatus('Sauvegarde en attente'); setCloudAuthMessage(saveError.message); return }
+        setCloudSavedAt(Date.now()); setCloudStatus('Sauvegarde cloud activée')
+      }
+      restoredCloudUser.current = cloudUser.id; setCloudReady(true); setCloudAuthMessage('')
+    }).catch(error => { if (!cancelled) { setCloudStatus('Cloud indisponible'); setCloudAuthMessage(error instanceof Error ? error.message : 'Erreur de connexion') } })
+    return () => { cancelled = true }
+  }, [cloudUser?.id])
+
+  useEffect(() => {
+    if (!cloudUser || !cloudReady) return
+    const payload = { version: 1, collection, watchStatuses, watchlist, episodeProgress, episodeRuntimes, rankOrders, rankSelections, catalogCache }
+    const timer = window.setTimeout(async () => {
+      if (!navigator.onLine) { setCloudStatus('Hors ligne · sauvegarde locale active'); return }
+      setCloudStatus('Synchronisation…')
+      const { error } = await supabase.from('user_backups').upsert({ user_id: cloudUser.id, payload, updated_at: new Date().toISOString() })
+      if (error) { setCloudStatus('Sauvegarde cloud en attente'); return }
+      setCloudSavedAt(Date.now()); setCloudStatus('Synchronisé')
+    }, 850)
+    return () => window.clearTimeout(timer)
+  }, [cloudUser?.id, cloudReady, collection, watchStatuses, watchlist, episodeProgress, episodeRuntimes, rankOrders, rankSelections, catalogCache, syncPulse])
 
   useEffect(() => {
     try {
@@ -552,6 +616,23 @@ function App() {
     return <RankPage kind={rankFilter} setKind={setRankFilter} items={rankedCollection} candidates={rankCandidates} onToggleSelection={toggleRankSelection} onOpen={openWork} onSetPosition={setRankPosition} onRepairArtwork={repairSelectedArtwork} />
   }
 
+  const handleCloudAuth = async (mode: 'signin' | 'signup') => {
+    if (!cloudEmail.trim() || cloudPassword.length < 6) { setCloudAuthMessage('Renseigne ton e-mail et un mot de passe de 6 caractères minimum.'); return }
+    setCloudAuthBusy(true); setCloudAuthMessage('')
+    const result = mode === 'signup'
+      ? await supabase.auth.signUp({ email: cloudEmail.trim(), password: cloudPassword })
+      : await supabase.auth.signInWithPassword({ email: cloudEmail.trim(), password: cloudPassword })
+    setCloudAuthBusy(false)
+    if (result.error) { setCloudAuthMessage(result.error.message); return }
+    if (mode === 'signup' && !result.data.session) setCloudAuthMessage('Compte créé : confirme ton adresse e-mail depuis le message reçu, puis connecte-toi.')
+    else { setCloudPassword(''); setCloudAuthMessage('Connexion réussie. Initialisation de la sauvegarde…') }
+  }
+
+  const handleCloudSignOut = async () => {
+    await supabase.auth.signOut()
+    setCloudUser(null); setCloudReady(false); setCloudAuthMessage('Déconnecté. Tes données locales restent sur cet appareil.')
+  }
+
   return (
     <div className="app-shell" onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd}>
       <div className="ambient ambient-one" /><div className="ambient ambient-two" />
@@ -572,8 +653,9 @@ function App() {
             <div className="profile-heading"><span className="profile-kicker">ESPACE PERSONNEL</span><h2 id="profile-title">Mon profil</h2><p>Ton univers, tes données, tes préférences.</p></div>
             <button className="profile-close" onClick={() => setProfileOpen(false)} aria-label="Fermer"><X size={19}/></button>
           </div>
-          <div className="profile-save-card"><div className="profile-save-icon"><Cloud size={19}/></div><div className="profile-save-copy"><strong>Sauvegarde locale automatique</strong><span>{lastLocalSave ? `Dernier enregistrement : ${new Date(lastLocalSave).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}` : 'En attente du premier enregistrement'}</span><small>Les modifications sont conservées sur cet appareil.</small></div><span className="profile-save-state"><i/> Actif</span></div>
-          <div className="profile-cloud-note"><Cloud size={15}/><span>Synchronisation entre appareils : non configurée. Tes données restent actuellement sur cet appareil.</span></div>
+          <div className="profile-save-card"><div className="profile-save-icon"><Cloud size={19}/></div><div className="profile-save-copy"><strong>{cloudUser ? 'Sauvegarde cloud automatique' : 'Sauvegarde locale automatique'}</strong><span>{cloudUser ? cloudStatus : (lastLocalSave ? `Dernier enregistrement local : ${new Date(lastLocalSave).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}` : 'En attente du premier enregistrement')}</span><small>{cloudUser ? (cloudSavedAt ? `Dernière sauvegarde cloud : ${new Date(cloudSavedAt).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}` : 'Synchronisation de ton espace…') : 'Connecte-toi pour retrouver tes données sur tous tes appareils.'}</small></div><span className={cloudUser && cloudStatus === 'Synchronisé' ? 'profile-save-state' : 'profile-save-state profile-save-state--pending'}><i/> {cloudUser ? (cloudStatus === 'Synchronisé' ? 'En ligne' : 'Actif') : 'Local'}</span></div>
+          {cloudUser ? <div className="cloud-account-panel"><div className="cloud-account-user"><strong>{cloudUser.email || 'Compte MOVISTICS'}</strong><small>Compte personnel sécurisé</small></div><button className="cloud-auth-button secondary" onClick={handleCloudSignOut}>Se déconnecter</button></div> : <div className="cloud-auth-panel"><div className="cloud-auth-title">Activer ma sauvegarde cloud</div><input type="email" autoComplete="email" value={cloudEmail} onChange={event => setCloudEmail(event.target.value)} placeholder="Adresse e-mail"/><input type="password" autoComplete="current-password" value={cloudPassword} onChange={event => setCloudPassword(event.target.value)} placeholder="Mot de passe (6 caractères minimum)"/><div className="cloud-auth-actions"><button className="cloud-auth-button" disabled={cloudAuthBusy} onClick={() => handleCloudAuth('signin')}>{cloudAuthBusy ? 'Patiente…' : 'Se connecter'}</button><button className="cloud-auth-button secondary" disabled={cloudAuthBusy} onClick={() => handleCloudAuth('signup')}>Créer mon compte</button></div>{cloudAuthMessage && <p className="cloud-auth-message">{cloudAuthMessage}</p>}</div>}
+          <div className="profile-cloud-note"><Cloud size={15}/><span>{cloudUser ? 'Tes modifications sont sauvegardées automatiquement dans ton espace cloud. En cas de coupure, elles restent sur cet appareil et se synchronisent au retour du réseau.' : 'Tes données restent enregistrées localement tant que tu n’es pas connecté. La première connexion transfère ta sauvegarde actuelle vers ton espace cloud.'}</span></div>
           <div className="profile-section-title">MON ACTIVITÉ</div>
           <div className="profile-metrics"><div><strong>{myWorks.length + wishlistWorks.length}</strong><span>Œuvres suivies</span></div><div><strong>{myWorks.filter(work => work.status === 'Terminé').length}</strong><span>Terminées</span></div><div><strong>{myWorks.filter(work => work.status === 'En cours').length}</strong><span>En cours</span></div></div>
           <div className="profile-section-title">APPARENCE & PRÉFÉRENCES</div>
