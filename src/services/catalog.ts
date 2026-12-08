@@ -147,6 +147,7 @@ const MOVIE_GENRE_IDS: Record<string, number> = {
 
 export type GenreMovieBatch = {
   items: CatalogItem[]
+  bufferedItems?: CatalogItem[]
   nextPage: number
   totalPages: number
   totalResults: number
@@ -155,31 +156,35 @@ export type GenreMovieBatch = {
 export async function fetchMoviesBySaga(startPage: number, signal: AbortSignal): Promise<GenreMovieBatch> {
   const key = import.meta.env.VITE_TMDB_API_KEY
   if (!key) throw new Error('Le catalogue mondial est indisponible : la clé TMDB manque dans la configuration.')
-  const page = Math.max(1, Math.min(500, startPage))
-  const params = new URLSearchParams({
-    api_key: key, language: 'fr-FR', sort_by: 'popularity.desc',
-    include_adult: 'false', include_video: 'false', page: String(page),
-  })
-  const response = await fetch('https://api.themoviedb.org/3/discover/movie?' + params, { signal })
-  if (!response.ok) throw new Error('Impossible de charger les films de sagas pour le moment.')
-  const data = await response.json() as { results?: TmdbItem[]; total_pages?: number }
-  const candidates = data.results || []
-  const details = await Promise.all(candidates.map(async movie => {
-    const detailResponse = await fetch(`https://api.themoviedb.org/3/movie/${movie.id}?api_key=${key}&language=fr-FR`, { signal })
-    if (!detailResponse.ok) return null
-    const detail = await detailResponse.json() as TmdbItem & { belongs_to_collection?: { id: number; name: string } | null }
-    return detail.belongs_to_collection ? mapTmdb({ ...movie, media_type: 'movie' }) : null
-  }))
-  const items = details.filter((item): item is CatalogItem => item !== null)
-  const totalPages = Math.min(500, data.total_pages || 1)
-  return { items, nextPage: page + 1, totalPages, totalResults: 0 }
+  let page = Math.max(1, Math.min(500, startPage))
+  let totalPages = 1
+  const items: CatalogItem[] = []
+  while (items.length < 50 && page <= totalPages && page <= 500) {
+    const params = new URLSearchParams({
+      api_key: key, language: 'fr-FR', sort_by: 'popularity.desc',
+      include_adult: 'false', include_video: 'false', page: String(page),
+    })
+    const response = await fetch('https://api.themoviedb.org/3/discover/movie?' + params, { signal })
+    if (!response.ok) throw new Error('Impossible de charger les films de sagas pour le moment.')
+    const data = await response.json() as { results?: TmdbItem[]; total_pages?: number }
+    totalPages = Math.min(500, data.total_pages || 1)
+    const details = await Promise.all((data.results || []).map(async movie => {
+      const detailResponse = await fetch(`https://api.themoviedb.org/3/movie/${movie.id}?api_key=${key}&language=fr-FR`, { signal })
+      if (!detailResponse.ok) return null
+      const detail = await detailResponse.json() as TmdbItem & { belongs_to_collection?: { id: number; name: string } | null }
+      return detail.belongs_to_collection ? mapTmdb({ ...movie, media_type: 'movie' }) : null
+    }))
+    items.push(...details.filter((item): item is CatalogItem => item !== null))
+    page += 1
+  }
+  return { items: items.slice(0, 50), bufferedItems: items.slice(50), nextPage: page, totalPages, totalResults: 0 }
 }
 
 export async function fetchMoviesByGenre(
   genre: string,
   startPage: number,
   signal: AbortSignal,
-  pageCount = 5,
+  pageCount = 3,
 ): Promise<GenreMovieBatch> {
   const key = import.meta.env.VITE_TMDB_API_KEY
   if (!key) throw new Error('Le catalogue mondial est indisponible : la clé TMDB manque dans la configuration.')
@@ -202,11 +207,13 @@ export async function fetchMoviesByGenre(
     if (!response.ok) throw new Error('Impossible de charger ce catalogue pour le moment.')
     return await response.json() as { results?: TmdbItem[]; total_pages?: number; total_results?: number }
   }))
-  const items = responses.flatMap(data => (data.results || []).map(item => mapTmdb({ ...item, media_type: 'movie' })).filter((item): item is CatalogItem => Boolean(item)))
+  const allItems = responses.flatMap(data => (data.results || []).map(item => mapTmdb({ ...item, media_type: 'movie' })).filter((item): item is CatalogItem => Boolean(item)))
+  const items = allItems.slice(0, 50)
+  const bufferedItems = allItems.slice(50)
   const totalPages = Math.min(500, Math.max(1, ...responses.map(data => data.total_pages || 1)))
   const totalResults = Math.max(0, ...responses.map(data => data.total_results || 0))
   const nextPage = Math.min(500, requestedPages[requestedPages.length - 1] + 1, totalPages + 1)
-  return { items, nextPage, totalPages, totalResults }
+  return { items, bufferedItems, nextPage, totalPages, totalResults }
 }
 
 export async function fetchArtwork(title: string, kind: CatalogKind, year: number, signal: AbortSignal, aliases: string[] = [], workId?: number): Promise<{ poster: string; backdrop: string; duration?: string } | null> {
