@@ -36,12 +36,12 @@ const works: Work[] = [
 ]
 
 const tabs = [
-  { id: 'home', label: 'Accueil', icon: Home },
-  { id: 'search', label: 'Explorer', icon: Search },
-  { id: 'upcoming', label: 'À venir', icon: CalendarDays },
   { id: 'library', label: 'Collection', icon: Library },
+  { id: 'search', label: 'Rechercher', icon: Search },
+  { id: 'upcoming', label: 'À venir', icon: CalendarDays },
   { id: 'stats', label: 'Stats', icon: BarChart3 },
   { id: 'rank', label: 'Top', icon: Trophy },
+
 ] as const
 type Tab = typeof tabs[number]['id']
 
@@ -58,7 +58,7 @@ function Poster({ work, onClick, onMarkComplete, compact = false }: { work: Work
     <div className={`poster-card ${compact ? 'poster-card--compact' : ''}`} role="button" tabIndex={0} onClick={onClick} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onClick() } }} aria-label={`Ouvrir ${work.title}`}>
       <div className="poster-image-wrap">
         <SafeImage src={work.poster} fallbackSrc={work.backdrop} alt={`Affiche de ${work.title}`} loading="lazy" />
-        {onMarkComplete && <button type="button" className={work.status === 'Terminé' || work.status === 'Vu' ? 'poster-quick-complete is-complete' : 'poster-quick-complete'} title="Marquer comme terminé" aria-label={'Marquer ' + work.title + ' comme terminé'} onClick={event => { event.stopPropagation(); if (work.status !== 'Terminé' && work.status !== 'Vu') onMarkComplete(work) }}><Check size={12}/></button>}
+        {onMarkComplete && <button type="button" disabled={work.status === 'Terminé' || work.status === 'Vu'} className={work.status === 'Terminé' || work.status === 'Vu' ? 'poster-quick-complete is-complete' : 'poster-quick-complete'} title={work.status === 'Terminé' || work.status === 'Vu' ? 'Déjà marqué comme vu' : 'Marquer comme terminé'} aria-label={'Marquer ' + work.title + ' comme terminé'} aria-pressed={work.status === 'Terminé' || work.status === 'Vu'} onClick={event => { event.stopPropagation(); if (work.status !== 'Terminé' && work.status !== 'Vu') onMarkComplete(work) }}><Check size={12}/></button>}
         <span className="poster-rating"><Star size={11} fill="currentColor" /> {work.rating.toFixed(1)}</span>
         {(work.status === 'Vu' || work.status === 'Terminé') && <span className="poster-seen" title="Terminé"><Check size={11} /></span>}
         {work.status === 'En cours' && <span className="poster-watching" title="En cours"><Play size={9} fill="currentColor" /></span>}
@@ -70,7 +70,7 @@ function Poster({ work, onClick, onMarkComplete, compact = false }: { work: Work
 }
 
 function App() {
-  const [active, setActive] = useState<Tab>('home')
+  const [active, setActive] = useState<Tab>('library')
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<'Tout' | Kind>('Tout')
   const [remoteResults, setRemoteResults] = useState<CatalogItem[]>([])
@@ -86,7 +86,7 @@ function App() {
       if (!saved) return []
       const parsed: unknown = JSON.parse(saved)
       return Array.isArray(parsed)
-        ? (JSON.stringify(parsed) === '[1,2,3,4,8]' ? [] : parsed.filter((id): id is number => Number.isInteger(id)))
+        ? (JSON.stringify(parsed) === '[1,2,3,4,8]' ? [] : [...new Set(parsed.filter((id): id is number => Number.isInteger(id)))])
         : []
     } catch {
       return []
@@ -199,7 +199,7 @@ function App() {
     return [...merged.values()].filter((work) => filter === 'Tout' || work.kind === filter)
   }, [query, filter, remoteResults])
 
-  const allWorks = [...works, ...Object.values(catalogCache)].map(work => ({ ...work, status: watchStatuses[work.id] }))
+  const allWorks = [...new Map([...works, ...Object.values(catalogCache)].map(work => [work.id, work])).values()].map(work => ({ ...work, status: watchStatuses[work.id] }))
   const myWorks = allWorks.filter((work) => collection.includes(work.id))
   const wishlistWorks = allWorks.filter(work => watchlist.includes(work.id))
   const notify = (message: string) => {
@@ -207,9 +207,9 @@ function App() {
     window.setTimeout(() => setToast(''), 2200)
   }
   const setWorkStatus = (work: Work, status: 'Terminé' | 'En cours') => {
-    if (!works.some(item => item.id === work.id)) setCatalogCache(current => ({ ...current, [work.id]: work }))
-    setCollection(current => current.includes(work.id) ? current : [...current, work.id])
-    setWatchStatuses(current => ({ ...current, [work.id]: status }))
+    if (!works.some(item => item.id === work.id)) setCatalogCache(current => current[work.id] ? current : ({ ...current, [work.id]: work }))
+    setCollection(current => current.includes(work.id) ? current : [...new Set([...current, work.id])])
+    setWatchStatuses(current => current[work.id] === status ? current : ({ ...current, [work.id]: status }))
     notify(status === 'Terminé' ? 'Œuvre marquée comme terminée' : 'Suivi démarré')
   }
   const toggleWatchlist = (work: Work) => {
@@ -327,11 +327,10 @@ function App() {
   }
 
   const renderPage = (tab: Tab) => {
-    if (tab === 'home') return <HomePage onOpen={openWork} onExplore={() => changeTab('search')} onLibrary={() => changeTab('library')} onMarkComplete={work => setWorkStatus(work, 'Terminé')} minutes={totalWatchMinutes} count={myWorks.length} average={averageRating} currentWork={myWorks.find(work => work.status === 'En cours')} />
-    if (tab === 'search') return <section className="page-section"><div className="page-heading-row"><div><h1>Explorer<span className="accent">.</span></h1><p className="muted">Trouve ta prochaine histoire.</p></div><button className="soft-icon"><ListFilter size={18}/></button></div><label className="search-field"><Search size={19}/><input type="text" inputMode="search" enterKeyHint="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Film, série, animé, genre..." autoComplete="off" autoCapitalize="none" spellCheck={false} style={{ fontSize: 17, WebkitTextSizeAdjust: "100%" }}/>{query && <button onClick={() => setQuery('')}><X size={16}/></button>}</label><div className="filter-row">{(['Tout', 'Film', 'Série', 'Animé'] as const).map((item) => <button key={item} className={filter === item ? 'filter-chip active' : 'filter-chip'} onClick={() => setFilter(item)}>{item}</button>)}</div><div className="results-caption">{filtered.length} ŒUVRES <span>· Catalogue connecté</span></div>{isSearching && <p className="search-feedback">Recherche dans les catalogues…</p>}{searchError && <p className="search-feedback search-feedback--error">{searchError}</p>}{!isSearching && query.trim().length >= 2 && filtered.length === 0 && !searchError && <p className="search-feedback">Aucun résultat. Essaie un autre titre.</p>}<div className="poster-grid">{filtered.map((work) => <Poster key={work.id} work={work} onClick={() => openWork(work)} onMarkComplete={work => setWorkStatus(work, 'Terminé')} />)}</div>{query.trim().length < 2 && <div className="explore-discovery">
+    if (tab === 'search') return <section className="page-section"><div className="page-heading-row"><div><h1>Explorer<span className="accent">.</span></h1><p className="muted">Trouve ta prochaine histoire.</p></div><button className="soft-icon"><ListFilter size={18}/></button></div><label className="search-field"><Search size={19}/><input type="text" inputMode="search" enterKeyHint="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Film, série, animé, genre..." autoComplete="off" autoCapitalize="none" spellCheck={false} style={{ fontSize: 17, WebkitTextSizeAdjust: "100%" }}/>{query && <button onClick={() => setQuery('')}><X size={16}/></button>}</label><div className="filter-row">{(['Tout', 'Film', 'Série', 'Animé'] as const).map((item) => <button key={item} className={filter === item ? 'filter-chip active' : 'filter-chip'} onClick={() => setFilter(item)}>{item}</button>)}</div><div className="results-caption">{filtered.length} ŒUVRES <span>· Catalogue connecté</span></div>{isSearching && <p className="search-feedback">Recherche dans les catalogues…</p>}{searchError && <p className="search-feedback search-feedback--error">{searchError}</p>}{!isSearching && query.trim().length >= 2 && filtered.length === 0 && !searchError && <p className="search-feedback">Aucun résultat. Essaie un autre titre.</p>}<div className="poster-grid">{filtered.map((work) => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] }} onClick={() => openWork(work)} onMarkComplete={work => setWorkStatus(work, 'Terminé')} />)}</div>{query.trim().length < 2 && <div className="explore-discovery">
       <div className="explore-section-heading"><div><span className="eyebrow">SÉLECTION ÉVOLUTIVE</span><h3>Les incontournables</h3></div><span className="explore-live">Mis à jour chaque jour</span></div>
       {exploreLoading && !exploreSelections.popular.length && <p className="search-feedback">Préparation de ta sélection…</p>}
-      <div className="horizontal-posters">{exploreSelections.popular.map(work => <Poster key={work.id} work={work} compact onClick={() => openWork(work)} onMarkComplete={work => setWorkStatus(work, 'Terminé')}/>)}</div>
+      <div className="horizontal-posters">{exploreSelections.popular.map(work => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] }} compact onClick={() => openWork(work)} onMarkComplete={work => setWorkStatus(work, 'Terminé')}/>)}</div>
       <div className="explore-section-heading"><div><span className="eyebrow">TENDANCES</span><h3>Ce qui fait parler</h3></div></div>
       <div className="horizontal-posters">{exploreSelections.trending.map(work => <Poster key={work.id} work={work} compact onClick={() => openWork(work)} onMarkComplete={work => setWorkStatus(work, 'Terminé')}/>)}</div>
       <div className="explore-section-heading"><div><span className="eyebrow">À NE PAS MANQUER</span><h3>Nouveautés</h3></div></div>
@@ -348,7 +347,7 @@ function App() {
     <div className="app-shell" onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd}>
       <div className="ambient ambient-one" /><div className="ambient ambient-two" />
       <header className="topbar">
-        <button className="brand" onClick={() => changeTab('home')} aria-label="MOVISTICS accueil">
+        <button className="brand" onClick={() => changeTab('library')} aria-label="MOVISTICS collection">
           <SafeImage className="brand-mark-image" src={`${import.meta.env.BASE_URL}movistics-mark.svg`} alt="" />
           <span className="brand-word">MOVISTICS</span>
         </button>
@@ -479,6 +478,9 @@ function RankPage({ kind, setKind, items, candidates, onToggleSelection, onOpen,
   const rankedItems = items.slice(0, 50)
   const ids = rankedItems.map(work => work.id)
   const [managing, setManaging] = useState(false)
+  const [pickerQuery, setPickerQuery] = useState('')
+  const normalizedPickerQuery = pickerQuery.trim().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('fr-FR')
+  const searchableCandidates = candidates.filter(work => !normalizedPickerQuery || work.title.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('fr-FR').includes(normalizedPickerQuery) || (work.aliases || []).some(alias => alias.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('fr-FR').includes(normalizedPickerQuery)))
   const [draggingId, setDraggingId] = useState<number | null>(null)
   const [dropIndex, setDropIndex] = useState<number | null>(null)
   const holdTimer = useRef<number | null>(null)
@@ -496,7 +498,8 @@ function RankPage({ kind, setKind, items, candidates, onToggleSelection, onOpen,
     <div className="rank-feature"><span className="rank-crown"><Trophy size={18}/></span><div><h3>Top 50 {kind === 'Animé' ? 'animés' : kind === 'Série' ? 'séries' : 'films'}</h3><p>Ton classement, composé uniquement de tes favoris.</p></div><span className="top-count"><strong>{rankedItems.length}</strong><b>œuvres</b></span></div>
     <div className="rank-manage-bar"><div><strong>{rankedItems.length} / 50 sélectionnées</strong><small>{candidates.length} dans ta collection</small></div><button className="rank-manage-button" onClick={()=>setManaging(value=>!value)}>{managing ? 'Fermer' : 'Choisir mes œuvres'}</button></div>
     {managing && <div className="rank-picker"><div className="rank-picker-heading"><strong>Ajouter à mon Top 50</strong><span>{rankedItems.length} / 50</span></div>
-      {candidates.length ? candidates.map(work => <button key={work.id} className={ids.includes(work.id) ? 'rank-pick-row selected' : 'rank-pick-row'} onClick={()=>onToggleSelection(kind,work.id)}><SafeImage src={work.poster} alt=""/><span><strong>{work.title}</strong><small>{work.year} · {work.kind}</small></span><i>{ids.includes(work.id) ? '✓' : '+'}</i></button>) : <p className="search-feedback">Ajoute d’abord des œuvres à ta collection pour pouvoir les classer.</p>}
+      <label className="rank-picker-search"><Search size={16}/><input value={pickerQuery} onChange={event => setPickerQuery(event.target.value)} placeholder={`Rechercher dans tes ${kind === 'Animé' ? 'animés' : kind === 'Série' ? 'séries' : 'films'}…`} type="search" autoComplete="off"/><span>{searchableCandidates.length}</span></label>
+      {candidates.length ? searchableCandidates.length ? searchableCandidates.map(work => <button key={work.id} className={ids.includes(work.id) ? 'rank-pick-row selected' : 'rank-pick-row'} onClick={()=>onToggleSelection(kind,work.id)}><SafeImage src={work.poster} alt=""/><span><strong>{work.title}</strong><small>{work.year} · {work.kind}</small></span><i>{ids.includes(work.id) ? '✓' : '+'}</i></button>) : <p className="search-feedback">Aucun titre ne correspond à « {pickerQuery} ».</p> : <p className="search-feedback">Ajoute d’abord des œuvres à ta collection pour pouvoir les classer.</p>}
     </div>}
     {rankedItems.length ? <div className="rank-list">{rankedItems.map((work,index)=><div className={draggingId===work.id?'rank-row rank-row-editable rank-row-dragging':'rank-row rank-row-editable'} data-rank-id={work.id} key={work.id} onPointerDown={event=>handlePointerDown(event,work.id,index)} onPointerMove={handlePointerMove} onPointerUp={handlePointerUp} onPointerCancel={handlePointerCancel} onLostPointerCapture={()=>{ if(draggingId!==null) finishDrag() }}>
       {dropIndex===index && draggingId!==null && draggingId!==work.id && <span className="rank-drop-marker" aria-hidden="true"/>}
