@@ -52,7 +52,8 @@ const TMDB_IMAGE = 'https://image.tmdb.org/t/p'
 const TMDB_GENRES: Record<number, string> = {
   28: 'Action', 12: 'Aventure', 16: 'Animation', 18: 'Drame', 27: 'Horreur',
   35: 'Comédie', 53: 'Thriller', 878: 'Science-fiction', 14: 'Fantastique',
-  80: 'Policier', 10749: 'Romance', 99: 'Documentaire',
+  80: 'Policier', 10749: 'Romance', 99: 'Documentaire', 10751: 'Familial',
+  36: 'Histoire', 10752: 'Guerre', 10402: 'Musique', 37: 'Western', 10770: 'Téléfilm',
 }
 
 function mapTmdb(item: TmdbItem): CatalogItem | null {
@@ -140,7 +141,8 @@ export async function searchCatalog(query: string, kind: 'Tout' | CatalogKind, s
 const MOVIE_GENRE_IDS: Record<string, number> = {
   Action: 28, Aventure: 12, Animation: 16, Drame: 18, Horreur: 27,
   Comédie: 35, Thriller: 53, 'Science-fiction': 878, Fantastique: 14,
-  Policier: 80, Romance: 10749, Documentaire: 99,
+  Policier: 80, Romance: 10749, Documentaire: 99, Familial: 10751,
+  Histoire: 36, Guerre: 10752, Musique: 10402, Western: 37,
 }
 
 export type GenreMovieBatch = {
@@ -159,7 +161,7 @@ export async function fetchMoviesByGenre(
   const key = import.meta.env.VITE_TMDB_API_KEY
   if (!key) throw new Error('Le catalogue mondial est indisponible : la clé TMDB manque dans la configuration.')
   const genreId = MOVIE_GENRE_IDS[genre]
-  if (!genreId) throw new Error('Ce filtre ne correspond pas à un genre de films TMDB.')
+  if (!genreId && genre !== 'Disney') throw new Error('Ce filtre ne correspond pas à un genre de films TMDB.')
   const firstPage = Math.max(1, startPage)
   const requestedPages = Array.from({ length: pageCount }, (_, index) => firstPage + index).filter(page => page <= 500)
   if (!requestedPages.length) return { items: [], nextPage: 501, totalPages: 500, totalResults: 0 }
@@ -170,7 +172,7 @@ export async function fetchMoviesByGenre(
       sort_by: 'popularity.desc',
       include_adult: 'false',
       include_video: 'false',
-      with_genres: String(genreId),
+      ...(genreId ? { with_genres: String(genreId) } : { with_companies: '2|3|6125|3475' }),
       page: String(page),
     })
     const response = await fetch('https://api.themoviedb.org/3/discover/movie?' + params, { signal })
