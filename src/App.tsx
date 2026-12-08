@@ -202,6 +202,34 @@ function App() {
 
   const allWorks = [...new Map([...works, ...Object.values(catalogCache)].map(work => [work.id, work])).values()].map(work => ({ ...work, status: watchStatuses[work.id] }))
   const myWorks = allWorks.filter((work) => collection.includes(work.id))
+  useEffect(() => {
+    const targets = collection.map(id => allWorks.find(work => work.id === id)).filter((work): work is Work => Boolean(work && (!work.poster || !work.backdrop) && !artworkVerified.current.has(work.id)))
+    if (!targets.length) return
+    const controller = new AbortController()
+    void (async () => {
+      for (let index = 0; index < targets.length; index += 4) {
+        const batch = targets.slice(index, index + 4)
+        await Promise.all(batch.map(async work => {
+          try {
+            const artwork = await fetchArtwork(work.title, work.kind, work.year, controller.signal, work.aliases, work.id)
+            if (controller.signal.aborted) return
+            if (artwork) setCatalogCache(current => ({
+              ...current,
+              [work.id]: {
+                ...(current[work.id] || work),
+                ...artwork,
+                poster: artwork.poster || current[work.id]?.poster || work.poster,
+                backdrop: artwork.backdrop || artwork.poster || current[work.id]?.backdrop || work.backdrop,
+              },
+            }))
+          } catch { /* a failed provider request can be retried when the work is opened */ }
+          finally { if (!controller.signal.aborted) artworkVerified.current.add(work.id) }
+        }))
+      }
+    })()
+    return () => controller.abort()
+  }, [collection])
+
   const wishlistWorks = allWorks.filter(work => watchlist.includes(work.id))
   const notify = (message: string) => {
     setToast(message)
