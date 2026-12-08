@@ -107,6 +107,7 @@ function App() {
   const [genreResults, setGenreResults] = useState<CatalogItem[]>([])
   const [genreBufferedResults, setGenreBufferedResults] = useState<CatalogItem[]>([])
   const [genreNextPage, setGenreNextPage] = useState(1)
+  const [genreTotalPages, setGenreTotalPages] = useState(500)
   const [genreTotalResults, setGenreTotalResults] = useState(0)
   const [genreHasMore, setGenreHasMore] = useState(false)
   const [genreLoading, setGenreLoading] = useState(false)
@@ -207,6 +208,7 @@ function App() {
       setGenreResults([])
       setGenreBufferedResults([])
       setGenreNextPage(1)
+      setGenreTotalPages(500)
       setGenreTotalResults(0)
       setGenreHasMore(false)
       setGenreError('')
@@ -217,6 +219,7 @@ function App() {
     setGenreResults([])
     setGenreBufferedResults([])
     setGenreNextPage(1)
+    setGenreTotalPages(500)
     setGenreTotalResults(0)
     setGenreHasMore(false)
     setGenreError('')
@@ -227,6 +230,7 @@ function App() {
       setGenreResults(batch.items)
       setGenreBufferedResults(batch.bufferedItems || [])
       setGenreNextPage(batch.nextPage)
+      setGenreTotalPages(batch.totalPages)
       setGenreTotalResults(batch.totalResults)
       setGenreHasMore((batch.bufferedItems?.length || 0) > 0 || (batch.nextPage <= batch.totalPages && batch.nextPage <= 500))
       setCatalogCache(current => ({ ...current, ...Object.fromEntries(batch.items.map(item => [item.id, item])) }))
@@ -245,23 +249,24 @@ function App() {
     try {
       let buffered = [...genreBufferedResults]
       let nextPage = genreNextPage
-      let totalPages = 500
+      let totalPages = genreTotalPages
       let totalResults = genreTotalResults
       let fetchedItems: CatalogItem[] = []
       if (buffered.length < 50 && nextPage <= totalPages && nextPage <= 500) {
         const controller = new AbortController()
         const batch = await (discoveryFilter === 'Saga' ? fetchMoviesBySaga(nextPage, controller.signal) : fetchMoviesByGenre(discoveryFilter, nextPage, controller.signal, 3))
-        fetchedItems = batch.items
-        buffered.push(...(batch.bufferedItems || []))
+        fetchedItems = [...batch.items, ...(batch.bufferedItems || [])]
         nextPage = batch.nextPage
         totalPages = batch.totalPages
         totalResults = batch.totalResults
       }
-      const additions = [...buffered, ...fetchedItems].slice(0, 50)
-      const remaining = [...buffered, ...fetchedItems].slice(50)
+      const orderedItems = [...buffered, ...fetchedItems]
+      const additions = orderedItems.slice(0, 50)
+      const remaining = orderedItems.slice(50)
       setGenreResults(current => [...new Map([...current, ...additions].map(item => [item.id, item])).values()])
       setGenreBufferedResults(remaining)
       setGenreNextPage(nextPage)
+      setGenreTotalPages(totalPages)
       setGenreTotalResults(totalResults)
       setGenreHasMore(remaining.length > 0 || (nextPage <= totalPages && nextPage <= 500))
       setCatalogCache(current => ({ ...current, ...Object.fromEntries(additions.map(item => [item.id, item])) }))
