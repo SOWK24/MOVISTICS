@@ -47,7 +47,6 @@ type Tab = typeof tabs[number]['id']
 type DiscoveryFilter = 'Tout' | 'Action' | 'Aventure' | 'Horreur' | 'Animation' | 'Science-fiction' | 'Comédie' | 'Drame' | 'Thriller' | 'Fantastique' | 'Policier' | 'Romance' | 'Documentaire' | 'Familial' | 'Histoire' | 'Guerre' | 'Musique' | 'Western' | 'Disney'
 
 const discoveryFilters: DiscoveryFilter[] = ['Tout', 'Action', 'Aventure', 'Horreur', 'Animation', 'Science-fiction', 'Comédie', 'Drame', 'Thriller', 'Fantastique', 'Policier', 'Romance', 'Documentaire', 'Familial', 'Histoire', 'Guerre', 'Musique', 'Western', 'Disney']
-const sagaKeywords = ['harry potter', 'star wars', 'marvel', 'avengers', 'dc comics', 'batman', 'superman', 'seigneur des anneaux', 'lord of the rings', 'hobbit', 'fast & furious', 'fast and furious', 'jurassic', 'avatar', 'hunger games', 'twilight', 'mission impossible', 'james bond', '007', 'spider-man', 'spider man', 'x-men', 'toy story', 'shrek', 'pirates des caraïbes', 'pirates of the caribbean', 'matrix', 'rocky', 'creed', 'transformers', 'scream', 'insidious', 'conjuring', 'john wick', 'deadpool', 'planet of the apes', 'la planète des singes']
 const disneyKeywords = ['disney', 'pixar', 'walt disney', 'frozen', 'la reine des neiges', 'vaiana', 'moana', 'encanto', 'zootopie', 'zootopia', 'le roi lion', 'lion king', 'toy story', 'finding nemo', 'le monde de nemo', 'ratatouille', 'vice-versa', 'inside out', 'coco', 'mulan', 'aladdin', 'aladin', 'raiponce', 'tangled', 'hercules', 'hercule', 'bambi', 'dumbo', 'lilo & stitch', 'lilo and stitch', 'monstres & cie', 'monsters inc', 'cars', 'les indestructibles', 'incredibles']
 
 function matchesDiscoveryFilter(work: Pick<CatalogItem, 'title' | 'genre' | 'synopsis' | 'rating' | 'year'>, selected: DiscoveryFilter) {
@@ -102,7 +101,7 @@ function Poster({ work, onClick, onSetStatus, onRepairArtwork, compact = false }
 function App() {
   const [active, setActive] = useState<Tab>('library')
   const [query, setQuery] = useState('')
-  const [filter, setFilter] = useState<'Tout' | Kind>('Tout')
+  const filter: 'Tout' | Kind = 'Tout'
   const [discoveryFilter, setDiscoveryFilter] = useState<DiscoveryFilter>('Tout')
   const [filtersOpen, setFiltersOpen] = useState(false)
   const [genreResults, setGenreResults] = useState<CatalogItem[]>([])
