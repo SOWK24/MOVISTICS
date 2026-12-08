@@ -206,7 +206,7 @@ function App() {
         setCloudSavedAt(Date.now()); setCloudStatus('Sauvegarde cloud activée')
       }
       restoredCloudUser.current = cloudUser.id; setCloudReady(true); setCloudAuthMessage('')
-    }).catch(error => { if (!cancelled) { setCloudStatus('Cloud indisponible'); setCloudAuthMessage(error instanceof Error ? error.message : 'Erreur de connexion') } })
+    }, (error: unknown) => { if (!cancelled) { setCloudStatus('Cloud indisponible'); setCloudAuthMessage(error instanceof Error ? error.message : 'Erreur de connexion') } })
     return () => { cancelled = true }
   }, [cloudUser?.id])
 
