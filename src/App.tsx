@@ -61,8 +61,8 @@ function Poster({ work, onClick, onMarkComplete, onRepairArtwork, compact = fals
         <SafeImage src={work.poster} alt={`Affiche de ${work.title}`} loading="lazy" onRepair={() => onRepairArtwork?.(work)} />
         {onMarkComplete && <button type="button" disabled={work.status === 'Terminé' || work.status === 'Vu'} className={work.status === 'Terminé' || work.status === 'Vu' ? 'poster-quick-complete is-complete' : 'poster-quick-complete'} title={work.status === 'Terminé' || work.status === 'Vu' ? 'Déjà marqué comme vu' : 'Marquer comme terminé'} aria-label={'Marquer ' + work.title + ' comme terminé'} aria-pressed={work.status === 'Terminé' || work.status === 'Vu'} onClick={event => { event.stopPropagation(); if (work.status !== 'Terminé' && work.status !== 'Vu') onMarkComplete(work) }}><Check size={12}/></button>}
         <span className="poster-rating"><Star size={11} fill="currentColor" /> {work.rating.toFixed(1)}</span>
-        {(work.status === 'Vu' || work.status === 'Terminé') && <span className="poster-seen" title="Terminé"><Check size={11} /></span>}
-        {work.status === 'En cours' && <span className="poster-watching" title="En cours"><Play size={9} fill="currentColor" /></span>}
+        {(work.status === 'Vu' || work.status === 'Terminé') && <span className="poster-seen poster-status" title="Terminé" aria-label="Terminé"><Check size={12} strokeWidth={3} /></span>}
+        {work.status === 'En cours' && <span className="poster-watching poster-status" title="En cours" aria-label="En cours"><Play size={10} fill="currentColor" /></span>}
       </div>
       <span className="poster-title">{work.title}</span>
       <span className="poster-meta">{work.year} <i /> {work.kind}</span>
