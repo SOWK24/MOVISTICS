@@ -54,18 +54,30 @@ function SafeImage({ src, fallbackSrc, alt = '', onRepair, ...props }: ImgHTMLAt
   return <img {...props} key={currentSrc} decoding={props.decoding || 'async'} src={currentSrc} alt={alt} onError={() => setAttempt(value => { if (value === 0) { if (!repairCalled.current) { repairCalled.current = true; onRepair?.() } return 1 } if (value === 1) return 2; return 2 })} />
 }
 
-function Poster({ work, onClick, onCycleStatus, onRepairArtwork, compact = false }: { work: Work; onClick: () => void; onCycleStatus?: (work: Work) => void; onRepairArtwork?: (work: Work) => void; compact?: boolean }) {
+function Poster({ work, onClick, onSetStatus, onRepairArtwork, compact = false }: { work: Work; onClick: () => void; onSetStatus?: (work: Work, status: 'Terminé' | 'En cours' | 'À voir' | null) => void; onRepairArtwork?: (work: Work) => void; compact?: boolean }) {
+  const [statusMenuOpen, setStatusMenuOpen] = useState(false)
   const completed = work.status === 'Terminé' || work.status === 'Vu'
   const watching = work.status === 'En cours'
   const discover = work.status === 'À voir'
   const statusLabel = completed ? 'Terminé' : watching ? 'En cours' : discover ? 'À découvrir' : 'Sans statut'
+  const hasStatus = completed || watching || discover
+  const chooseStatus = (event: React.MouseEvent<HTMLButtonElement>, status: 'Terminé' | 'En cours' | 'À voir') => {
+    event.stopPropagation()
+    setStatusMenuOpen(false)
+    onSetStatus?.(work, status)
+  }
   return (
     <div className={`poster-card ${compact ? 'poster-card--compact' : ''}`} role="button" tabIndex={0} onClick={onClick} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onClick() } }} aria-label={`Ouvrir ${work.title}`}>
       <div className="poster-image-wrap">
         <SafeImage src={work.poster} alt={`Affiche de ${work.title}`} loading="lazy" onRepair={() => onRepairArtwork?.(work)} />
-        {onCycleStatus && <button type="button" className={`poster-status-control ${completed ? 'is-completed' : watching ? 'is-watching' : discover ? 'is-discover' : 'is-neutral'}`} title={`Statut : ${statusLabel}. Toucher pour changer.`} aria-label={`Changer le statut de ${work.title} : ${statusLabel}`} aria-pressed={Boolean(work.status)} onClick={event => { event.stopPropagation(); onCycleStatus(work) }}>
+        {onSetStatus && <button type="button" className={`poster-status-control ${completed ? 'is-completed' : watching ? 'is-watching' : discover ? 'is-discover' : 'is-neutral'}`} title={hasStatus ? `Statut : ${statusLabel}. Toucher pour retirer.` : 'Choisir un statut'} aria-label={hasStatus ? `Retirer le statut ${statusLabel} de ${work.title}` : `Choisir le statut de ${work.title}`} aria-pressed={hasStatus} onClick={event => { event.stopPropagation(); if (hasStatus) onSetStatus(work, null); else setStatusMenuOpen(value => !value) }}>
           {completed ? <Check size={12} strokeWidth={3}/> : watching ? <Play size={10} fill="currentColor"/> : discover ? <BookmarkPlus size={11}/> : <Plus size={12}/>}
         </button>}
+        {statusMenuOpen && <div className="poster-status-menu" onClick={event => event.stopPropagation()}>
+          <button type="button" className="status-choice watching" onClick={event => chooseStatus(event, 'En cours')}><Play size={11} fill="currentColor"/> En cours</button>
+          <button type="button" className="status-choice completed" onClick={event => chooseStatus(event, 'Terminé')}><Check size={11}/> Terminé</button>
+          <button type="button" className="status-choice discover" onClick={event => chooseStatus(event, 'À voir')}><BookmarkPlus size={11}/> À découvrir</button>
+        </div>}
         <span className="poster-rating"><Star size={11} fill="currentColor" /> {work.rating.toFixed(1)}</span>
       </div>
       <span className="poster-title">{work.title}</span>
@@ -245,25 +257,24 @@ function App() {
     setWatchStatuses(current => current[work.id] === status ? current : ({ ...current, [work.id]: status }))
     notify(status === 'Terminé' ? 'Œuvre marquée comme terminée' : 'Suivi démarré')
   }
-  const cycleWorkStatus = (work: Work) => {
-    const current = work.status === 'Vu' ? 'Terminé' : work.status
-    const next = current === undefined ? 'En cours' : current === 'En cours' ? 'Terminé' : current === 'Terminé' ? 'À voir' : undefined
-    setCatalogCache(currentCache => ({ ...currentCache, [work.id]: { ...(currentCache[work.id] || {} as CatalogItem), ...work } }))
-    if (next === 'À voir') {
-      setWatchStatuses(currentStatuses => { const updated = { ...currentStatuses }; delete updated[work.id]; return updated })
-      setWatchlist(currentList => currentList.includes(work.id) ? currentList : [...currentList, work.id])
-      notify('Ajouté à À découvrir')
-    } else {
-      setWatchlist(currentList => currentList.filter(id => id !== work.id))
-      if (next === 'En cours' || next === 'Terminé') {
-        setCollection(currentList => currentList.includes(work.id) ? currentList : [...currentList, work.id])
-        setWatchStatuses(currentStatuses => ({ ...currentStatuses, [work.id]: next }))
-        notify(next === 'Terminé' ? 'Œuvre marquée comme terminée' : 'Suivi démarré')
-      } else {
-        setWatchStatuses(currentStatuses => { const updated = { ...currentStatuses }; delete updated[work.id]; return updated })
-        notify('Statut réinitialisé')
-      }
+  const setPosterStatus = (work: Work, status: 'Terminé' | 'En cours' | 'À voir' | null) => {
+    setCatalogCache(current => ({ ...current, [work.id]: { ...(current[work.id] || {} as CatalogItem), ...work } }))
+    if (status === null) {
+      setWatchStatuses(current => { const updated = { ...current }; delete updated[work.id]; return updated })
+      setWatchlist(current => current.filter(id => id !== work.id))
+      notify('Statut réinitialisé')
+      return
     }
+    if (status === 'À voir') {
+      setWatchStatuses(current => { const updated = { ...current }; delete updated[work.id]; return updated })
+      setWatchlist(current => current.includes(work.id) ? current : [...current, work.id])
+      notify('Ajouté à À découvrir')
+      return
+    }
+    setWatchlist(current => current.filter(id => id !== work.id))
+    setCollection(current => current.includes(work.id) ? current : [...current, work.id])
+    setWatchStatuses(current => ({ ...current, [work.id]: status }))
+    notify(status === 'Terminé' ? 'Œuvre marquée comme terminée' : 'Suivi démarré')
   }
   const toggleWatchlist = (work: Work) => {
     if (!works.some(item => item.id === work.id)) setCatalogCache(current => ({ ...current, [work.id]: work }))
@@ -399,18 +410,18 @@ function App() {
   }
 
   const renderPage = (tab: Tab) => {
-    if (tab === 'search') return <section className="page-section"><div className="page-heading-row"><div><h1>Explorer<span className="accent">.</span></h1><p className="muted">Trouve ta prochaine histoire.</p></div><button className="soft-icon"><ListFilter size={18}/></button></div><label className="search-field"><Search size={19}/><input type="text" inputMode="search" enterKeyHint="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Film, série, animé, genre..." autoComplete="off" autoCapitalize="none" spellCheck={false} style={{ fontSize: 17, WebkitTextSizeAdjust: "100%" }}/>{query && <button onClick={() => setQuery('')}><X size={16}/></button>}</label><div className="filter-row">{(['Tout', 'Film', 'Série', 'Animé'] as const).map((item) => <button key={item} className={filter === item ? 'filter-chip active' : 'filter-chip'} onClick={() => setFilter(item)}>{item}</button>)}</div>{isSearching && <p className="search-feedback">Recherche dans les catalogues…</p>}{searchError && <p className="search-feedback search-feedback--error">{searchError}</p>}{!isSearching && query.trim().length >= 2 && filtered.length === 0 && !searchError && <p className="search-feedback">Aucun résultat. Essaie un autre titre.</p>}<div className="poster-grid">{filtered.map((work) => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] || (watchlist.includes(work.id) ? 'À voir' : undefined) }} onClick={() => openWork(work)} onCycleStatus={cycleWorkStatus} onRepairArtwork={repairSelectedArtwork} />)}</div>{query.trim().length < 2 && <div className="explore-discovery">
+    if (tab === 'search') return <section className="page-section"><div className="page-heading-row"><div><h1>Explorer<span className="accent">.</span></h1><p className="muted">Trouve ta prochaine histoire.</p></div><button className="soft-icon"><ListFilter size={18}/></button></div><label className="search-field"><Search size={19}/><input type="text" inputMode="search" enterKeyHint="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Film, série, animé, genre..." autoComplete="off" autoCapitalize="none" spellCheck={false} style={{ fontSize: 17, WebkitTextSizeAdjust: "100%" }}/>{query && <button onClick={() => setQuery('')}><X size={16}/></button>}</label><div className="filter-row">{(['Tout', 'Film', 'Série', 'Animé'] as const).map((item) => <button key={item} className={filter === item ? 'filter-chip active' : 'filter-chip'} onClick={() => setFilter(item)}>{item}</button>)}</div>{isSearching && <p className="search-feedback">Recherche dans les catalogues…</p>}{searchError && <p className="search-feedback search-feedback--error">{searchError}</p>}{!isSearching && query.trim().length >= 2 && filtered.length === 0 && !searchError && <p className="search-feedback">Aucun résultat. Essaie un autre titre.</p>}<div className="poster-grid">{filtered.map((work) => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] || (watchlist.includes(work.id) ? 'À voir' : undefined) }} onClick={() => openWork(work)} onSetStatus={setPosterStatus} onRepairArtwork={repairSelectedArtwork} />)}</div>{query.trim().length < 2 && <div className="explore-discovery">
       <div className="explore-section-heading"><div><span className="eyebrow">SÉLECTION ÉVOLUTIVE</span><h3>Les incontournables</h3></div><span className="explore-live">Mis à jour chaque jour</span></div>
       {exploreLoading && !exploreSelections.popular.length && <p className="search-feedback">Préparation de ta sélection…</p>}
-      <div className="horizontal-posters">{exploreSelections.popular.map(work => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] }} compact onClick={() => openWork(work)} onCycleStatus={work => setWorkStatus(work, 'Terminé')} onRepairArtwork={repairSelectedArtwork}/>)}</div>
+      <div className="horizontal-posters">{exploreSelections.popular.map(work => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] }} compact onClick={() => openWork(work)} onSetStatus={setPosterStatus} onRepairArtwork={repairSelectedArtwork}/>)}</div>
       <div className="explore-section-heading"><div><span className="eyebrow">TENDANCES</span><h3>Ce qui fait parler</h3></div></div>
-      <div className="horizontal-posters">{exploreSelections.trending.map(work => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] }} compact onClick={() => openWork(work)} onCycleStatus={work => setWorkStatus(work, 'Terminé')} onRepairArtwork={repairSelectedArtwork}/>)}</div>
+      <div className="horizontal-posters">{exploreSelections.trending.map(work => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] }} compact onClick={() => openWork(work)} onSetStatus={setPosterStatus} onRepairArtwork={repairSelectedArtwork}/>)}</div>
       <div className="explore-section-heading"><div><span className="eyebrow">À NE PAS MANQUER</span><h3>Nouveautés</h3></div></div>
-      <div className="horizontal-posters">{exploreSelections.fresh.map(work => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] }} compact onClick={() => openWork(work)} onCycleStatus={work => setWorkStatus(work, 'Terminé')} onRepairArtwork={repairSelectedArtwork}/>)}</div>
+      <div className="horizontal-posters">{exploreSelections.fresh.map(work => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] }} compact onClick={() => openWork(work)} onSetStatus={setPosterStatus} onRepairArtwork={repairSelectedArtwork}/>)}</div>
       {!exploreLoading && !exploreSelections.popular.length && <p className="search-feedback">Les suggestions seront disponibles dès que les catalogues répondent.</p>}
     </div>}</section>
     if (tab === 'upcoming') return <UpcomingPage onOpen={openWork} />
-    if (tab === 'library') return <LibraryPage items={myWorks} wishlist={wishlistWorks} onOpen={openWork} onExplore={() => changeTab('search')} onCycleStatus={work => setWorkStatus(work, 'Terminé')} onRepairArtwork={repairSelectedArtwork} />
+    if (tab === 'library') return <LibraryPage items={myWorks} wishlist={wishlistWorks} onOpen={openWork} onExplore={() => changeTab('search')} onSetStatus={setPosterStatus} onRepairArtwork={repairSelectedArtwork} />
     if (tab === 'stats') return <StatsPage movies={collectedMovies.length} series={collectedSeries.length} episodes={watchedEpisodeCount} average={averageRating} minutes={totalWatchMinutes} />
     return <RankPage kind={rankFilter} setKind={setRankFilter} items={rankedCollection} candidates={rankCandidates} onToggleSelection={toggleRankSelection} onOpen={openWork} onSetPosition={setRankPosition} onRepairArtwork={repairSelectedArtwork} />
   }
@@ -557,7 +568,7 @@ function UpcomingPage({ onOpen }: { onOpen: (work: Work) => void }) {
   )
 }
 
-function LibraryPage({ items, wishlist, onOpen, onExplore, onCycleStatus, onRepairArtwork }: { items: Work[]; wishlist: Work[]; onOpen: (work: Work) => void; onExplore: () => void; onCycleStatus: (work: Work) => void; onRepairArtwork: (work: Work) => void }) {
+function LibraryPage({ items, wishlist, onOpen, onExplore, onSetStatus, onRepairArtwork }: { items: Work[]; wishlist: Work[]; onOpen: (work: Work) => void; onExplore: () => void; onSetStatus: (work: Work, status: 'Terminé' | 'En cours' | 'À voir' | null) => void; onRepairArtwork: (work: Work) => void }) {
   const [view, setView] = useState<'collection' | 'wishlist'>('collection')
   const [kind, setKind] = useState<'Tout' | Kind>('Tout')
   const [statusFilter, setStatusFilter] = useState<'Tout' | 'Terminé' | 'En cours'>('Tout')
@@ -571,7 +582,7 @@ function LibraryPage({ items, wishlist, onOpen, onExplore, onCycleStatus, onRepa
     {view === 'collection' && <div className="library-status-summary"><div className="library-status-pill completed"><CheckCircle2 size={16}/><strong>{completed}</strong><span>Terminés</span></div><div className="library-status-pill watching"><ClockIcon size={16}/><strong>{watching}</strong><span>En cours</span></div></div>}
     <div className="filter-row">{(['Tout','Film','Série','Animé'] as const).map(item => <button key={item} className={kind === item ? 'filter-chip active' : 'filter-chip'} onClick={() => setKind(item)}>{item}</button>)}</div>
     {view === 'collection' && <div className="library-status-filters">{(['Tout','Terminé','En cours'] as const).map(item => <button key={item} className={statusFilter === item ? 'status-filter active' : 'status-filter'} onClick={() => setStatusFilter(item)}>{item}</button>)}</div>}
-    {shown.length ? <div className="poster-grid">{shown.map(work => <Poster key={work.id} work={work} onClick={() => onOpen(work)} onCycleStatus={onCycleStatus} onRepairArtwork={onRepairArtwork}/>)}</div> : <div className="empty-state">{view === 'wishlist' ? <BookmarkPlus size={30}/> : <Library size={30}/>}<strong>{view === 'wishlist' ? 'Ta liste est encore vide' : 'Aucune œuvre dans cette sélection'}</strong><p>{view === 'wishlist' ? 'Ajoute les films et séries que tu souhaites découvrir.' : 'Ajoute tes premières œuvres depuis l’exploration.'}</p><button className="primary-button" onClick={onExplore}>Explorer le catalogue</button></div>}
+    {shown.length ? <div className="poster-grid">{shown.map(work => <Poster key={work.id} work={work} onClick={() => onOpen(work)} onSetStatus={onSetStatus} onRepairArtwork={onRepairArtwork}/>)}</div> : <div className="empty-state">{view === 'wishlist' ? <BookmarkPlus size={30}/> : <Library size={30}/>}<strong>{view === 'wishlist' ? 'Ta liste est encore vide' : 'Aucune œuvre dans cette sélection'}</strong><p>{view === 'wishlist' ? 'Ajoute les films et séries que tu souhaites découvrir.' : 'Ajoute tes premières œuvres depuis l’exploration.'}</p><button className="primary-button" onClick={onExplore}>Explorer le catalogue</button></div>}
   </section>
 }
 
