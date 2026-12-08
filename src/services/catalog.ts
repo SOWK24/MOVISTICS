@@ -30,6 +30,7 @@ type TmdbItem = {
   vote_average?: number
   runtime?: number
   episode_run_time?: number[]
+  images?: { posters?: Array<{ file_path?: string; iso_639_1?: string | null }>; backdrops?: Array<{ file_path?: string; iso_639_1?: string | null }> }
 }
 
 type AniListItem = {
