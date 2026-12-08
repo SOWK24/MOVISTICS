@@ -195,10 +195,10 @@ function App() {
     const matchesText = (value: string) => value.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('fr-FR').includes(normalizedQuery)
     const localMatches = works.filter((work) => normalizedQuery.length === 0 || matchesText(work.title) || (work.aliases || []).some(matchesText) || matchesText(work.genre))
     const merged = new Map<number, CatalogItem | Work>()
-    localMatches.forEach((work) => merged.set(work.id, work))
-    remoteResults.forEach((work) => merged.set(work.id, work))
+    localMatches.forEach((work) => merged.set(work.id, catalogCache[work.id] ? { ...work, ...catalogCache[work.id] } : work))
+    remoteResults.forEach((work) => merged.set(work.id, catalogCache[work.id] ? { ...work, ...catalogCache[work.id] } : work))
     return [...merged.values()].filter((work) => filter === 'Tout' || work.kind === filter)
-  }, [query, filter, remoteResults])
+  }, [query, filter, remoteResults, catalogCache])
 
   const allWorks = [...new Map([...works, ...Object.values(catalogCache)].map(work => [work.id, work])).values()].map(work => ({ ...work, status: watchStatuses[work.id] }))
   const myWorks = allWorks.filter((work) => collection.includes(work.id))
@@ -337,8 +337,15 @@ function App() {
     if (artworkVerified.current.has(work.id)) return
     fetchArtwork(work.title, work.kind, work.year, controller.signal, work.aliases, work.id).then(artwork => {
       if (!artwork || controller.signal.aborted) return
-      setSelected(current => current?.id === work.id ? { ...current, poster: artwork.poster, backdrop: artwork.backdrop || artwork.poster, duration: artwork.duration || current.duration } : current)
-      setCatalogCache(current => ({ ...current, [work.id]: { ...(current[work.id] || work), ...artwork, poster: artwork.poster, backdrop: artwork.backdrop || artwork.poster } }))
+      const repaired = { poster: artwork.poster || work.poster || '', backdrop: artwork.backdrop || work.backdrop || '', duration: artwork.duration || work.duration }
+      setSelected(current => current?.id === work.id ? { ...current, ...repaired } : current)
+      setCatalogCache(current => ({ ...current, [work.id]: { ...(current[work.id] || work), ...work, ...repaired } }))
+      setRemoteResults(current => current.map(item => item.id === work.id ? { ...item, ...repaired } : item))
+      setExploreSelections(current => ({
+        popular: current.popular.map(item => item.id === work.id ? { ...item, ...repaired } : item),
+        trending: current.trending.map(item => item.id === work.id ? { ...item, ...repaired } : item),
+        fresh: current.fresh.map(item => item.id === work.id ? { ...item, ...repaired } : item),
+      }))
       artworkVerified.current.add(work.id)
     }).catch(() => undefined)
   }
@@ -346,13 +353,24 @@ function App() {
   const repairSelectedArtwork = (work: Work) => {
     if (artworkRepairing.current === work.id) return
     artworkRepairing.current = work.id
-    artworkController.current?.abort()
     const controller = new AbortController()
-    artworkController.current = controller
     fetchArtwork(work.title, work.kind, work.year, controller.signal, work.aliases, work.id).then(artwork => {
-      if (!artwork || controller.signal.aborted) return
-      setSelected(current => current?.id === work.id ? { ...current, poster: artwork.poster, backdrop: artwork.backdrop || artwork.poster } : current)
-      setCatalogCache(current => ({ ...current, [work.id]: { ...(current[work.id] || work), ...artwork, poster: artwork.poster, backdrop: artwork.backdrop || artwork.poster } }))
+      if (!artwork || controller.signal.aborted || (!artwork.poster && !artwork.backdrop)) return
+      const repaired = {
+        ...work,
+        poster: artwork.poster || work.poster || '',
+        backdrop: artwork.backdrop || work.backdrop || '',
+        duration: artwork.duration || work.duration,
+      }
+      setSelected(current => current?.id === work.id ? { ...current, ...repaired } : current)
+      setCatalogCache(current => ({ ...current, [work.id]: { ...(current[work.id] || work), ...repaired } }))
+      setRemoteResults(current => current.map(item => item.id === work.id ? { ...item, ...repaired } : item))
+      setExploreSelections(current => ({
+        popular: current.popular.map(item => item.id === work.id ? { ...item, ...repaired } : item),
+        trending: current.trending.map(item => item.id === work.id ? { ...item, ...repaired } : item),
+        fresh: current.fresh.map(item => item.id === work.id ? { ...item, ...repaired } : item),
+      }))
+      artworkVerified.current.add(work.id)
     }).catch(() => undefined).finally(() => { if (artworkRepairing.current === work.id) artworkRepairing.current = null })
   }
 
