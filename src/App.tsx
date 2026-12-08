@@ -44,6 +44,21 @@ const tabs = [
 
 ] as const
 type Tab = typeof tabs[number]['id']
+type DiscoveryFilter = 'Tout' | 'Action' | 'Aventure' | 'Horreur' | 'Animation' | 'Science-fiction' | 'Comédie' | 'Drame' | 'Thriller' | 'Fantastique' | 'Policier' | 'Disney' | 'Saga' | 'Populaires'
+
+const discoveryFilters: DiscoveryFilter[] = ['Tout', 'Action', 'Aventure', 'Horreur', 'Animation', 'Science-fiction', 'Comédie', 'Drame', 'Thriller', 'Fantastique', 'Policier', 'Disney', 'Saga', 'Populaires']
+const sagaKeywords = ['harry potter', 'star wars', 'marvel', 'avengers', 'dc comics', 'batman', 'superman', 'seigneur des anneaux', 'lord of the rings', 'hobbit', 'fast & furious', 'fast and furious', 'jurassic', 'avatar', 'hunger games', 'twilight', 'mission impossible', 'james bond', '007', 'spider-man', 'spider man', 'x-men', 'toy story', 'shrek', 'pirates des caraïbes', 'pirates of the caribbean', 'matrix', 'rocky', 'creed', 'transformers', 'scream', 'insidious', 'conjuring', 'john wick', 'deadpool', 'planet of the apes', 'la planète des singes']
+const disneyKeywords = ['disney', 'pixar', 'walt disney', 'frozen', 'la reine des neiges', 'vaiana', 'moana', 'encanto', 'zootopie', 'zootopia', 'le roi lion', 'lion king', 'toy story', 'finding nemo', 'le monde de nemo', 'ratatouille', 'vice-versa', 'inside out', 'coco', 'mulan', 'aladdin', 'aladin', 'raiponce', 'tangled', 'hercules', 'hercule', 'bambi', 'dumbo', 'lilo & stitch', 'lilo and stitch', 'monstres & cie', 'monsters inc', 'cars', 'les indestructibles', 'incredibles']
+
+function matchesDiscoveryFilter(work: Pick<CatalogItem, 'title' | 'genre' | 'synopsis' | 'rating' | 'year'>, selected: DiscoveryFilter) {
+  if (selected === 'Tout') return true
+  const text = `${work.title} ${work.genre} ${work.synopsis}`.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('fr-FR')
+  const contains = (values: string[]) => values.some(value => text.includes(value.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('fr-FR')))
+  if (selected === 'Disney') return contains(disneyKeywords)
+  if (selected === 'Saga') return contains(sagaKeywords)
+  if (selected === 'Populaires') return work.rating >= 7.5
+  return text.includes(selected.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('fr-FR'))
+}
 
 function SafeImage({ src, fallbackSrc, alt = '', onRepair, ...props }: ImgHTMLAttributes<HTMLImageElement> & { fallbackSrc?: string; onRepair?: () => void }) {
   const [attempt, setAttempt] = useState(0)
@@ -90,6 +105,7 @@ function App() {
   const [active, setActive] = useState<Tab>('library')
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<'Tout' | Kind>('Tout')
+  const [discoveryFilter, setDiscoveryFilter] = useState<DiscoveryFilter>('Tout')
   const [remoteResults, setRemoteResults] = useState<CatalogItem[]>([])
   const [isSearching, setIsSearching] = useState(false)
   const [searchError, setSearchError] = useState('')
@@ -220,8 +236,8 @@ function App() {
     const merged = new Map<number, CatalogItem | Work>()
     localMatches.forEach((work) => merged.set(work.id, catalogCache[work.id] ? { ...work, ...catalogCache[work.id] } : work))
     remoteResults.forEach((work) => merged.set(work.id, catalogCache[work.id] ? { ...work, ...catalogCache[work.id] } : work))
-    return [...merged.values()].filter((work) => filter === 'Tout' || work.kind === filter)
-  }, [query, filter, remoteResults, catalogCache])
+    return [...merged.values()].filter((work) => (filter === 'Tout' || work.kind === filter) && matchesDiscoveryFilter(work, discoveryFilter))
+  }, [query, filter, discoveryFilter, remoteResults, catalogCache])
 
   const allWorks = [...new Map([...works, ...Object.values(catalogCache)].map(work => [work.id, work])).values()].map(work => ({ ...work, status: watchStatuses[work.id] || (watchlist.includes(work.id) ? 'À voir' as const : undefined) }))
   const myWorks = allWorks.filter((work) => collection.includes(work.id))
@@ -417,14 +433,14 @@ function App() {
   }
 
   const renderPage = (tab: Tab) => {
-    if (tab === 'search') return <section className="page-section"><div className="page-heading-row"><div><h1>Explorer<span className="accent">.</span></h1><p className="muted">Trouve ta prochaine histoire.</p></div><button className="soft-icon"><ListFilter size={18}/></button></div><label className="search-field"><Search size={19}/><input type="text" inputMode="search" enterKeyHint="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Film, série, animé, genre..." autoComplete="off" autoCapitalize="none" spellCheck={false} style={{ fontSize: 17, WebkitTextSizeAdjust: "100%" }}/>{query && <button onClick={() => setQuery('')}><X size={16}/></button>}</label><div className="filter-row">{(['Tout', 'Film', 'Série', 'Animé'] as const).map((item) => <button key={item} className={filter === item ? 'filter-chip active' : 'filter-chip'} onClick={() => setFilter(item)}>{item}</button>)}</div>{isSearching && <p className="search-feedback">Recherche dans les catalogues…</p>}{searchError && <p className="search-feedback search-feedback--error">{searchError}</p>}{!isSearching && query.trim().length >= 2 && filtered.length === 0 && !searchError && <p className="search-feedback">Aucun résultat. Essaie un autre titre.</p>}<div className="poster-grid">{filtered.map((work) => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] || (watchlist.includes(work.id) ? 'À voir' : undefined) }} onClick={() => openWork(work)} onSetStatus={setPosterStatus} onRepairArtwork={repairSelectedArtwork} />)}</div>{query.trim().length < 2 && <div className="explore-discovery">
+    if (tab === 'search') return <section className="page-section"><div className="page-heading-row"><div><h1>Explorer<span className="accent">.</span></h1><p className="muted">Trouve ta prochaine histoire.</p></div><button className="soft-icon"><ListFilter size={18}/></button></div><label className="search-field"><Search size={19}/><input type="text" inputMode="search" enterKeyHint="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Film, série, animé, genre..." autoComplete="off" autoCapitalize="none" spellCheck={false} style={{ fontSize: 17, WebkitTextSizeAdjust: "100%" }}/>{query && <button onClick={() => setQuery('')}><X size={16}/></button>}</label><div className="filter-row">{(['Tout', 'Film', 'Série', 'Animé'] as const).map((item) => <button key={item} className={filter === item ? 'filter-chip active' : 'filter-chip'} onClick={() => setFilter(item)}>{item}</button>)}</div>{isSearching && <p className="search-feedback">Recherche dans les catalogues…</p>}{searchError && <p className="search-feedback search-feedback--error">{searchError}</p>}<div className="discovery-filter-heading"><span>FILTRER PAR GENRE & UNIVERS</span>{discoveryFilter !== 'Tout' && <button onClick={() => setDiscoveryFilter('Tout')}>Réinitialiser</button>}</div><div className="filter-row discovery-filter-row">{discoveryFilters.map(item => <button key={item} className={discoveryFilter === item ? 'filter-chip active' : 'filter-chip'} onClick={() => setDiscoveryFilter(item)}>{item}</button>)}</div>{!isSearching && query.trim().length >= 2 && filtered.length === 0 && !searchError && <p className="search-feedback">Aucun résultat. Essaie un autre titre ou une autre catégorie.</p>}<div className="poster-grid">{filtered.map((work) => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] || (watchlist.includes(work.id) ? 'À voir' : undefined) }} onClick={() => openWork(work)} onSetStatus={setPosterStatus} onRepairArtwork={repairSelectedArtwork} />)}</div>{query.trim().length < 2 && <div className="explore-discovery">
       <div className="explore-section-heading"><div><span className="eyebrow">SÉLECTION ÉVOLUTIVE</span><h3>Les incontournables</h3></div><span className="explore-live">Mis à jour chaque jour</span></div>
       {exploreLoading && !exploreSelections.popular.length && <p className="search-feedback">Préparation de ta sélection…</p>}
-      <div className="horizontal-posters">{exploreSelections.popular.map(work => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] || (watchlist.includes(work.id) ? 'À voir' : undefined) }} compact onClick={() => openWork(work)} onSetStatus={setPosterStatus} onRepairArtwork={repairSelectedArtwork}/>)}</div>
+      <div className="horizontal-posters">{exploreSelections.popular.filter(work => matchesDiscoveryFilter(work, discoveryFilter)).map(work => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] || (watchlist.includes(work.id) ? 'À voir' : undefined) }} compact onClick={() => openWork(work)} onSetStatus={setPosterStatus} onRepairArtwork={repairSelectedArtwork}/>)}</div>
       <div className="explore-section-heading"><div><span className="eyebrow">TENDANCES</span><h3>Ce qui fait parler</h3></div></div>
-      <div className="horizontal-posters">{exploreSelections.trending.map(work => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] || (watchlist.includes(work.id) ? 'À voir' : undefined) }} compact onClick={() => openWork(work)} onSetStatus={setPosterStatus} onRepairArtwork={repairSelectedArtwork}/>)}</div>
+      <div className="horizontal-posters">{exploreSelections.trending.filter(work => matchesDiscoveryFilter(work, discoveryFilter)).map(work => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] || (watchlist.includes(work.id) ? 'À voir' : undefined) }} compact onClick={() => openWork(work)} onSetStatus={setPosterStatus} onRepairArtwork={repairSelectedArtwork}/>)}</div>
       <div className="explore-section-heading"><div><span className="eyebrow">À NE PAS MANQUER</span><h3>Nouveautés</h3></div></div>
-      <div className="horizontal-posters">{exploreSelections.fresh.map(work => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] || (watchlist.includes(work.id) ? 'À voir' : undefined) }} compact onClick={() => openWork(work)} onSetStatus={setPosterStatus} onRepairArtwork={repairSelectedArtwork}/>)}</div>
+      <div className="horizontal-posters">{exploreSelections.fresh.filter(work => matchesDiscoveryFilter(work, discoveryFilter)).map(work => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] || (watchlist.includes(work.id) ? 'À voir' : undefined) }} compact onClick={() => openWork(work)} onSetStatus={setPosterStatus} onRepairArtwork={repairSelectedArtwork}/>)}</div>
       {!exploreLoading && !exploreSelections.popular.length && <p className="search-feedback">Les suggestions seront disponibles dès que les catalogues répondent.</p>}
     </div>}</section>
     if (tab === 'upcoming') return <UpcomingPage onOpen={openWork} />
