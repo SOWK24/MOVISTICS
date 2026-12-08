@@ -44,9 +44,9 @@ const tabs = [
 
 ] as const
 type Tab = typeof tabs[number]['id']
-type DiscoveryFilter = 'Tout' | 'Action' | 'Aventure' | 'Horreur' | 'Animation' | 'Science-fiction' | 'Comédie' | 'Drame' | 'Thriller' | 'Fantastique' | 'Policier' | 'Disney' | 'Saga' | 'Populaires'
+type DiscoveryFilter = 'Tout' | 'Action' | 'Aventure' | 'Horreur' | 'Animation' | 'Science-fiction' | 'Comédie' | 'Drame' | 'Thriller' | 'Fantastique' | 'Policier' | 'Romance' | 'Documentaire' | 'Familial' | 'Histoire' | 'Guerre' | 'Musique' | 'Western' | 'Disney'
 
-const discoveryFilters: DiscoveryFilter[] = ['Tout', 'Action', 'Aventure', 'Horreur', 'Animation', 'Science-fiction', 'Comédie', 'Drame', 'Thriller', 'Fantastique', 'Policier', 'Disney', 'Saga', 'Populaires']
+const discoveryFilters: DiscoveryFilter[] = ['Tout', 'Action', 'Aventure', 'Horreur', 'Animation', 'Science-fiction', 'Comédie', 'Drame', 'Thriller', 'Fantastique', 'Policier', 'Romance', 'Documentaire', 'Familial', 'Histoire', 'Guerre', 'Musique', 'Western', 'Disney']
 const sagaKeywords = ['harry potter', 'star wars', 'marvel', 'avengers', 'dc comics', 'batman', 'superman', 'seigneur des anneaux', 'lord of the rings', 'hobbit', 'fast & furious', 'fast and furious', 'jurassic', 'avatar', 'hunger games', 'twilight', 'mission impossible', 'james bond', '007', 'spider-man', 'spider man', 'x-men', 'toy story', 'shrek', 'pirates des caraïbes', 'pirates of the caribbean', 'matrix', 'rocky', 'creed', 'transformers', 'scream', 'insidious', 'conjuring', 'john wick', 'deadpool', 'planet of the apes', 'la planète des singes']
 const disneyKeywords = ['disney', 'pixar', 'walt disney', 'frozen', 'la reine des neiges', 'vaiana', 'moana', 'encanto', 'zootopie', 'zootopia', 'le roi lion', 'lion king', 'toy story', 'finding nemo', 'le monde de nemo', 'ratatouille', 'vice-versa', 'inside out', 'coco', 'mulan', 'aladdin', 'aladin', 'raiponce', 'tangled', 'hercules', 'hercule', 'bambi', 'dumbo', 'lilo & stitch', 'lilo and stitch', 'monstres & cie', 'monsters inc', 'cars', 'les indestructibles', 'incredibles']
 
@@ -499,7 +499,7 @@ function App() {
       <label className="search-field"><Search size={19}/><input type="text" inputMode="search" enterKeyHint="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Film, série, animé..." autoComplete="off" autoCapitalize="none" spellCheck={false} style={{ fontSize: 17, WebkitTextSizeAdjust: "100%" }}/>{query && <button onClick={() => setQuery('')}><X size={16}/></button>}</label>
       {filtersOpen && <div className="genre-filter-panel">
         <div className="discovery-filter-heading"><span>GENRES & UNIVERS</span>{discoveryFilter !== 'Tout' && <button onClick={() => setDiscoveryFilter('Tout')}>Tout effacer</button>}</div>
-        <div className="filter-row discovery-filter-row">{discoveryFilters.filter(item => item !== 'Populaires').map(item => <button key={item} className={discoveryFilter === item ? 'filter-chip active' : 'filter-chip'} onClick={() => { setDiscoveryFilter(item); setFiltersOpen(false); setQuery('') }}>{item}</button>)}</div>
+        <div className="filter-row discovery-filter-row">{discoveryFilters.filter(item => item !== 'Tout').map(item => <button key={item} className={discoveryFilter === item ? 'filter-chip active' : 'filter-chip'} onClick={() => { setDiscoveryFilter(item); setFiltersOpen(false); setQuery('') }}>{item}</button>)}</div>
       </div>}
       {isSearching && <p className="search-feedback">Recherche dans les catalogues…</p>}
       {searchError && <p className="search-feedback search-feedback--error">{searchError}</p>}
