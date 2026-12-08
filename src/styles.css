@@ -495,3 +495,59 @@ html,body,#root,.app-shell,.main-content,.page-track,.page-slide,.detail-sheet,
 .discovery-filter-row{margin:12px 0 18px;padding-bottom:2px;gap:7px}
 .discovery-filter-row .filter-chip{padding:8px 12px;font-size:10px;border-color:rgba(255,255,255,.09);background:rgba(255,255,255,.035)}
 .discovery-filter-row .filter-chip.active{background:linear-gradient(120deg,rgba(168,85,247,.25),rgba(124,58,237,.13));border-color:rgba(192,132,252,.55);color:#f0e5ff;box-shadow:0 0 14px rgba(168,85,247,.08)}
+
+
+/* Stable touch targets: genre filters wrap instead of requiring a horizontal swipe. */
+.filter-row{
+  display:flex;
+  flex-wrap:wrap;
+  overflow:visible!important;
+  touch-action:pan-y;
+  gap:8px;
+}
+.filter-row .filter-chip{
+  flex:0 0 auto;
+  -webkit-tap-highlight-color:transparent;
+}
+.discovery-filter-row{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px!important;
+  overflow:visible!important;
+  padding:0;
+  touch-action:pan-y;
+}
+.discovery-filter-row .filter-chip{
+  width:100%;
+  min-width:0;
+  min-height:36px;
+  padding:8px 5px;
+  white-space:normal;
+  text-align:center;
+  line-height:1.2;
+}
+@media(min-width:430px){
+  .discovery-filter-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* The approved vector mark stays crisp and cannot fall back to a blank raster tile. */
+.brand-mark-image{
+  width:36px!important;
+  height:36px!important;
+  object-fit:contain!important;
+  border-radius:9px;
+  background:transparent!important;
+  filter:none!important;
+}
+.profile-brand-mark{
+  background:transparent;
+  box-shadow:none;
+}
+.profile-brand-mark img{
+  object-fit:contain!important;
+  background:transparent!important;
+}
+
+/* Avoid spending paint time on inactive slides during a page transition. */
+.page-track{transition-duration:170ms!important}
+.page-slide{contain:layout style}
