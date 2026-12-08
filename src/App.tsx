@@ -218,7 +218,8 @@ function App() {
     setGenreHasMore(false)
     setGenreError('')
     setGenreLoading(true)
-    discoveryFilter === 'Saga' ? await fetchMoviesBySaga(1, controller.signal) : await fetchMoviesByGenre(discoveryFilter, 1, controller.signal, 5).then(batch => {
+    const initialBatch = discoveryFilter === 'Saga' ? fetchMoviesBySaga(1, controller.signal) : fetchMoviesByGenre(discoveryFilter, 1, controller.signal, 5)
+    initialBatch.then(batch => {
       if (controller.signal.aborted) return
       setGenreResults(batch.items)
       setGenreNextPage(batch.nextPage)
@@ -239,7 +240,7 @@ function App() {
     setGenreLoading(true)
     setGenreError('')
     try {
-      const batch = await discoveryFilter === 'Saga' ? await fetchMoviesBySaga(genreNextPage, controller.signal) : await fetchMoviesByGenre(discoveryFilter, genreNextPage, controller.signal, 5)
+      const batch = await (discoveryFilter === 'Saga' ? fetchMoviesBySaga(genreNextPage, controller.signal) : fetchMoviesByGenre(discoveryFilter, genreNextPage, controller.signal, 5))
       setGenreResults(current => [...new Map([...current, ...batch.items].map(item => [item.id, item])).values()])
       setGenreNextPage(batch.nextPage)
       setGenreTotalResults(batch.totalResults)
