@@ -105,6 +105,7 @@ function App() {
   const [discoveryFilter, setDiscoveryFilter] = useState<DiscoveryFilter>('Tout')
   const [filtersOpen, setFiltersOpen] = useState(false)
   const [genreResults, setGenreResults] = useState<CatalogItem[]>([])
+  const [genreBufferedResults, setGenreBufferedResults] = useState<CatalogItem[]>([])
   const [genreNextPage, setGenreNextPage] = useState(1)
   const [genreTotalResults, setGenreTotalResults] = useState(0)
   const [genreHasMore, setGenreHasMore] = useState(false)
@@ -204,6 +205,7 @@ function App() {
   useEffect(() => {
     if (discoveryFilter === 'Tout') {
       setGenreResults([])
+      setGenreBufferedResults([])
       setGenreNextPage(1)
       setGenreTotalResults(0)
       setGenreHasMore(false)
@@ -213,18 +215,20 @@ function App() {
     }
     const controller = new AbortController()
     setGenreResults([])
+    setGenreBufferedResults([])
     setGenreNextPage(1)
     setGenreTotalResults(0)
     setGenreHasMore(false)
     setGenreError('')
     setGenreLoading(true)
-    const initialBatch = discoveryFilter === 'Saga' ? fetchMoviesBySaga(1, controller.signal) : fetchMoviesByGenre(discoveryFilter, 1, controller.signal, 5)
+    const initialBatch = discoveryFilter === 'Saga' ? fetchMoviesBySaga(1, controller.signal) : fetchMoviesByGenre(discoveryFilter, 1, controller.signal, 3)
     initialBatch.then(batch => {
       if (controller.signal.aborted) return
       setGenreResults(batch.items)
+      setGenreBufferedResults(batch.bufferedItems || [])
       setGenreNextPage(batch.nextPage)
       setGenreTotalResults(batch.totalResults)
-      setGenreHasMore(batch.nextPage <= batch.totalPages && batch.nextPage <= 500)
+      setGenreHasMore((batch.bufferedItems?.length || 0) > 0 || (batch.nextPage <= batch.totalPages && batch.nextPage <= 500))
       setCatalogCache(current => ({ ...current, ...Object.fromEntries(batch.items.map(item => [item.id, item])) }))
     }).catch(error => {
       if (!controller.signal.aborted) setGenreError(error instanceof Error ? error.message : 'Chargement du genre impossible.')
@@ -236,16 +240,31 @@ function App() {
 
   const loadMoreGenreMovies = async () => {
     if (genreLoading || !genreHasMore || discoveryFilter === 'Tout') return
-    const controller = new AbortController()
     setGenreLoading(true)
     setGenreError('')
     try {
-      const batch = await (discoveryFilter === 'Saga' ? fetchMoviesBySaga(genreNextPage, controller.signal) : fetchMoviesByGenre(discoveryFilter, genreNextPage, controller.signal, 5))
-      setGenreResults(current => [...new Map([...current, ...batch.items].map(item => [item.id, item])).values()])
-      setGenreNextPage(batch.nextPage)
-      setGenreTotalResults(batch.totalResults)
-      setGenreHasMore(batch.nextPage <= batch.totalPages && batch.nextPage <= 500)
-      setCatalogCache(current => ({ ...current, ...Object.fromEntries(batch.items.map(item => [item.id, item])) }))
+      let buffered = [...genreBufferedResults]
+      let nextPage = genreNextPage
+      let totalPages = 500
+      let totalResults = genreTotalResults
+      let fetchedItems: CatalogItem[] = []
+      if (buffered.length < 50 && nextPage <= totalPages && nextPage <= 500) {
+        const controller = new AbortController()
+        const batch = await (discoveryFilter === 'Saga' ? fetchMoviesBySaga(nextPage, controller.signal) : fetchMoviesByGenre(discoveryFilter, nextPage, controller.signal, 3))
+        fetchedItems = batch.items
+        buffered.push(...(batch.bufferedItems || []))
+        nextPage = batch.nextPage
+        totalPages = batch.totalPages
+        totalResults = batch.totalResults
+      }
+      const additions = [...buffered, ...fetchedItems].slice(0, 50)
+      const remaining = [...buffered, ...fetchedItems].slice(50)
+      setGenreResults(current => [...new Map([...current, ...additions].map(item => [item.id, item])).values()])
+      setGenreBufferedResults(remaining)
+      setGenreNextPage(nextPage)
+      setGenreTotalResults(totalResults)
+      setGenreHasMore(remaining.length > 0 || (nextPage <= totalPages && nextPage <= 500))
+      setCatalogCache(current => ({ ...current, ...Object.fromEntries(additions.map(item => [item.id, item])) }))
     } catch (error) {
       setGenreError(error instanceof Error ? error.message : 'Chargement des films supplémentaires impossible.')
     } finally {
