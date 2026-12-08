@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { TouchEvent, TransitionEvent, PointerEvent as ReactPointerEvent, MouseEvent as ReactMouseEvent, CSSProperties, ImgHTMLAttributes } from 'react'
-import { fetchArtwork, fetchSeriesGuide, searchCatalog, type CatalogItem, type SeriesGuide } from './services/catalog'
+import { fetchArtwork, fetchSeriesGuide, searchCatalog, fetchMoviesByGenre, type CatalogItem, type SeriesGuide } from './services/catalog'
 import { fetchUpcomingReleases, type ReleaseItem } from './services/releases'
 import {
   Activity, BarChart3, CalendarDays, Check,
@@ -106,6 +106,13 @@ function App() {
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<'Tout' | Kind>('Tout')
   const [discoveryFilter, setDiscoveryFilter] = useState<DiscoveryFilter>('Tout')
+  const [filtersOpen, setFiltersOpen] = useState(false)
+  const [genreResults, setGenreResults] = useState<CatalogItem[]>([])
+  const [genreNextPage, setGenreNextPage] = useState(1)
+  const [genreTotalResults, setGenreTotalResults] = useState(0)
+  const [genreHasMore, setGenreHasMore] = useState(false)
+  const [genreLoading, setGenreLoading] = useState(false)
+  const [genreError, setGenreError] = useState('')
   const [remoteResults, setRemoteResults] = useState<CatalogItem[]>([])
   const [isSearching, setIsSearching] = useState(false)
   const [searchError, setSearchError] = useState('')
@@ -196,6 +203,57 @@ function App() {
     return () => controller.abort()
   }, [active, query])
 
+
+  useEffect(() => {
+    if (discoveryFilter === 'Tout') {
+      setGenreResults([])
+      setGenreNextPage(1)
+      setGenreTotalResults(0)
+      setGenreHasMore(false)
+      setGenreError('')
+      setGenreLoading(false)
+      return
+    }
+    const controller = new AbortController()
+    setGenreResults([])
+    setGenreNextPage(1)
+    setGenreTotalResults(0)
+    setGenreHasMore(false)
+    setGenreError('')
+    setGenreLoading(true)
+    fetchMoviesByGenre(discoveryFilter, 1, controller.signal, 5).then(batch => {
+      if (controller.signal.aborted) return
+      setGenreResults(batch.items)
+      setGenreNextPage(batch.nextPage)
+      setGenreTotalResults(batch.totalResults)
+      setGenreHasMore(batch.nextPage <= batch.totalPages && batch.nextPage <= 500)
+      setCatalogCache(current => ({ ...current, ...Object.fromEntries(batch.items.map(item => [item.id, item])) }))
+    }).catch(error => {
+      if (!controller.signal.aborted) setGenreError(error instanceof Error ? error.message : 'Chargement du genre impossible.')
+    }).finally(() => {
+      if (!controller.signal.aborted) setGenreLoading(false)
+    })
+    return () => controller.abort()
+  }, [discoveryFilter])
+
+  const loadMoreGenreMovies = async () => {
+    if (genreLoading || !genreHasMore || discoveryFilter === 'Tout') return
+    const controller = new AbortController()
+    setGenreLoading(true)
+    setGenreError('')
+    try {
+      const batch = await fetchMoviesByGenre(discoveryFilter, genreNextPage, controller.signal, 5)
+      setGenreResults(current => [...new Map([...current, ...batch.items].map(item => [item.id, item])).values()])
+      setGenreNextPage(batch.nextPage)
+      setGenreTotalResults(batch.totalResults)
+      setGenreHasMore(batch.nextPage <= batch.totalPages && batch.nextPage <= 500)
+      setCatalogCache(current => ({ ...current, ...Object.fromEntries(batch.items.map(item => [item.id, item])) }))
+    } catch (error) {
+      setGenreError(error instanceof Error ? error.message : 'Chargement des films supplémentaires impossible.')
+    } finally {
+      setGenreLoading(false)
+    }
+  }
 
   const changeTab = (next: Tab) => {
     const nextIndex = tabs.findIndex((tab) => tab.id === next)
@@ -433,16 +491,39 @@ function App() {
   }
 
   const renderPage = (tab: Tab) => {
-    if (tab === 'search') return <section className="page-section"><div className="page-heading-row"><div><h1>Explorer<span className="accent">.</span></h1><p className="muted">Trouve ta prochaine histoire.</p></div><button className="soft-icon"><ListFilter size={18}/></button></div><label className="search-field"><Search size={19}/><input type="text" inputMode="search" enterKeyHint="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Film, série, animé, genre..." autoComplete="off" autoCapitalize="none" spellCheck={false} style={{ fontSize: 17, WebkitTextSizeAdjust: "100%" }}/>{query && <button onClick={() => setQuery('')}><X size={16}/></button>}</label><div className="filter-row">{(['Tout', 'Film', 'Série', 'Animé'] as const).map((item) => <button key={item} className={filter === item ? 'filter-chip active' : 'filter-chip'} onClick={() => setFilter(item)}>{item}</button>)}</div>{isSearching && <p className="search-feedback">Recherche dans les catalogues…</p>}{searchError && <p className="search-feedback search-feedback--error">{searchError}</p>}<div className="discovery-filter-heading"><span>FILTRER PAR GENRE & UNIVERS</span>{discoveryFilter !== 'Tout' && <button onClick={() => setDiscoveryFilter('Tout')}>Réinitialiser</button>}</div><div className="filter-row discovery-filter-row">{discoveryFilters.map(item => <button key={item} className={discoveryFilter === item ? 'filter-chip active' : 'filter-chip'} onClick={() => setDiscoveryFilter(item)}>{item}</button>)}</div>{!isSearching && query.trim().length >= 2 && filtered.length === 0 && !searchError && <p className="search-feedback">Aucun résultat. Essaie un autre titre ou une autre catégorie.</p>}<div className="poster-grid">{filtered.map((work) => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] || (watchlist.includes(work.id) ? 'À voir' : undefined) }} onClick={() => openWork(work)} onSetStatus={setPosterStatus} onRepairArtwork={repairSelectedArtwork} />)}</div>{query.trim().length < 2 && <div className="explore-discovery">
-      <div className="explore-section-heading"><div><span className="eyebrow">SÉLECTION ÉVOLUTIVE</span><h3>Les incontournables</h3></div><span className="explore-live">Mis à jour chaque jour</span></div>
-      {exploreLoading && !exploreSelections.popular.length && <p className="search-feedback">Préparation de ta sélection…</p>}
-      <div className="horizontal-posters">{exploreSelections.popular.filter(work => matchesDiscoveryFilter(work, discoveryFilter)).map(work => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] || (watchlist.includes(work.id) ? 'À voir' : undefined) }} compact onClick={() => openWork(work)} onSetStatus={setPosterStatus} onRepairArtwork={repairSelectedArtwork}/>)}</div>
-      <div className="explore-section-heading"><div><span className="eyebrow">TENDANCES</span><h3>Ce qui fait parler</h3></div></div>
-      <div className="horizontal-posters">{exploreSelections.trending.filter(work => matchesDiscoveryFilter(work, discoveryFilter)).map(work => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] || (watchlist.includes(work.id) ? 'À voir' : undefined) }} compact onClick={() => openWork(work)} onSetStatus={setPosterStatus} onRepairArtwork={repairSelectedArtwork}/>)}</div>
-      <div className="explore-section-heading"><div><span className="eyebrow">À NE PAS MANQUER</span><h3>Nouveautés</h3></div></div>
-      <div className="horizontal-posters">{exploreSelections.fresh.filter(work => matchesDiscoveryFilter(work, discoveryFilter)).map(work => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] || (watchlist.includes(work.id) ? 'À voir' : undefined) }} compact onClick={() => openWork(work)} onSetStatus={setPosterStatus} onRepairArtwork={repairSelectedArtwork}/>)}</div>
-      {!exploreLoading && !exploreSelections.popular.length && <p className="search-feedback">Les suggestions seront disponibles dès que les catalogues répondent.</p>}
-    </div>}</section>
+    if (tab === 'search') return <section className="page-section">
+      <div className="page-heading-row">
+        <div><h1>Explorer<span className="accent">.</span></h1><p className="muted">Trouve ta prochaine histoire.</p></div>
+        <button className={filtersOpen ? 'soft-icon active' : 'soft-icon'} aria-label="Ouvrir les filtres" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(value => !value)}><ListFilter size={18}/></button>
+      </div>
+      <label className="search-field"><Search size={19}/><input type="text" inputMode="search" enterKeyHint="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Film, série, animé..." autoComplete="off" autoCapitalize="none" spellCheck={false} style={{ fontSize: 17, WebkitTextSizeAdjust: "100%" }}/>{query && <button onClick={() => setQuery('')}><X size={16}/></button>}</label>
+      {filtersOpen && <div className="genre-filter-panel">
+        <div className="discovery-filter-heading"><span>GENRES & UNIVERS</span>{discoveryFilter !== 'Tout' && <button onClick={() => setDiscoveryFilter('Tout')}>Tout effacer</button>}</div>
+        <div className="filter-row discovery-filter-row">{discoveryFilters.filter(item => item !== 'Populaires').map(item => <button key={item} className={discoveryFilter === item ? 'filter-chip active' : 'filter-chip'} onClick={() => { setDiscoveryFilter(item); setFiltersOpen(false); setQuery('') }}>{item}</button>)}</div>
+      </div>}
+      {isSearching && <p className="search-feedback">Recherche dans les catalogues…</p>}
+      {searchError && <p className="search-feedback search-feedback--error">{searchError}</p>}
+      {query.trim().length >= 2 ? <>
+        {!isSearching && filtered.length === 0 && !searchError && <p className="search-feedback">Aucun résultat. Essaie un autre titre.</p>}
+        <div className="poster-grid">{filtered.map(work => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] || (watchlist.includes(work.id) ? 'À voir' : undefined) }} onClick={() => openWork(work)} onSetStatus={setPosterStatus} onRepairArtwork={repairSelectedArtwork}/>)}</div>
+      </> : discoveryFilter !== 'Tout' ? <>
+        <div className="explore-section-heading genre-results-heading"><div><span className="eyebrow">CATALOGUE MONDIAL · FILMS</span><h3>{discoveryFilter}</h3></div><span className="explore-live">{genreTotalResults.toLocaleString('fr-FR')} résultats référencés</span></div>
+        {genreError && <p className="search-feedback search-feedback--error">{genreError}</p>}
+        {genreLoading && genreResults.length === 0 && <p className="search-feedback">Chargement des premiers films…</p>}
+        <div className="poster-grid">{genreResults.map(work => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] || (watchlist.includes(work.id) ? 'À voir' : undefined) }} onClick={() => openWork(work)} onSetStatus={setPosterStatus} onRepairArtwork={repairSelectedArtwork}/>)}</div>
+        {genreLoading && genreResults.length > 0 && <p className="search-feedback">Chargement des films suivants…</p>}
+        {genreError && <button className="soft-button" onClick={loadMoreGenreMovies}>Réessayer</button>}
+        {genreHasMore && <button className="load-more-movies" disabled={genreLoading} onClick={loadMoreGenreMovies}>{genreLoading ? 'Chargement…' : 'Afficher plus de films'}</button>}
+        {!genreLoading && !genreHasMore && genreResults.length > 0 && <p className="search-feedback">Fin des résultats accessibles sur cette sélection TMDB.</p>}
+      </> : <div className="explore-discovery">
+        <div className="explore-section-heading"><div><span className="eyebrow">TENDANCES</span><h3>Tendances à ne pas manquer</h3></div><span className="explore-live">Mis à jour chaque semaine</span></div>
+        {exploreLoading && !exploreSelections.trending.length && <p className="search-feedback">Préparation des tendances…</p>}
+        <div className="horizontal-posters">{exploreSelections.trending.map(work => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] || (watchlist.includes(work.id) ? 'À voir' : undefined) }} compact onClick={() => openWork(work)} onSetStatus={setPosterStatus} onRepairArtwork={repairSelectedArtwork}/>)}</div>
+        <div className="explore-section-heading"><div><span className="eyebrow">SÉLECTIONS ÉVOLUTIVES</span><h3>Sélections évolutives</h3></div><span className="explore-live">Actualisées quotidiennement</span></div>
+        <div className="horizontal-posters">{[...new Map([...exploreSelections.popular, ...exploreSelections.fresh].map(work => [work.id, work])).values()].map(work => <Poster key={work.id} work={{ ...work, status: watchStatuses[work.id] || (watchlist.includes(work.id) ? 'À voir' : undefined) }} compact onClick={() => openWork(work)} onSetStatus={setPosterStatus} onRepairArtwork={repairSelectedArtwork}/>)}</div>
+        {!exploreLoading && !exploreSelections.popular.length && <p className="search-feedback">Les sélections apparaîtront dès que les catalogues répondent.</p>}
+      </div>}
+    </section>
     if (tab === 'upcoming') return <UpcomingPage onOpen={openWork} />
     if (tab === 'library') return <LibraryPage items={myWorks} wishlist={wishlistWorks} onOpen={openWork} onExplore={() => changeTab('search')} onSetStatus={setPosterStatus} onRepairArtwork={repairSelectedArtwork} />
     if (tab === 'stats') return <StatsPage movies={collectedMovies.length} series={collectedSeries.length} episodes={watchedEpisodeCount} average={averageRating} minutes={totalWatchMinutes} />
