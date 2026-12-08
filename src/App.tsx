@@ -51,7 +51,7 @@ function SafeImage({ src, fallbackSrc, alt = '', onRepair, ...props }: ImgHTMLAt
   useEffect(() => { setAttempt(0); repairCalled.current = false; if (!src && !repairCalled.current) { repairCalled.current = true; onRepair?.() } }, [src, fallbackSrc])
   const fallback = `${import.meta.env.BASE_URL}poster-fallback.svg`
   const currentSrc = attempt === 0 ? (src || fallbackSrc || fallback) : attempt === 1 ? (fallbackSrc || fallback) : fallback
-  return <img {...props} decoding={props.decoding || 'async'} src={currentSrc} alt={alt} onError={() => setAttempt(value => { if (value === 0) { if (!repairCalled.current) { repairCalled.current = true; onRepair?.() } return 1 } if (value === 1) return 2; return 2 })} />
+  return <img {...props} key={currentSrc} decoding={props.decoding || 'async'} src={currentSrc} alt={alt} onError={() => setAttempt(value => { if (value === 0) { if (!repairCalled.current) { repairCalled.current = true; onRepair?.() } return 1 } if (value === 1) return 2; return 2 })} />
 }
 
 function Poster({ work, onClick, onMarkComplete, onRepairArtwork, compact = false }: { work: Work; onClick: () => void; onMarkComplete?: (work: Work) => void; onRepairArtwork?: (work: Work) => void; compact?: boolean }) {
@@ -404,7 +404,7 @@ function App() {
         ))}
       </nav>}
 
-      {selected && <DetailModal work={selected} status={watchStatuses[selected.id]} inCollection={collection.includes(selected.id)} inWishlist={watchlist.includes(selected.id)} watchedEpisodes={episodeProgress[selected.id] || []} onClose={() => setSelected(null)} onSetStatus={(status) => setWorkStatus(selected, status)} onRemove={() => { setCollection(current => current.filter(id => id !== selected.id)); setWatchStatuses(current => { const next = { ...current }; delete next[selected.id]; return next }); setSelected(null); notify('Retiré de ta collection') }} onToggleWishlist={() => toggleWatchlist(selected)} onToggleEpisode={(episodeIds, runtimes, throughEpisodeId) => updateEpisodeProgress(selected.id, episodeIds, runtimes, throughEpisodeId)} onRepairArtwork={() => repairSelectedArtwork(selected)} />}
+      {selected && <DetailModal key={selected.id} work={selected} status={watchStatuses[selected.id]} inCollection={collection.includes(selected.id)} inWishlist={watchlist.includes(selected.id)} watchedEpisodes={episodeProgress[selected.id] || []} onClose={() => setSelected(null)} onSetStatus={(status) => setWorkStatus(selected, status)} onRemove={() => { setCollection(current => current.filter(id => id !== selected.id)); setWatchStatuses(current => { const next = { ...current }; delete next[selected.id]; return next }); setSelected(null); notify('Retiré de ta collection') }} onToggleWishlist={() => toggleWatchlist(selected)} onToggleEpisode={(episodeIds, runtimes, throughEpisodeId) => updateEpisodeProgress(selected.id, episodeIds, runtimes, throughEpisodeId)} onRepairArtwork={() => repairSelectedArtwork(selected)} />}
       {toast && <div className="toast"><Check size={15}/>{toast}</div>}
     </div>
   )
@@ -613,9 +613,9 @@ function DetailModal({ work, status, inCollection, inWishlist, watchedEpisodes, 
   const beginClose = () => setClosing(true)
   return <div className={closing ? 'modal-backdrop closing' : 'modal-backdrop'} onClick={beginClose}><section className={closing ? 'detail-sheet closing' : dragY ? 'detail-sheet dragging' : 'detail-sheet'} style={{ transform: dragY && !closing ? 'translateY(' + dragY + 'px)' : undefined }} onAnimationEnd={event => { if (closing && event.currentTarget === event.target && event.animationName === 'sheetOut') onClose() }} onClick={event => event.stopPropagation()}>
     <button className="detail-close" onClick={beginClose} aria-label="Fermer la fiche"><X size={18}/></button>
-    <div className="detail-backdrop" onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd}><SafeImage src={work.backdrop} fallbackSrc={work.poster} alt="" onRepair={onRepairArtwork}/><div/></div>
+    <div className="detail-backdrop" onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd}><SafeImage key={`${work.id}-backdrop-${work.backdrop}`} src={work.backdrop} alt="" onRepair={onRepairArtwork}/><div/></div>
     <div className="detail-body">
-      <div className="detail-main"><SafeImage className="detail-poster" src={work.poster} alt="" onRepair={onRepairArtwork}/><div className="detail-heading"><span className="eyebrow">{work.kind.toUpperCase()} · {work.year}</span><h2>{work.title}</h2><span className="detail-rating"><Star size={14} fill="currentColor"/>{work.rating.toFixed(1)} <small>/ 10</small></span></div></div>
+      <div className="detail-main"><SafeImage key={`${work.id}-poster-${work.poster}`} className="detail-poster" src={work.poster} alt="" onRepair={onRepairArtwork}/><div className="detail-heading"><span className="eyebrow">{work.kind.toUpperCase()} · {work.year}</span><h2>{work.title}</h2><span className="detail-rating"><Star size={14} fill="currentColor"/>{work.rating.toFixed(1)} <small>/ 10</small></span></div></div>
       <div className="detail-tags"><span>{work.genre}</span><span>{work.duration}</span><span>Tout public</span></div>
       <h3>Synopsis</h3><p className="detail-synopsis">{work.synopsis}</p>
       <div className="detail-facts"><div><small>FORMAT</small><strong>{work.kind}</strong></div><div><small>ANNÉE</small><strong>{work.year}</strong></div><div><small>DURÉE</small><strong>{work.duration}</strong></div></div>
