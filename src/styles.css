@@ -119,13 +119,15 @@ body{overscroll-behavior-y:none}
 ::-webkit-scrollbar{width:0;height:0;display:none}
 
 
-/* Floating translucent navigation with a sliding inner glass capsule */
+/* Floating translucent navigation: five equal cells and an exactly aligned sliding capsule. */
 .bottom-nav{
   --nav-pad:7px;
+  --nav-gap:2px;
+  --nav-count:5;
   position:fixed;z-index:20;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;
   transform:translate3d(-50%,0,0);width:min(calc(100% - 28px),560px);
   height:68px;padding:var(--nav-pad);box-sizing:border-box;
-  display:flex;align-items:stretch;justify-content:space-between;gap:2px;
+  display:grid;grid-template-columns:repeat(var(--nav-count),minmax(0,1fr));align-items:stretch;gap:var(--nav-gap);
   border:1px solid rgba(220,184,121,.19);border-radius:25px;
   background:rgba(15,16,21,.72);backdrop-filter:blur(26px) saturate(155%);
   -webkit-backdrop-filter:blur(26px) saturate(155%);
@@ -134,9 +136,10 @@ body{overscroll-behavior-y:none}
 }
 .nav-active-bubble{
   position:absolute;z-index:0;top:var(--nav-pad);bottom:var(--nav-pad);
-  left:var(--nav-pad);width:calc((100% - 2 * var(--nav-pad) - 10px)/6);
+  left:var(--nav-pad);
+  width:calc((100% - 2 * var(--nav-pad) - (var(--nav-count) - 1) * var(--nav-gap))/var(--nav-count));
   border-radius:19px;pointer-events:none;
-  transform:translate3d(calc(var(--active-index,0) * (100% + 2px)),0,0);
+  transform:translate3d(calc(var(--active-index,0) * (100% + var(--nav-gap))),0,0);
   transition:transform .42s cubic-bezier(.22,1,.36,1),background .25s ease;
   background:linear-gradient(145deg,rgba(220,184,121,.18),rgba(220,184,121,.075));
   border:1px solid rgba(220,184,121,.24);
@@ -144,7 +147,7 @@ body{overscroll-behavior-y:none}
   will-change:transform;
 }
 .nav-item{
-  z-index:1;position:relative;flex:1;min-width:0;height:100%;
+  z-index:1;position:relative;min-width:0;width:100%;height:100%;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
   padding:0 2px;border:0;border-radius:18px;background:transparent;
   color:rgba(218,220,226,.58);font-size:8px;letter-spacing:.15px;
