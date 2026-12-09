@@ -1,65 +1,10 @@
 {
-  "generatedAt": "2026-12-08T16:47:15.269Z",
+  "generatedAt": "2026-12-09T19:00:12.693Z",
   "sources": [
     "TMDB",
     "AniList"
   ],
   "releases": [
-    {
-      "id": "tmdb-Série-341792",
-      "title": "The Elite: Army Rangers",
-      "kind": "Série",
-      "releaseDate": "2026-12-08",
-      "poster": "https://image.tmdb.org/t/p/w500/lTLD2orOkHUOKNBbMPvITib1e7k.jpg",
-      "overview": "Synopsis à venir.",
-      "popularity": 4.24,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Série-285919",
-      "title": "Accidental Tourist",
-      "kind": "Série",
-      "releaseDate": "2026-12-08",
-      "poster": "https://image.tmdb.org/t/p/w500/4qSsXKvQXLgw7nXCv1JTaIO9BR.jpg",
-      "overview": "Synopsis à venir.",
-      "popularity": 3.6084,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "anilist-204656-1796770800",
-      "title": "mofusand",
-      "kind": "Animé",
-      "releaseDate": "2026-12-08T23:00:00.000Z",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b204656-KXjxVB4bBhl8.jpg",
-      "overview": "Shark Meow is an orange tabby kitty who wears a shark suit. \nA little clumsy and always taking things at their own cozy pace, \nbut every day with their best kitty friends — and the rescued baby kitty, Little Meow — \nis filled with unexpected little mishaps and sweet adventures.  \n \nA sunny warm spot in the park, the sparkle of the sea, \nsteam rising from freshly roasted sweet potatoes, \nthe fluttery feeling of the first snowfall… \nThese small everyday moments fill their world with warmth and delight.\n   \nYou can’t help but smile and think, “So true!” \nA soft and snuggly kitty anime that brings joy to everyday moments. \n \n(Source: QTORY Channel)",
-      "popularity": 976,
-      "source": "AniList",
-      "dateStatus": "Diffusion planifiée"
-    },
-    {
-      "id": "tmdb-Film-791523",
-      "title": "Wildwood : La prophétie de la forêt",
-      "kind": "Film",
-      "releaseDate": "2026-12-09",
-      "poster": "https://image.tmdb.org/t/p/w500/shb3OmIQACcqhRvIcXuba26cP0l.jpg",
-      "overview": "Prue, une jeune fille courageuse, part à la recherche de son petit frère, enlevé et retenu dans la forêt interdite peuplée de créatures enchantées, d’alliés inattendus et d’adversaires redoutables. Ce qui débute comme une quête intime se transforme rapidement en une aventure spectaculaire aux enjeux colossaux, et c’est le destin de tout un monde caché qui dépend désormais de ses choix.",
-      "popularity": 62.6923,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Film-1117898",
-      "title": "Le Chat Chapeauté",
-      "kind": "Film",
-      "releaseDate": "2026-12-09",
-      "poster": "https://image.tmdb.org/t/p/w500/jBcFgdERUGw0au9fYZc5X9M8Dfs.jpg",
-      "overview": "Le Chat se voit confier sa mission la plus difficile jusqu'à présent... aider deux frères et sœurs qui ont du mal à s'installer dans une nouvelle ville.",
-      "popularity": 28.8202,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
     {
       "id": "tmdb-Série-310818",
       "title": "云初令",
@@ -67,40 +12,7 @@
       "releaseDate": "2026-12-09",
       "poster": "https://image.tmdb.org/t/p/w500/c3vQmkd9ZI2zunuZVwTau82Qtxs.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 4.0799,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Film-1421967",
-      "title": "Changer l'Eau des Fleurs",
-      "kind": "Film",
-      "releaseDate": "2026-12-09",
-      "poster": "https://image.tmdb.org/t/p/w500/nXCS8xCMx4VRIZV1LAqHqWDdu7E.jpg",
-      "overview": "Violette, la quarantaine, est garde-cimetière dans une petite ville de Bourgogne. Son quotidien est rythmé par les confidences des personnes de passage ou habitués du lieu, qui viennent trouver un peu de réconfort dans sa loge. Un jour, elle reçoit la visite d'un policier, Julien Seul, venu déposer les cendres de sa mère sur la tombe de l'homme qu'elle aimait. Intrigué par l’histoire de Violette, dont le mari a disparu mystérieusement, peu de temps après leur arrivée au cimetière, il décide d’enquêter, faisant sans le vouloir remonter à la surface de douloureux souvenirs ainsi que des vérités salvatrices pour Violette.",
-      "popularity": 3.8727,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Film-813418",
-      "title": "Hot Spot",
-      "kind": "Film",
-      "releaseDate": "2026-12-09",
-      "poster": "https://image.tmdb.org/t/p/w500/42egzT6e4CIEdrEo4Xc31DKyGjA.jpg",
-      "overview": "Dans une société gouvernée par une IA sensible, un détective privé enquêtant sur un meurtre tombe sur un groupe rebelle capable d'ébranler le chef numérique.",
-      "popularity": 3.8498,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Film-1378791",
-      "title": "Everybody Digs Bill Evans",
-      "kind": "Film",
-      "releaseDate": "2026-12-09",
-      "poster": "https://image.tmdb.org/t/p/w500/zXZel9xntywX8PV7GgeP5fRYH33.jpg",
-      "overview": "Synopsis à venir.",
-      "popularity": 3.7112,
+      "popularity": 5.3597,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -109,99 +21,22 @@
       "title": "Nous, les arnaqueurs",
       "kind": "Série",
       "releaseDate": "2026-12-09",
-      "poster": "https://image.tmdb.org/t/p/w500/qNFhh1JqBAtJti0w2ztLEvZKvKT.jpg",
-      "overview": "Fauché et croulant sous les dettes familiales, Gabriel est tenté de suivre ses amis arnaqueurs, qui mènent la grande vie grâce à des escroqueries en ligne.",
-      "popularity": 2.5148,
+      "poster": "https://image.tmdb.org/t/p/w500/1hR75jjrqyJvuu2MFfAGSHJ1s0i.jpg",
+      "overview": "Lorsqu'un jeune \"Raul\" (terme d'argot qui désigne les escrocs en ligne au mode de vie tape-à-l'œil et ostentatoire) prend de gros risques en se lançant dans un nouveau coup plus lucratif, il est contraint de constituer une véritable équipe d'arnaqueurs pour gérer cette opération, tout en essayant de garder une longueur d'avance sur la police et le crime organisé.",
+      "popularity": 2.9478,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
     {
-      "id": "tmdb-Film-1563891",
-      "title": "Mariage au goût d'orange",
-      "kind": "Film",
+      "id": "tmdb-Série-340397",
+      "title": "Never Have I Spent The Winter With The Romano Brothers",
+      "kind": "Série",
       "releaseDate": "2026-12-09",
-      "poster": "https://image.tmdb.org/t/p/w500/zxXlaXcxhDRaKzHEtUIO9rku1j3.jpg",
-      "overview": "La fratrie Puig comprend sept enfants. Et c’est aujourd’hui qu’on marie le petit dernier : Jacques. Nous sommes en mars 1978 dans les faubourgs de Nantes. Le père n’assiste pas aux noces, il a été banni de la famille. Les frères et les sœurs eux sont tous là, heureux de se retrouver. Jacques va épouser Martine. Entre eux deux, c’est un mariage d’amour. Mais est-ce que l’amour peut sauver des blessures de l’enfance ?",
-      "popularity": 2.0793,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Film-1527449",
-      "title": "Nina Roza",
-      "kind": "Film",
-      "releaseDate": "2026-12-09",
-      "poster": "https://image.tmdb.org/t/p/w500/cB0OyW8EuFwHgXtNYdJWdS35Pht.jpg",
-      "overview": "La vidéo virale d’une artiste bulgare de 8 ans, prodige de la peinture, circule sur Internet. Ce phénomène attire l’attention d’un collectionneur. Mihail sera dépêché sur place pour évaluer la valeur de la production de la jeune fille. Il devra retourner pour la première fois dans son pays d’origine, près de 30 ans après l’avoir quitté, et affronter les fantômes de son passé.",
-      "popularity": 1.8704,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Film-1666864",
-      "title": "Viendra la Révolution",
-      "kind": "Film",
-      "releaseDate": "2026-12-09",
-      "poster": "https://image.tmdb.org/t/p/w500/6KJjoZ0qjK2BJeiGm6EFv06HO8E.jpg",
-      "overview": "À travers cinq portraits de ses proches, autant de figures de résistance, Pegah Ahangarani trace le récit intime de sa vie. Puisant dans ses archives personnelles, vidéos familiales, images de manifestations, articles de presse et enregistrements sonores, elle traverse plus de quarante années d’histoire de l’Iran. Des premiers élans de 1979 jusqu’à la guerre déclenchée en 2026, elle tisse un dialogue entre mémoire individuelle et histoire collective, dressant le portrait d’un pays marqué par la répression politique mais porté sans relâche par le désir de liberté et l’espoir d’une révolution.",
-      "popularity": 1.4591,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Film-1670376",
-      "title": "Barça Zou",
-      "kind": "Film",
-      "releaseDate": "2026-12-09",
-      "poster": "https://image.tmdb.org/t/p/w500/rGGfwuAo2qBQINXbTfpNUmqQg74.jpg",
-      "overview": "L’été de leurs dix-huit ans, Emile, Paul, Hascoët et Léo partent à Barcelone, la Mecque du skateboard, pour leurs premières vacances entre potes. Dix ans plus tard, ils s’appellent et se refont le film.",
-      "popularity": 0.8973,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Film-1751823",
-      "title": "Tanger blues",
-      "kind": "Film",
-      "releaseDate": "2026-12-09",
-      "poster": "https://image.tmdb.org/t/p/w500/mXhl3INfIA4UZgKh7vl5Z3ByIot.jpg",
-      "overview": "Elsa Delcourt, une avocate en pleine crise, voit son monde s'effondrer. Après une confrontation violente avec son compagnon, elle décide de partir seule à Tanger. Déterminée à échapper aux attentes qui l'étouffent, son voyage devient plus qu'une simple fuite : c'est une quête de liberté, un bras d'honneur à un monde qui veut la voir rentrer dans le rang.",
-      "popularity": 0.7027,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Film-1372453",
-      "title": "女孩白日夢",
-      "kind": "Film",
-      "releaseDate": "2026-12-09",
-      "poster": "https://image.tmdb.org/t/p/w500/8FGJ8Yt4frgeQIh7rBDNtAvWmNn.jpg",
-      "overview": "Lily, jeune romancière en devenir, procrastine à l'approche de l'obtention de son diplôme. À mesure que les frontières entre les rêves de Lily, sa réalité et le roman qu'elle écrit commencent à se brouiller, elle devra affronter ses peurs les plus profondes — et décider si elle va, si elle veut, aller au bout.",
-      "popularity": 0.4351,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Film-1472431",
-      "title": "TROP CHAUD – KlimaSeniorinnen vs. Switzerland",
-      "kind": "Film",
-      "releaseDate": "2026-12-09",
-      "poster": "https://image.tmdb.org/t/p/w500/qeEwk9UCtNsdZzQIHHaLDh9TYFa.jpg",
+      "poster": "https://image.tmdb.org/t/p/w500/7TpvPzdpEe4DFPHBENLX5FHKPXP.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 0.3151,
+      "popularity": 2.7778,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "anilist-199409-1796781600",
-      "title": "Yi Nian Yongheng 4",
-      "kind": "Animé",
-      "releaseDate": "2026-12-09T02:00:00.000Z",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199409-tZnVTAQ9P6fY.png",
-      "overview": "The fourth and final season of  Yi Nian Yongheng .",
-      "popularity": 824,
-      "source": "AniList",
-      "dateStatus": "Diffusion planifiée"
     },
     {
       "id": "tmdb-Série-270596",
@@ -210,18 +45,7 @@
       "releaseDate": "2026-12-10",
       "poster": "https://image.tmdb.org/t/p/w500/3kfAjdFEwozdlU341uDnyTpqmVh.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 8.2899,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Série-295276",
-      "title": "Matar a un oso",
-      "kind": "Série",
-      "releaseDate": "2026-12-10",
-      "poster": "https://image.tmdb.org/t/p/w500/bRtvuNPAfmDeIVSEvbL6vCqwvCp.jpg",
-      "overview": "Synopsis à venir.",
-      "popularity": 2.9219,
+      "popularity": 9.7772,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -232,29 +56,18 @@
       "releaseDate": "2026-12-10",
       "poster": "https://image.tmdb.org/t/p/w500/AiiQODMn4rRUOCrIYEABnKyqbnD.jpg",
       "overview": "Après 30 ans de succès inégalé et d’exposition médiatique incessante, Justin Timberlake fait le point sur sa vie actuelle, les scandales, les gros titres et les conséquences d’un rythme effréné.",
-      "popularity": 2.8395,
+      "popularity": 3.3955,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
     {
-      "id": "tmdb-Série-314424",
-      "title": "Grand Hotel aan Zee",
+      "id": "tmdb-Série-295276",
+      "title": "Matar a un oso",
       "kind": "Série",
       "releaseDate": "2026-12-10",
-      "poster": "",
+      "poster": "https://image.tmdb.org/t/p/w500/bRtvuNPAfmDeIVSEvbL6vCqwvCp.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 2.5226,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Film-1860772",
-      "title": "All in Blue",
-      "kind": "Film",
-      "releaseDate": "2026-12-10",
-      "poster": "https://image.tmdb.org/t/p/w500/o3tQ5g2Vi8eBM4a6JrKiHBym6sC.jpg",
-      "overview": "Kamel rêve de gagner les Worlds de League of Legends. Ne pouvant y parvenir comme joueur, il crée la Karmine Corp, une équipe devenue un phénomène majeur de l’esport européen. Entre ambition, aventure humaine et ferveur collective, son histoire devient celle de toute une communauté.",
-      "popularity": 0.2493,
+      "popularity": 2.8322,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -265,7 +78,7 @@
       "releaseDate": "2026-12-10T15:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx200929-dx3hnftE7K7C.jpg",
       "overview": "The curtains rise on a new mystery surrounding a secret treasure hidden in a city on the water.  \n\nThe emperor gives Jinshi an order. He must grant the final wish of a concubine who passed away five years ago by returning her to her homeland. In order to return her to her family, Jinshi examines the remains, only to discover that they’re in pristine condition. She’s beautiful, as if she were still alive. To solve the mystery of the remains, Jinshi drags Maomao along on a journey to Binan-shu, the southern province ruled by the Bi clan.  \n\nThey arrive at a bustling city on the water. Maomao is excited to see herbs and medicines she has never seen before, but tensions are high in the area, as pirates are viciously trying to find the treasure their late leader hid away.  \n\n “I hope nothing happens...” \n  \nJinshi’s premonition comes true. On the day of the concubine’s funeral, a huge incident occurs, triggering a chain of events that nobody could see coming.  \n\n(Source: Crunchyroll)",
-      "popularity": 34957,
+      "popularity": 35006,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -276,7 +89,7 @@
       "releaseDate": "2026-12-10T15:26:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx180136-gtMTCRlOD4OE.jpg",
       "overview": "Born into a prestigious family of master swordsmen, Elymas Edvaughn’s future shatters when he awakens the so-called “defective” Heavy Knight class. Disowned and cast out, he regains memories of another life—and realizes this world mirrors a VR game he once mastered. Armed with knowledge no one else possesses, he sets out to rewrite his fate and prove the strength of the “weakest” class. \n \n(Source: Crunchyroll)",
-      "popularity": 81323,
+      "popularity": 81459,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -287,7 +100,7 @@
       "releaseDate": "2026-12-11",
       "poster": "https://image.tmdb.org/t/p/w500/5SzLNVXBqpukDEwYkkocXZy8dd.jpg",
       "overview": "Une série historique retraçant la naissance de l'industrie du divertissement coréenne et son essor depuis la guerre de Corée jusqu'aux années 1980.",
-      "popularity": 8.6391,
+      "popularity": 8.9111,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -298,7 +111,7 @@
       "releaseDate": "2026-12-11",
       "poster": "https://image.tmdb.org/t/p/w500/iy1GQuLSNT7Opxs36WXzWDmh1OZ.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 3.4678,
+      "popularity": 3.9484,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -309,29 +122,7 @@
       "releaseDate": "2026-12-11",
       "poster": "https://image.tmdb.org/t/p/w500/5bu2JTptdQDvw4mT3vzHTfV41D2.jpg",
       "overview": "La série revisite un grand classique. On y retrouve Garfield et Jon Arbuckle installés en pleine ville, entourés de visages familiers et de nouveaux personnages hauts en couleur. Inspirée de la célèbre bande dessinée de Jim Davis, elle plonge le matou dans un monde qui refuse obstinément de le laisser tranquille, et il y garde tout son sarcasme, son égoïsme et sa paresse assumée. Qu’il soit en quête de son prochain repas, qu’il esquive la moindre corvée ou qu’il change une journée banale en aventure complètement absurde, Garfield mène sa vie comme il l’entend. Humour mordant, situations délirantes et lasagnes à volonté : voici Garfield plus Garfield que jamais.",
-      "popularity": 3.4382,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Film-1858319",
-      "title": "L'Affaire Charles Dexter Ward",
-      "kind": "Film",
-      "releaseDate": "2026-12-11",
-      "poster": "",
-      "overview": "Ville d'Arkham, Novembre 1913. Philip, étudiant de l'Université Miskatonic, a rendez-vous chez son professeur, Monsieur Charles Dexter Ward. Intimidé et impressionné par ce dernier, ce jeune curieux va chercher à comprendre s'il a affaire à un connaisseur de l'occulte ou simplement à un homme fou.",
-      "popularity": 0.5507,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Film-1712600",
-      "title": "Créatures de Papier",
-      "kind": "Film",
-      "releaseDate": "2026-12-12",
-      "poster": "",
-      "overview": "Sans savoir qu’ils sont tous deux liés à Capucine, Henri et Charles débattent de personnages historiques et littéraires dans une librairie parisienne.",
-      "popularity": 0.2414,
+      "popularity": 3.261,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -342,7 +133,7 @@
       "releaseDate": "2026-12-12T01:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx214260-m2fg5OwduwSt.jpg",
       "overview": "In the chaotic times, demons and monsters roam freely, and treacherous officials are in power. With the invasion of the Netherworld, both humans and Netherworld beings wreak havoc on the mortal world, and the wild gods who work for the Netherworld bully the common people. Enraged, Xu Ying, a snake-catcher, rebels and commits the sin of killing a god, and also takes out an incompetent court official. Hunted down by the two realms, his fleeing begins...  (Source: iQ)",
-      "popularity": 576,
+      "popularity": 579,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -353,7 +144,7 @@
       "releaseDate": "2026-12-12T07:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b966-QUCdKAk4ls9J.jpg",
       "overview": "Crayon Shin-chan follows the wacky antics and adventures of five-year-old Shinnosuke \"Shin\" Nohara and his parents, neighbors, and friends and is set in Kasukabe, Saitama Prefecture, Japan.  \nMany of the jokes in the series stem from Shin-chan's occasionally weird, unnatural and inappropriate use of language, as well as from his inappropriate behavior. A typical gag involves Shin-chan confounding his parents by using the wrong phrase for the occasion; for example, saying \"Welcome back!\" instead of \"I am back!\" when he comes home.  \nDuring the beginning of the series, the TV show was mostly based on the storyline in the original manga. As the show progressed, more and more episodes became anime-original.",
-      "popularity": 20589,
+      "popularity": 20590,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -364,7 +155,7 @@
       "releaseDate": "2026-12-12T08:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b8687-bBnJMGnih4PT.jpg",
       "overview": "A new Doraemon series produced by the same team as the 1979 series (in association with Studio Pierrot) with new voice actors and staff and updated character designs.",
-      "popularity": 8193,
+      "popularity": 8197,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -378,17 +169,6 @@
       "popularity": 709,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
-    },
-    {
-      "id": "tmdb-Film-1863028",
-      "title": "L'Apogée",
-      "kind": "Film",
-      "releaseDate": "2026-12-13",
-      "poster": "https://image.tmdb.org/t/p/w500/1VtRcmYUTCHPJ1uyh9exFpLTjN0.jpg",
-      "overview": "Du sommet du Mont-Blanc jusqu'à Marseille, Clément Bois s'engage dans un défi hors norme : l'APEX, un triathlon XXL de 105 km de trail, 15 km de natation et 520 km de cyclisme. Cinq jours d'effort pour relier les sommets aux rivages, et repousser les limites du corps humain grâce à la force du collectif.  Au fil des kilomètres, une autre réalité se dessine : toute l'énergie dépensée par Clément durant ces 105 heures d'effort équivaut à celle contenue dans un seul litre d'essence. Un chiffre vertigineux qui invite à questionner notre rapport à l'énergie et notre manière de la consommer.",
-      "popularity": 0.2395,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
     },
     {
       "id": "anilist-206523-1797121800",
@@ -430,7 +210,7 @@
       "releaseDate": "2026-12-13T09:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2406-nP8NIct9Sci3.jpg",
       "overview": "The main character is a mother named Sazae-san. She lives in a house with her husband, her kid, her siblings and her parents. The show is the ultimate family program and tends to follow traditional themes. Think of this show as the Japanese equivalent to \"The Partridge Family\" and you'll get a good feel for this show's atmosphere. Don't expect to see things like violence, swearing, kung-fu action or magical girls. The plots are more like \"Today, Sazae-san goes to the new mall and gets lost\". Such \"boring\" plotlines and the simplistic art are often a turn-off to non-Japanese audiences, but most Japanese find the show incredibly good. As a result, it continues to be one of the top ratings grabbers on TV and is one of the few anime that is considered \"acceptable\" by adults.",
-      "popularity": 2590,
+      "popularity": 2591,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -441,7 +221,7 @@
       "releaseDate": "2026-12-13T15:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209463-Yxk2q10RXgg8.jpg",
       "overview": "On her way home from school one day, Noriko is unexpectedly plunged into a strange and extraordinary fantasy world. Her troubles compound exponentially when she is rescued and befriended by a handsome young man by the name of Izark. He may be brave and courageous, but inside Izark lurks the darkest evil imaginable. And according to an ancient prophecy, Noriko possesses the power to unleash that evil. Now, inexorably bound together, these two unlikely allies must navigate a world both wondrous and hostile.\n  \n(Source: VIZ Media)",
-      "popularity": 6903,
+      "popularity": 6923,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -452,7 +232,7 @@
       "releaseDate": "2026-12-14",
       "poster": "https://image.tmdb.org/t/p/w500/u4PzCIWiuGk8sKDVavJhZIaOwcE.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 3.6731,
+      "popularity": 4.2646,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -463,29 +243,7 @@
       "releaseDate": "2026-12-14",
       "poster": "https://image.tmdb.org/t/p/w500/iVYiUuw0ygDOKHfP3I8ygrCPCAW.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 2.4709,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Film-1848826",
-      "title": "L'inspecteur Jean-Bernard et la mauvaise fréquence",
-      "kind": "Film",
-      "releaseDate": "2026-12-14",
-      "poster": "https://image.tmdb.org/t/p/w500/45TpNn4ZN6XwPEiiel2fzehGmpW.jpg",
-      "overview": "Lorsqu’une perturbation mystérieuse brouille les ondes et sème le trouble, l'inspecteur Jean-Bernard est appelé pour enquêter. Entre relevés techniques, équipements scientifiques de pointe et indices captés au bout du fil, parviendra-t-il à rétablir la bonne fréquence avant qu'il ne soit trop tard ?",
-      "popularity": 0.1156,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Film-1822138",
-      "title": "Les Feuilles Mortes",
-      "kind": "Film",
-      "releaseDate": "2026-12-14",
-      "poster": "",
-      "overview": "Oh, je voudrais tant que tu te souviennes  Des jours heureux où nous étions amis  En ce temps-là, la vie était plus belle  Et le soleil plus brûlant qu'aujourd'hui",
-      "popularity": 0.0688,
+      "popularity": 2.76,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -496,7 +254,7 @@
       "releaseDate": "2026-12-14T02:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137653-1wHbCVvABGOr.png",
       "overview": "It tells the story of Wang Lin, an ordinary young man in the countryside, who is moved by his heart and cultivates against immortality. His pursuit is not only for longevity, but also for getting rid of the ants behind it. He firmly believed in human beings and entered the path of cultivation with mediocre qualifications. After experiencing ups and downs, with his wise mind, he gradually reached the pinnacle and became famous in the cultivation world with his own strength. \n \n(Source: WeTV)",
-      "popularity": 6971,
+      "popularity": 6977,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -507,7 +265,7 @@
       "releaseDate": "2026-12-15",
       "poster": "https://image.tmdb.org/t/p/w500/e1hj14Ry0CnYeZfcheKbpt2LXXz.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 34.0679,
+      "popularity": 38.18,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -518,29 +276,7 @@
       "releaseDate": "2026-12-15",
       "poster": "https://image.tmdb.org/t/p/w500/9T8W30rtKmoXctAUJn4UaAqEXBX.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 2.7733,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Série-331822",
-      "title": "Sunshine Girls",
-      "kind": "Série",
-      "releaseDate": "2026-12-15",
-      "poster": "https://image.tmdb.org/t/p/w500/kH9nmA3spXyBqJ6UaWtFL23sB8Y.jpg",
-      "overview": "Synopsis à venir.",
-      "popularity": 2.4533,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Film-1860766",
-      "title": "La Voie de la Nature : L'appel de l'hygiénisme",
-      "kind": "Film",
-      "releaseDate": "2026-12-15",
-      "poster": "",
-      "overview": "L'hygiénisme est la discipline mère de la naturopathie. alors que celle-ci est aujourd'hui de plus en plus connue et médiatisée, cette diffusion a fait oublier ses racines. ce documentaire se propose de revenir aux bases, de raconter l'hygiénisme depuis ses origines il y a un siècle jusqu'à aujourd'hui. éditeur, auteur, réalisateur et figure de l'hygiénisme francophone depuis quinze ans, fabien moine recueille la parole de douze intervenants, parmi lesquels monique poupart, alain mosseri (fils d'albert mosseri), julien allaire, raphaël pérez, éric darche et pierre dufraisse, dans la filiation de figures comme désiré mérien. le film rend aussi hommage à des pionniers disparus : albert mosseri, le docteur paul carton et andré passebecq.",
-      "popularity": 0.1285,
+      "popularity": 2.8588,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -562,7 +298,7 @@
       "releaseDate": "2026-12-15T23:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b204656-KXjxVB4bBhl8.jpg",
       "overview": "Shark Meow is an orange tabby kitty who wears a shark suit. \nA little clumsy and always taking things at their own cozy pace, \nbut every day with their best kitty friends — and the rescued baby kitty, Little Meow — \nis filled with unexpected little mishaps and sweet adventures.  \n \nA sunny warm spot in the park, the sparkle of the sea, \nsteam rising from freshly roasted sweet potatoes, \nthe fluttery feeling of the first snowfall… \nThese small everyday moments fill their world with warmth and delight.\n   \nYou can’t help but smile and think, “So true!” \nA soft and snuggly kitty anime that brings joy to everyday moments. \n \n(Source: QTORY Channel)",
-      "popularity": 976,
+      "popularity": 977,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -573,7 +309,7 @@
       "releaseDate": "2026-12-16",
       "poster": "https://image.tmdb.org/t/p/w500/xKkL4f32x48xDD9Js7OAeHaAp4S.jpg",
       "overview": "Les Avengers, les Wakandais, les Quatre Fantastiques, les New Avengers et les X-Men, tous héros issus de trois univers distincts se retrouvent sur une trajectoire de collision mortelle et font face à une menace existentielle sans précédent, comme ils n'en ont jamais rencontré auparavant, le Docteur Doom.",
-      "popularity": 332.1179,
+      "popularity": 336.7208,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -584,7 +320,7 @@
       "releaseDate": "2026-12-16",
       "poster": "https://image.tmdb.org/t/p/w500/kAGuZsiwtwerp1ilWBBLqpWuQ6W.jpg",
       "overview": "L'empereur Paul Atraides fait face aux retombées de son ascensions au pouvoir alors que des complots politiques et une guerre sainte à l'échelle de la galaxie mettent en danger l'avenir que lui seul peut voir.",
-      "popularity": 110.9755,
+      "popularity": 110.4682,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -595,18 +331,7 @@
       "releaseDate": "2026-12-16",
       "poster": "https://image.tmdb.org/t/p/w500/ttsFxxHKwCHrtAGJt58rpNqHdFw.jpg",
       "overview": "Espagne 1932, 1937, 2017. Trois hommes. Trois époques. Un même fil invisible de désir, de douleur et d'héritage. LA BOLA NEGRA traverse le temps pour révéler ce qui les unit.",
-      "popularity": 48.6542,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Film-1455247",
-      "title": "Je vois des immeubles tomber comme la foudre",
-      "kind": "Film",
-      "releaseDate": "2026-12-16",
-      "poster": "https://image.tmdb.org/t/p/w500/74i91K9bufHaMJ4LslBWk7CrNbt.jpg",
-      "overview": "Cinq amis. Cinq vies. D'innombrables espoirs. Patrick, Shiv, Rian, Oli et Conor ont grandi à Birmingham. Ils jouaient ensemble, séchaient les cours ensemble et rêvaient ensemble du futur. Aujourd'hui, ils ont trente ans et sont rattrapés par le quotidien. Seul Rian a quitté la ville et fait fortune à Londres. Quand il revient s’installer à Birmingham, les secrets enfouis refont surface.",
-      "popularity": 3.5331,
+      "popularity": 49.5229,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -617,7 +342,18 @@
       "releaseDate": "2026-12-16",
       "poster": "https://image.tmdb.org/t/p/w500/xa7hEJZnivH7MQlP5ytC9KkTttO.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 2.6536,
+      "popularity": 6.2336,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Film-1455247",
+      "title": "Je vois des immeubles tomber comme la foudre",
+      "kind": "Film",
+      "releaseDate": "2026-12-16",
+      "poster": "https://image.tmdb.org/t/p/w500/74i91K9bufHaMJ4LslBWk7CrNbt.jpg",
+      "overview": "Cinq amis. Cinq vies. D'innombrables espoirs. Patrick, Shiv, Rian, Oli et Conor ont grandi à Birmingham. Ils jouaient ensemble, séchaient les cours ensemble et rêvaient ensemble du futur. Aujourd'hui, ils ont trente ans et sont rattrapés par le quotidien. Seul Rian a quitté la ville et fait fortune à Londres. Quand il revient s’installer à Birmingham, les secrets enfouis refont surface.",
+      "popularity": 3.3674,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -628,7 +364,7 @@
       "releaseDate": "2026-12-16",
       "poster": "https://image.tmdb.org/t/p/w500/84zJwdVV4fl3o9ex7oTV9pFV5Ge.jpg",
       "overview": "Vincent est le fils orphelin du dernier chanteur de baleines, dont le chant magique protégeait autrefois les océans. Hanté par la perte de ses parents, Vincent doute de ses propres capacités. Lorsque le monstrueux Léviathan s'échappe d'un iceberg en train de fondre, menaçant toute la vie marine, Vincent doit trouver son propre chant pour arrêter la menace.",
-      "popularity": 2.1794,
+      "popularity": 2.3545,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -639,7 +375,7 @@
       "releaseDate": "2026-12-16",
       "poster": "https://image.tmdb.org/t/p/w500/7jRPTuYdxXXRLddO4FQG22axu9e.jpg",
       "overview": "Dans les ruelles de Séville, Salva, Belén et leur bande de gamins des rues vont affronter tous les dangers pour éloigner la menace qui plane sur Carmen, jeune femme libre et flamboyante. Le destin de Carmen, oiseau rebelle, est entre leurs mains.",
-      "popularity": 1.8258,
+      "popularity": 1.8392,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -650,7 +386,7 @@
       "releaseDate": "2026-12-16",
       "poster": "https://image.tmdb.org/t/p/w500/yv8VgRmggUXbNtz7qbiVetww5Xr.jpg",
       "overview": "Mexico, début des années 90. Bruno grandit dans une famille joyeuse et insouciante. Le jour de ses onze ans, il apprend que son père est malade, mais tout le monde continue à chanter et danser pour conjurer le sort, comme dans une chanson de salsa. Trente ans plus tard, Bruno filme. Il cherche à se souvenir de ces six mois dans la maison rose et bleue de son enfance.",
-      "popularity": 1.2284,
+      "popularity": 1.365,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -661,7 +397,7 @@
       "releaseDate": "2026-12-16",
       "poster": "https://image.tmdb.org/t/p/w500/wPMofaJvicrgXNS1vlxrBsyKaaG.jpg",
       "overview": "Slimane, un vieux routier fatigué et malade, et Smaïn, son rippeur, ont pour mission de convoyer une cargaison au fin fond du Sahara algérien. En route, ils se font violemment agresser et dérober leur camion. Anna, une jeune chercheuse universitaire, et Sofiane, son compagnon de voyage, découvrent bientôt les deux hommes agonisants et leur portent secours...",
-      "popularity": 0.8059,
+      "popularity": 0.8279,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -672,7 +408,7 @@
       "releaseDate": "2026-12-16",
       "poster": "https://image.tmdb.org/t/p/w500/A5MjyJwP9PrfqlHw5iKUWykQyOn.jpg",
       "overview": "Simon détient un secret capable de faire vaciller la société moderne : un code permettant de  contrôler le cerveau humain. Traqué, il trouve refuge au Musée d’Orsay, l’une des dernières « zones sûres » de Paris dans un monde soumis à une surveillance numérique totale.",
-      "popularity": 0.5361,
+      "popularity": 0.6211,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -683,9 +419,20 @@
       "releaseDate": "2026-12-16",
       "poster": "https://image.tmdb.org/t/p/w500/ipUkp91g69pvnPmzX6vTZXCZFlO.jpg",
       "overview": "Dans quelques heures, seize apprenti.e.s acteur.i.ces joueront leur dernier spectacle. Pendant deux ans, ils auront joué, rêvé, douté, ri et pleuré ensemble, ils auront fait famille. Ce soir ils se quittent, refermant devant nos yeux le chapitre d’une jeunesse bouleversante. Dernières lueurs de l’enfance, si tant est qu’elles disparaissent un jour.",
-      "popularity": 0.1879,
+      "popularity": 0.1584,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "anilist-199409-1797386400",
+      "title": "Yi Nian Yongheng 4",
+      "kind": "Animé",
+      "releaseDate": "2026-12-16T02:00:00.000Z",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199409-tZnVTAQ9P6fY.png",
+      "overview": "The fourth and final season of  Yi Nian Yongheng .",
+      "popularity": 830,
+      "source": "AniList",
+      "dateStatus": "Diffusion planifiée"
     },
     {
       "id": "tmdb-Série-291074",
@@ -694,7 +441,7 @@
       "releaseDate": "2026-12-17",
       "poster": "https://image.tmdb.org/t/p/w500/xG2uaXJfosfKPUzO3ZkaOgECvYy.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 6.1304,
+      "popularity": 6.0362,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -705,7 +452,18 @@
       "releaseDate": "2026-12-17",
       "poster": "https://image.tmdb.org/t/p/w500/3L8El6VH4CL1pdz9JgnGsHXeGra.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 4.1202,
+      "popularity": 4.5097,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Série-341985",
+      "title": "عروق الملح",
+      "kind": "Série",
+      "releaseDate": "2026-12-17",
+      "poster": "https://image.tmdb.org/t/p/w500/tUFAy5HDUztZ098ICRR9RLQu2ZG.jpg",
+      "overview": "Synopsis à venir.",
+      "popularity": 3.1438,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -716,29 +474,7 @@
       "releaseDate": "2026-12-17",
       "poster": "https://image.tmdb.org/t/p/w500/woKoBzADQDl6roxcCERAnGLgYf9.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 3.028,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Série-320759",
-      "title": "Sonra Gözler Görür",
-      "kind": "Série",
-      "releaseDate": "2026-12-17",
-      "poster": "https://image.tmdb.org/t/p/w500/k9SMusl7aw4yLe4n4s58c9pYmTO.jpg",
-      "overview": "Synopsis à venir.",
-      "popularity": 2.8571,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Série-305156",
-      "title": "ลุ่มหลง",
-      "kind": "Série",
-      "releaseDate": "2026-12-17",
-      "poster": "https://image.tmdb.org/t/p/w500/sUU0IiCvSwHgo1YrPmVh3k32lh.jpg",
-      "overview": "Synopsis à venir.",
-      "popularity": 2.5977,
+      "popularity": 3.1225,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -749,7 +485,7 @@
       "releaseDate": "2026-12-17",
       "poster": "https://image.tmdb.org/t/p/w500/2oUJBKP7TcoQlUyCTUmzT6bFLvd.jpg",
       "overview": "Le séjour touchant à sa fin, les équipes préparent une projection de clôture et la venue d'une invitée spéciale. Les dernières rénovations se mêlent au quotidien rythmé des membres de l'association française, devenu.e.s notamment professeur.e.s de soutien à l'école primaire. Entre travail, activités journalières et expériences culturelles, le temps restant devient synonyme de jeux de société, de moments partagés et de découverte de l'histoire de la ville de Mboro.",
-      "popularity": 0.2118,
+      "popularity": 0.5284,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -760,7 +496,7 @@
       "releaseDate": "2026-12-17T15:26:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx180136-gtMTCRlOD4OE.jpg",
       "overview": "Born into a prestigious family of master swordsmen, Elymas Edvaughn’s future shatters when he awakens the so-called “defective” Heavy Knight class. Disowned and cast out, he regains memories of another life—and realizes this world mirrors a VR game he once mastered. Armed with knowledge no one else possesses, he sets out to rewrite his fate and prove the strength of the “weakest” class. \n \n(Source: Crunchyroll)",
-      "popularity": 81323,
+      "popularity": 81459,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -771,7 +507,7 @@
       "releaseDate": "2026-12-18",
       "poster": "https://image.tmdb.org/t/p/w500/9wNdTWthGpTZZaOBKlO07pK77pU.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 8.0392,
+      "popularity": 7.8732,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -782,7 +518,7 @@
       "releaseDate": "2026-12-18",
       "poster": "https://image.tmdb.org/t/p/w500/5NKLXNjgyeVDnHflwwN6ZE4qpcV.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 3.5325,
+      "popularity": 3.2802,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -793,7 +529,7 @@
       "releaseDate": "2026-12-19T01:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx214260-m2fg5OwduwSt.jpg",
       "overview": "In the chaotic times, demons and monsters roam freely, and treacherous officials are in power. With the invasion of the Netherworld, both humans and Netherworld beings wreak havoc on the mortal world, and the wild gods who work for the Netherworld bully the common people. Enraged, Xu Ying, a snake-catcher, rebels and commits the sin of killing a god, and also takes out an incompetent court official. Hunted down by the two realms, his fleeing begins...  (Source: iQ)",
-      "popularity": 576,
+      "popularity": 579,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -804,7 +540,7 @@
       "releaseDate": "2026-12-19T07:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b966-QUCdKAk4ls9J.jpg",
       "overview": "Crayon Shin-chan follows the wacky antics and adventures of five-year-old Shinnosuke \"Shin\" Nohara and his parents, neighbors, and friends and is set in Kasukabe, Saitama Prefecture, Japan.  \nMany of the jokes in the series stem from Shin-chan's occasionally weird, unnatural and inappropriate use of language, as well as from his inappropriate behavior. A typical gag involves Shin-chan confounding his parents by using the wrong phrase for the occasion; for example, saying \"Welcome back!\" instead of \"I am back!\" when he comes home.  \nDuring the beginning of the series, the TV show was mostly based on the storyline in the original manga. As the show progressed, more and more episodes became anime-original.",
-      "popularity": 20589,
+      "popularity": 20590,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -815,7 +551,7 @@
       "releaseDate": "2026-12-19T08:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b8687-bBnJMGnih4PT.jpg",
       "overview": "A new Doraemon series produced by the same team as the 1979 series (in association with Studio Pierrot) with new voice actors and staff and updated character designs.",
-      "popularity": 8193,
+      "popularity": 8197,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -829,6 +565,17 @@
       "popularity": 709,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
+    },
+    {
+      "id": "tmdb-Série-342307",
+      "title": "告解",
+      "kind": "Série",
+      "releaseDate": "2026-12-20",
+      "poster": "https://image.tmdb.org/t/p/w500/1Lkx8PLlpe2NEV18OKTyZIpMpxW.jpg",
+      "overview": "Synopsis à venir.",
+      "popularity": 3.0593,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
     },
     {
       "id": "anilist-206523-1797726600",
@@ -870,7 +617,7 @@
       "releaseDate": "2026-12-20T09:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2406-nP8NIct9Sci3.jpg",
       "overview": "The main character is a mother named Sazae-san. She lives in a house with her husband, her kid, her siblings and her parents. The show is the ultimate family program and tends to follow traditional themes. Think of this show as the Japanese equivalent to \"The Partridge Family\" and you'll get a good feel for this show's atmosphere. Don't expect to see things like violence, swearing, kung-fu action or magical girls. The plots are more like \"Today, Sazae-san goes to the new mall and gets lost\". Such \"boring\" plotlines and the simplistic art are often a turn-off to non-Japanese audiences, but most Japanese find the show incredibly good. As a result, it continues to be one of the top ratings grabbers on TV and is one of the few anime that is considered \"acceptable\" by adults.",
-      "popularity": 2590,
+      "popularity": 2591,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -881,9 +628,20 @@
       "releaseDate": "2026-12-20T15:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209463-Yxk2q10RXgg8.jpg",
       "overview": "On her way home from school one day, Noriko is unexpectedly plunged into a strange and extraordinary fantasy world. Her troubles compound exponentially when she is rescued and befriended by a handsome young man by the name of Izark. He may be brave and courageous, but inside Izark lurks the darkest evil imaginable. And according to an ancient prophecy, Noriko possesses the power to unleash that evil. Now, inexorably bound together, these two unlikely allies must navigate a world both wondrous and hostile.\n  \n(Source: VIZ Media)",
-      "popularity": 6903,
+      "popularity": 6923,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
+    },
+    {
+      "id": "tmdb-Film-1858298",
+      "title": "Sommes-nous seules dans l'univers ?",
+      "kind": "Film",
+      "releaseDate": "2026-12-21",
+      "poster": "",
+      "overview": "Six courts métrages, six chansons, zéro bonne raison de ne pas y aller. Pour survivre aux fêtes, au froid, aux films de famille et à la famille elle-même, Miyu Distribution vous invite à passer le jour le plus court en chanson. Depuis l'espace, le futur ou un karaoké post-apocalyptique, cette anthologie de courts métrages d'animation musicaux pour adultes vous promet au moins ça : sortir de là avec une chanson en tête.",
+      "popularity": 0.5823,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
     },
     {
       "id": "anilist-137653-1797818400",
@@ -892,7 +650,7 @@
       "releaseDate": "2026-12-21T02:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137653-1wHbCVvABGOr.png",
       "overview": "It tells the story of Wang Lin, an ordinary young man in the countryside, who is moved by his heart and cultivates against immortality. His pursuit is not only for longevity, but also for getting rid of the ants behind it. He firmly believed in human beings and entered the path of cultivation with mediocre qualifications. After experiencing ups and downs, with his wise mind, he gradually reached the pinnacle and became famous in the cultivation world with his own strength. \n \n(Source: WeTV)",
-      "popularity": 6971,
+      "popularity": 6977,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -903,7 +661,7 @@
       "releaseDate": "2026-12-22",
       "poster": "",
       "overview": "Synopsis à venir.",
-      "popularity": 4.9227,
+      "popularity": 4.9582,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -925,7 +683,7 @@
       "releaseDate": "2026-12-23",
       "poster": "https://image.tmdb.org/t/p/w500/kFR4ItqqxZM39agxutDU8GJjBLe.jpg",
       "overview": "L'incroyable histoire vraie d'un acteur inconnu, animé par une conviction inébranlable : il n'était pas seulement destiné à écrire Rocky, il était destiné à être Rocky Balboa.Après avoir écrit le scénario de Rocky, Sylvester Stallone fait le pari le plus risqué de sa vie en misant tout sur lui-même. Il tient bon face à des obstacles insurmontables et refuse de transiger sur un point essentiel : il incarnera le rôle principal. Son audace, sa détermination et sa persévérance seront à l'origine de l'un des films les plus inspirants de tous les temps.",
-      "popularity": 29.5318,
+      "popularity": 30.5049,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -936,7 +694,7 @@
       "releaseDate": "2026-12-23",
       "poster": "https://image.tmdb.org/t/p/w500/xGWD6Fk3oREh7Wqhkc48oaKHSrn.jpg",
       "overview": "À Noël, Dwayne Johnson, Kevin Hart, Jack Black et Karen Gillan reprennent du service dans JUMANJI : BIENVENUE DANS NOTRE MONDE, le chapitre final de la trilogie phénomène. Nos héros pensaient avoir définitivement laissé derrière eux les jungles imprévisibles de Jumanji. Mais le jeu a évolué : il s'affranchit désormais de sa console pour envahir le monde réel, semant le chaos sur son passage.",
-      "popularity": 25.9013,
+      "popularity": 26.8578,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -947,7 +705,7 @@
       "releaseDate": "2026-12-23",
       "poster": "https://image.tmdb.org/t/p/w500/fzbkRRQYPfDn5iWHGo4rKFpyDXg.jpg",
       "overview": "En cette période de fêtes de fin d’année, un Angry Bird va devoir relever son plus grand défi : survivre à la paternité… tout en sauvant le monde !.",
-      "popularity": 19.6374,
+      "popularity": 20.2554,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -956,9 +714,9 @@
       "title": "The Baltimorons - Noël à Baltimore",
       "kind": "Film",
       "releaseDate": "2026-12-23",
-      "poster": "https://image.tmdb.org/t/p/w500/yZWcrfj3mFf9LGItIFwa7DSkedz.jpg",
+      "poster": "https://image.tmdb.org/t/p/w500/fYzKSqz29Lr08j7g49EhPV8XsSX.jpg",
       "overview": "La veille de Noël, Cliff, humoriste qui se relève doucement d’une grosse dépression, se casse une dent. Il se rend chez Didi, dentiste de garde et fraîchement divorcée. Par un concours de circonstances, leur rencontre se transforme en odyssée urbaine dans les rues glacées de Baltimore. Entre rencontres improbables et aveux désarmants, Didi et Cliff font durer leur virée jusqu’au bout de la nuit.",
-      "popularity": 1.8992,
+      "popularity": 2.0223,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -969,7 +727,7 @@
       "releaseDate": "2026-12-23",
       "poster": "https://image.tmdb.org/t/p/w500/oLHoTyRtVUkWMyacneDmM0SYf5F.jpg",
       "overview": "1982. Eddie est une actrice qui a eu son heure de gloire américaine. Accompagnée de Valentina, sa fidèle maquilleuse, elle accepte le rôle principal d’un film de science-fiction tourné à Rome, qui pourrait bien être son ultime film...",
-      "popularity": 1.7365,
+      "popularity": 1.7555,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -980,7 +738,7 @@
       "releaseDate": "2026-12-23",
       "poster": "https://image.tmdb.org/t/p/w500/WXvo64J78OGrqZko0t0DWWgavY.jpg",
       "overview": "Édimbourg, 1810. Deux enseignantes voient leur vie basculer lorsqu'une de leurs élèves les accuse d'entretenir une liaison amoureuse.",
-      "popularity": 1.256,
+      "popularity": 1.4805,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -991,7 +749,7 @@
       "releaseDate": "2026-12-23",
       "poster": "https://image.tmdb.org/t/p/w500/sDFIn7LhQiCASImiXvtA2XehL7c.jpg",
       "overview": "Singapour, aujourd’hui. Junyang, 21 ans, est amoureux d’une jeune fille timide et rêve sa vie sans accomplir grand-chose. Son père, un veuf qui travaille dur pour les faire vivre, courtise une femme exubérante. Ensemble, les deux générations devront cohabiter et réinventer une famille.",
-      "popularity": 1.1736,
+      "popularity": 1.1641,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1002,7 +760,7 @@
       "releaseDate": "2026-12-23",
       "poster": "https://image.tmdb.org/t/p/w500/axXlvp9dla34Or72Kp44NjeSNxJ.jpg",
       "overview": "Après 14 ans, Hein revient dans son village insulaire, mais la communauté ne le reconnaît pas et exige un procès pour prouver son identité.",
-      "popularity": 0.8756,
+      "popularity": 1.018,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1013,9 +771,20 @@
       "releaseDate": "2026-12-23",
       "poster": "https://image.tmdb.org/t/p/w500/5wgaQK2UVlOYZtjCZJnEFiUvdU8.jpg",
       "overview": "La reconstruction de Beurk a commencé. Pendant que les dragons et leurs dresseurs se chamaillent, Harold et Krokmou doivent imposer leur autorité nouvellement acquise en tant que chef et Alpha. C'est alors que Calder de Nepenthe vient demander leur aide : l'île sur laquelle il vit est frappée de violents tremblements de terre et il se pourrait bien que de terribles dragons aient élu domicile à proximité…",
-      "popularity": 0.4084,
+      "popularity": 0.4206,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "anilist-199409-1797991200",
+      "title": "Yi Nian Yongheng 4",
+      "kind": "Animé",
+      "releaseDate": "2026-12-23T02:00:00.000Z",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199409-tZnVTAQ9P6fY.png",
+      "overview": "The fourth and final season of  Yi Nian Yongheng .",
+      "popularity": 830,
+      "source": "AniList",
+      "dateStatus": "Diffusion planifiée"
     },
     {
       "id": "tmdb-Film-1145110",
@@ -1024,7 +793,7 @@
       "releaseDate": "2026-12-24",
       "poster": "https://image.tmdb.org/t/p/w500/Aq5J3pzesN7WJLIzEkWD2b4FqV9.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 8.1492,
+      "popularity": 8.6763,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1035,7 +804,7 @@
       "releaseDate": "2026-12-24T15:26:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx180136-gtMTCRlOD4OE.jpg",
       "overview": "Born into a prestigious family of master swordsmen, Elymas Edvaughn’s future shatters when he awakens the so-called “defective” Heavy Knight class. Disowned and cast out, he regains memories of another life—and realizes this world mirrors a VR game he once mastered. Armed with knowledge no one else possesses, he sets out to rewrite his fate and prove the strength of the “weakest” class. \n \n(Source: Crunchyroll)",
-      "popularity": 81323,
+      "popularity": 81459,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1046,7 +815,7 @@
       "releaseDate": "2026-12-25",
       "poster": "https://image.tmdb.org/t/p/w500/gGB2SYZl4nYBkzMWs6k7i4xUPqs.jpg",
       "overview": "Il n'y a rien de spécial chez Harry Potter, du moins, c'est ce que sa tante Pétunia lui répète sans cesse. Mais le jour de ses 11 ans, une lettre d'admission à l'école de sorcellerie de Poudlard ouvre à Harry les portes d'un monde caché, fait de magie, d'amitié et d'aventures. Cependant, cette nouvelle vie s'accompagne de grands dangers, alors que Harry doit affronter un ennemi redoutable issu de son passé.\n\nCette série est une nouvelle adaptation des aventures de Harry Potter , décrites dans les romans de J. K. Rowling.",
-      "popularity": 21.534,
+      "popularity": 27.4918,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1057,18 +826,7 @@
       "releaseDate": "2026-12-25",
       "poster": "https://image.tmdb.org/t/p/w500/ouDVIL2Jvh3kfiAzlg0YxGcg5cd.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 3.7409,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Série-334919",
-      "title": "Call the Midwife: Sisters in Arms",
-      "kind": "Série",
-      "releaseDate": "2026-12-25",
-      "poster": "https://image.tmdb.org/t/p/w500/YCH3NPIVeJW9eK2JSnIwv5KEjY.jpg",
-      "overview": "Synopsis à venir.",
-      "popularity": 2.7107,
+      "popularity": 4.4628,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1079,7 +837,7 @@
       "releaseDate": "2026-12-26T01:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx214260-m2fg5OwduwSt.jpg",
       "overview": "In the chaotic times, demons and monsters roam freely, and treacherous officials are in power. With the invasion of the Netherworld, both humans and Netherworld beings wreak havoc on the mortal world, and the wild gods who work for the Netherworld bully the common people. Enraged, Xu Ying, a snake-catcher, rebels and commits the sin of killing a god, and also takes out an incompetent court official. Hunted down by the two realms, his fleeing begins...  (Source: iQ)",
-      "popularity": 576,
+      "popularity": 579,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1090,7 +848,7 @@
       "releaseDate": "2026-12-26T07:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b966-QUCdKAk4ls9J.jpg",
       "overview": "Crayon Shin-chan follows the wacky antics and adventures of five-year-old Shinnosuke \"Shin\" Nohara and his parents, neighbors, and friends and is set in Kasukabe, Saitama Prefecture, Japan.  \nMany of the jokes in the series stem from Shin-chan's occasionally weird, unnatural and inappropriate use of language, as well as from his inappropriate behavior. A typical gag involves Shin-chan confounding his parents by using the wrong phrase for the occasion; for example, saying \"Welcome back!\" instead of \"I am back!\" when he comes home.  \nDuring the beginning of the series, the TV show was mostly based on the storyline in the original manga. As the show progressed, more and more episodes became anime-original.",
-      "popularity": 20589,
+      "popularity": 20590,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1101,7 +859,7 @@
       "releaseDate": "2026-12-26T08:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b8687-bBnJMGnih4PT.jpg",
       "overview": "A new Doraemon series produced by the same team as the 1979 series (in association with Studio Pierrot) with new voice actors and staff and updated character designs.",
-      "popularity": 8193,
+      "popularity": 8197,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1156,7 +914,7 @@
       "releaseDate": "2026-12-27T09:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2406-nP8NIct9Sci3.jpg",
       "overview": "The main character is a mother named Sazae-san. She lives in a house with her husband, her kid, her siblings and her parents. The show is the ultimate family program and tends to follow traditional themes. Think of this show as the Japanese equivalent to \"The Partridge Family\" and you'll get a good feel for this show's atmosphere. Don't expect to see things like violence, swearing, kung-fu action or magical girls. The plots are more like \"Today, Sazae-san goes to the new mall and gets lost\". Such \"boring\" plotlines and the simplistic art are often a turn-off to non-Japanese audiences, but most Japanese find the show incredibly good. As a result, it continues to be one of the top ratings grabbers on TV and is one of the few anime that is considered \"acceptable\" by adults.",
-      "popularity": 2590,
+      "popularity": 2591,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1167,7 +925,7 @@
       "releaseDate": "2026-12-28T02:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137653-1wHbCVvABGOr.png",
       "overview": "It tells the story of Wang Lin, an ordinary young man in the countryside, who is moved by his heart and cultivates against immortality. His pursuit is not only for longevity, but also for getting rid of the ants behind it. He firmly believed in human beings and entered the path of cultivation with mediocre qualifications. After experiencing ups and downs, with his wise mind, he gradually reached the pinnacle and became famous in the cultivation world with his own strength. \n \n(Source: WeTV)",
-      "popularity": 6971,
+      "popularity": 6977,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1189,7 +947,7 @@
       "releaseDate": "2026-12-30",
       "poster": "https://image.tmdb.org/t/p/w500/huEvi7UfPl6pfXNlZPVbvIOb8rb.jpg",
       "overview": "Harry est le dernier pickpocket de New-York.  Alors que l’argent liquide se fait rare, il continue d’exercer son art en toute discrétion.  Un jour, Harry dérobe une mystérieuse clef USB à un jeune mafieux et se retrouve pris en chasse par une dangereuse organisation criminelle…",
-      "popularity": 8.3737,
+      "popularity": 8.7613,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1200,7 +958,7 @@
       "releaseDate": "2026-12-30",
       "poster": "https://image.tmdb.org/t/p/w500/z4WYphWimZ6bjWnaHBRKXeggSp6.jpg",
       "overview": "À Oslo, Thea et Matteo attendent la naissance de leur bébé. Pendant ce temps, à Mumbai, Carlo demande Greta en mariage en public. Sept ans plus tard, à Rome, Matteo joue au tennis lorsque Greta arrive pour un match, vêtue en mariée. Pour lui, c'est le coup de foudre, mais elle vient de se marier. La vie continue et Matteo ne peut pas oublier Greta. Sept ans plus tard, ils se rencontrent à nouveau par hasard. Ils sont tous deux mariés et ont des enfants d'unions précédentes. L'amour les réunit toujours au pire moment. Librement inspiré du recueil de nouvelles \"Legami\" d'Eshkol Nevo.",
-      "popularity": 3.5987,
+      "popularity": 3.6111,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1211,7 +969,7 @@
       "releaseDate": "2026-12-30",
       "poster": "https://image.tmdb.org/t/p/w500/eFEGzt5ICT4d0DUinTMKX3r7wOE.jpg",
       "overview": "Tsubasa et Gyotaro, deux jeunes garçons de huit ans, deviennent inséparables. Isolés dans leur petit monde, ils partagent des moments inoubliables. Mais en grandissant, leur relation bascule, jusqu’à un incident qui les sépare brutalement. Sur plus de vingt-cinq ans, le récit délicat et poignant d’une amitié dont l’écho traverse les années.",
-      "popularity": 1.8239,
+      "popularity": 1.7665,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1222,7 +980,7 @@
       "releaseDate": "2026-12-30",
       "poster": "https://image.tmdb.org/t/p/w500/7fevazXXRQcCMmURid0cqDVKpj6.jpg",
       "overview": "Après plusieurs années de rupture, Myriam, jeune femme de culture musulmane qui grandit à Marseille, renoue durant les vacances d’été avec Eva, issue d’une famille juive. Ensemble, elles vivent leur jeunesse hors des cadres imposés. Mais cet été d’insouciance se fissure lorsqu’un drame bouleverse l’équilibre de leur cercle social et familial, et bientôt, leurs propres destins.",
-      "popularity": 1.2726,
+      "popularity": 1.5207,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1233,7 +991,7 @@
       "releaseDate": "2026-12-30",
       "poster": "https://image.tmdb.org/t/p/w500/cLebcaDS18ZKNxoX4Go4CzJpMul.jpg",
       "overview": "Quand Paul Chardonnet, riche et charismatique entrepreneur meurt dans le crash de son jet privé. Sa veuve Sarah se retrouve brutalement seule à la tête de l’empire familial. Mais pour cette mère de trois enfants, la situation s'aggrave encore avec l'arrivée de François Schneider, un détective mandaté par une compagnie d’assurance, et spécialisé dans les disparitions : si la mort de Paul Chardonnet ne s’avérait pas accidentelle, sa société se verrait refusée la colossale prime d’assurance promise. À mesure que l'enquête avance, Sarah découvre alors que l’accident tragique de son mari ne manque pas de zones d’ombres…",
-      "popularity": 1.0541,
+      "popularity": 1.1917,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1244,18 +1002,7 @@
       "releaseDate": "2026-12-30",
       "poster": "https://image.tmdb.org/t/p/w500/vOJiqwnFWvsXDpQVr5NaAAd4ZsH.jpg",
       "overview": "Un fils, une mère, leur famille et 9 temples. Le temps d’une journée, un pèlerinage qui raconte le cycle des saisons de la vie.",
-      "popularity": 0.9537,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Film-1318811",
-      "title": "White Snail",
-      "kind": "Film",
-      "releaseDate": "2026-12-30",
-      "poster": "https://image.tmdb.org/t/p/w500/83rYcR2iGAiYIvGrn67OmitMABw.jpg",
-      "overview": "Une mannequin biélorusse rêvant d’une carrière en Chine est attirée par un homme mystérieux et solitaire qui travaille de nuit dans une morgue. Cette rencontre bouleverse son rapport à son corps, sa beauté et sa mortalité.",
-      "popularity": 0.7077,
+      "popularity": 0.9013,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1266,7 +1013,18 @@
       "releaseDate": "2026-12-30",
       "poster": "https://image.tmdb.org/t/p/w500/bKNSX1bHJv9mlTa77CwqWQ9pDsC.jpg",
       "overview": "Pour apaiser des relations explosives, la France décide de prêter La Joconde, trésor ​ national, aux États-Unis. À bord du tout nouveau paquebot France, André Malraux, fantasque ministre de la ​ Culture missionné par De Gaulle, entame la traversée. Mais voilà, en plein milieu de l’Atlantique, le chef-d’œuvre disparaît. Il faut à tout prix éviter que la croisière ne vire à l’incident diplomatique mondial. La traversée s'annonce mouvementée.",
-      "popularity": 0.6849,
+      "popularity": 0.6845,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Film-1318811",
+      "title": "White Snail",
+      "kind": "Film",
+      "releaseDate": "2026-12-30",
+      "poster": "https://image.tmdb.org/t/p/w500/83rYcR2iGAiYIvGrn67OmitMABw.jpg",
+      "overview": "Une mannequin biélorusse rêvant d’une carrière en Chine est attirée par un homme mystérieux et solitaire qui travaille de nuit dans une morgue. Cette rencontre bouleverse son rapport à son corps, sa beauté et sa mortalité.",
+      "popularity": 0.6226,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1277,7 +1035,29 @@
       "releaseDate": "2026-12-30",
       "poster": "https://image.tmdb.org/t/p/w500/ceWmX8ma7ZGntJK9WQlVt2KLjyf.jpg",
       "overview": "La policière Marjolaine Coppola cherche à retrouver sa sœur qui s’est faite enlevée le même soir que leurs parents se sont fait assassiner. Les responsables travailleraient pour Franz DeMann, l’homme d’affaires mégalomane qui tente de devenir maire de la grande ville qu’est Ridgway City. C’est suite à un attentat contre sa personne que la jeune femme se retrouve en équipe avec Tie Man, un justicier de l’ombre qui a été victime du même homme, et qui n’a qu’une chose en tête : LA VENGEANCE !",
-      "popularity": 0.3195,
+      "popularity": 0.2408,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Film-1477299",
+      "title": "Marie-Rose et le Mystérieux Voyage",
+      "kind": "Film",
+      "releaseDate": "2026-12-31",
+      "poster": "https://image.tmdb.org/t/p/w500/nfWcZOnEFhra57CdEtZTGpOPX30.jpg",
+      "overview": "Cette aventure musicale et fantastique familiale mettra en scène les plus célèbres chansons et personnages des spectacles de Chantal Goya dont Jeannot Lapin, Pandi-Panda, le Dragon Bleu, Pinocchio, Polichinelle, Bécassine ou encore le Chat Botté.",
+      "popularity": 0.7047,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Film-1697811",
+      "title": "Les Vouivres",
+      "kind": "Film",
+      "releaseDate": "2026-12-31",
+      "poster": "https://image.tmdb.org/t/p/w500/ucBle6RC1L2FgVDa33J2TWuKIoZ.jpg",
+      "overview": "Jura, été 1912. Deux sœurs, Marie (11 ans) et Suzanne (15 ans), fuient leur quotidien pour  traverser la forêt et atteindre la grotte de la Vouivre, figure féminine légendaire et  incarnation de la nature, censée dévorer ceux qui osent la défier. Entre croyance et  émancipation, leur expédition prend un tournant inattendu. La Vouivre n’existe peut- être  pas mais le mythe, lui, devient une arme.",
+      "popularity": 0.2747,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1288,7 +1068,7 @@
       "releaseDate": "2026-12-31T03:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx188753-Rkuiizca4QFD.png",
       "overview": "A new short anime series based on the characters \"Nandemo Ikimono\" created by illustrator and character designer Yuri Yokomizo. The stories follow the lives of any and all things, from animals and plants to food and objects.\n  \nThe shorts will stream monthly on various social media services such as Twitter, Instagram, YouTube, and TikTok, as well as on ABEMA.\n  \n(Source: Anime News Network, edited)",
-      "popularity": 157,
+      "popularity": 158,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1299,18 +1079,51 @@
       "releaseDate": "2027-01-01",
       "poster": "https://image.tmdb.org/t/p/w500/3CLcxocShDRiUk2X2HXzjLd7XYF.jpg",
       "overview": "Etouffant dans son mariage, la vie de Nicola change lorsque Lee, le jumeau de son mari, revient, ravivant une histoire d'amour passée.",
-      "popularity": 4.7719,
+      "popularity": 4.9209,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
     {
-      "id": "tmdb-Série-329701",
-      "title": "My Little Pony: Forever Friendship",
-      "kind": "Série",
+      "id": "tmdb-Film-1817235",
+      "title": "20H02",
+      "kind": "Film",
       "releaseDate": "2027-01-01",
-      "poster": "https://image.tmdb.org/t/p/w500/domyigCvw8u66mCENl4v2HESgz2.jpg",
-      "overview": "Synopsis à venir.",
-      "popularity": 2.5369,
+      "poster": "",
+      "overview": "À la TV, les résultats des élections présidentielles tombent : l'extrême-droite est élue. Ayman et Zeineb n'ont plus de nouvelles de leur petit-frère Yacine. Il est dehors. Mais dans les rues, des groupes identitaires font la loi. Zeineb veut sortir le chercher.",
+      "popularity": 1.1505,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Film-1548029",
+      "title": "C'est de quel côté la Seine ?",
+      "kind": "Film",
+      "releaseDate": "2027-01-01",
+      "poster": "https://image.tmdb.org/t/p/w500/3AQ5uz2CwI7NDgZaGBxLJuuRLwp.jpg",
+      "overview": "A Paris, lorsqu’un jeune artiste découvre une mystérieuse noyée, son obsession de l’immortaliser dans un portrait menace sa raison. Des décennies plus tard, le tableau refait surface, consumant une jeune journaliste dont la quête de vérité brouille la frontière entre mémoire, mythe et folie.  -  Paris, When a young artist discovers a mysterious drowned woman, his obsession to immortalize her in a portrait threatens his sanity. Decades later, the painting resurfaces, consuming a young journalist whose pursuit of the truth blurs the line between memory, myth, and madness.",
+      "popularity": 0.8297,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Film-1570864",
+      "title": "Le Procès du Christ",
+      "kind": "Film",
+      "releaseDate": "2027-01-01",
+      "poster": "https://image.tmdb.org/t/p/w500/2H8rhg9GPIbZfFI6DZS2MjphuXC.jpg",
+      "overview": "Le Procès du Christ est un long-métrage dramatique, retraçant les derniers mois de Jésus de Nazareth : de la transfiguration jusqu’à la résurrection.  C'est un film choral, une fresque historique et spirituelle, portée par une narration croisée entre plusieurs personnages clés. Replonger dans ce temps , dans l’esprit de cette époque à travers différents regards ( Pilate / la foule / les pharisiens/ les zélotes …)  Montrer comment l’étau se referme autour du Christ, la façon dont les différents interrogatoires vont être menés et comment la ville se replie sur elle-même tandis que Jésus se donne au monde !  Et au cœur de cette tension : Jésus, marchant librement vers son sacrifice, révélant sa divinité à travers des paroles de feu et des signes surnaturels.",
+      "popularity": 0.337,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Film-1271661",
+      "title": "Makiko",
+      "kind": "Film",
+      "releaseDate": "2027-01-01",
+      "poster": "https://image.tmdb.org/t/p/w500/wNz2PqshCg0yYzSd0AsEN2tSoYf.jpg",
+      "overview": "Makiko Furuichi est une artiste plasticienne d’origine japonaise. Elle vit à Nantes en France depuis 2010. Née dans une famille d’artistes, son grand-père Minokichi Yasui fut le premier disciple du célèbre peintre japonais Ryusei Kishida. C’est un héritage qu’elle tente de perpétuer en exerçant son art sur nos terres françaises. Ce film nous plonge dans le quotidien d’une femme souriante et talentueuse.",
+      "popularity": 0.2755,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1319,9 +1132,9 @@
       "title": "The Rockford Files",
       "kind": "Série",
       "releaseDate": "2027-01-02",
-      "poster": "https://image.tmdb.org/t/p/w500/cg4zaifKLfyiulS1YgyXEFVbz2j.jpg",
+      "poster": "",
       "overview": "Synopsis à venir.",
-      "popularity": 3.1334,
+      "popularity": 3.1452,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1332,7 +1145,7 @@
       "releaseDate": "2027-01-02T01:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx214260-m2fg5OwduwSt.jpg",
       "overview": "In the chaotic times, demons and monsters roam freely, and treacherous officials are in power. With the invasion of the Netherworld, both humans and Netherworld beings wreak havoc on the mortal world, and the wild gods who work for the Netherworld bully the common people. Enraged, Xu Ying, a snake-catcher, rebels and commits the sin of killing a god, and also takes out an incompetent court official. Hunted down by the two realms, his fleeing begins...  (Source: iQ)",
-      "popularity": 576,
+      "popularity": 579,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1343,7 +1156,7 @@
       "releaseDate": "2027-01-02T07:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b966-QUCdKAk4ls9J.jpg",
       "overview": "Crayon Shin-chan follows the wacky antics and adventures of five-year-old Shinnosuke \"Shin\" Nohara and his parents, neighbors, and friends and is set in Kasukabe, Saitama Prefecture, Japan.  \nMany of the jokes in the series stem from Shin-chan's occasionally weird, unnatural and inappropriate use of language, as well as from his inappropriate behavior. A typical gag involves Shin-chan confounding his parents by using the wrong phrase for the occasion; for example, saying \"Welcome back!\" instead of \"I am back!\" when he comes home.  \nDuring the beginning of the series, the TV show was mostly based on the storyline in the original manga. As the show progressed, more and more episodes became anime-original.",
-      "popularity": 20589,
+      "popularity": 20590,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1354,7 +1167,7 @@
       "releaseDate": "2027-01-02T08:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b8687-bBnJMGnih4PT.jpg",
       "overview": "A new Doraemon series produced by the same team as the 1979 series (in association with Studio Pierrot) with new voice actors and staff and updated character designs.",
-      "popularity": 8193,
+      "popularity": 8197,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1376,7 +1189,7 @@
       "releaseDate": "2027-01-03",
       "poster": "https://image.tmdb.org/t/p/w500/q8BqS13o5Pl28k7gcrJyY4gzxTz.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 2.7945,
+      "popularity": 3.2294,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1409,7 +1222,7 @@
       "releaseDate": "2027-01-03T09:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2406-nP8NIct9Sci3.jpg",
       "overview": "The main character is a mother named Sazae-san. She lives in a house with her husband, her kid, her siblings and her parents. The show is the ultimate family program and tends to follow traditional themes. Think of this show as the Japanese equivalent to \"The Partridge Family\" and you'll get a good feel for this show's atmosphere. Don't expect to see things like violence, swearing, kung-fu action or magical girls. The plots are more like \"Today, Sazae-san goes to the new mall and gets lost\". Such \"boring\" plotlines and the simplistic art are often a turn-off to non-Japanese audiences, but most Japanese find the show incredibly good. As a result, it continues to be one of the top ratings grabbers on TV and is one of the few anime that is considered \"acceptable\" by adults.",
-      "popularity": 2590,
+      "popularity": 2591,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1420,7 +1233,7 @@
       "releaseDate": "2027-01-04",
       "poster": "https://image.tmdb.org/t/p/w500/8J2w0AY2lwJ4hud5R3RItWcqdmJ.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 2.9418,
+      "popularity": 3.2797,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1431,7 +1244,7 @@
       "releaseDate": "2027-01-04",
       "poster": "https://image.tmdb.org/t/p/w500/35Z5juExxGCC3Bi2dPDOmyAGgsr.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 2.7767,
+      "popularity": 3.1231,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1442,9 +1255,20 @@
       "releaseDate": "2027-01-04T02:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137653-1wHbCVvABGOr.png",
       "overview": "It tells the story of Wang Lin, an ordinary young man in the countryside, who is moved by his heart and cultivates against immortality. His pursuit is not only for longevity, but also for getting rid of the ants behind it. He firmly believed in human beings and entered the path of cultivation with mediocre qualifications. After experiencing ups and downs, with his wise mind, he gradually reached the pinnacle and became famous in the cultivation world with his own strength. \n \n(Source: WeTV)",
-      "popularity": 6971,
+      "popularity": 6977,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
+    },
+    {
+      "id": "tmdb-Série-290825",
+      "title": "The Wanted Man",
+      "kind": "Série",
+      "releaseDate": "2027-01-05",
+      "poster": "https://image.tmdb.org/t/p/w500/ag6ubP0UPEFMGsPdRasu4r1O0dT.jpg",
+      "overview": "Depuis 20 ans, Felix Carmichael est le chef incontesté de l'empire criminel le plus redouté de Grande-Bretagne. Mais lorsqu'une trahison au sein de ses propres rangs le conduit en prison, Felix est prêt à tout risquer pour se venger et reconquérir son trône.",
+      "popularity": 5.3047,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
     },
     {
       "id": "anilist-213188-1799114400",
@@ -1458,24 +1282,46 @@
       "dateStatus": "Diffusion planifiée"
     },
     {
+      "id": "tmdb-Film-1421903",
+      "title": "Werwulf",
+      "kind": "Film",
+      "releaseDate": "2027-01-06",
+      "poster": "https://image.tmdb.org/t/p/w500/aksIcsrJ3GpmdZOSCc7agbtcFqX.jpg",
+      "overview": "Un récit poignant de dévouement, de damnation et du diable qui sommeille en soi.",
+      "popularity": 17.3762,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Film-1532610",
+      "title": "Tabloïd",
+      "kind": "Film",
+      "releaseDate": "2027-01-06",
+      "poster": "https://image.tmdb.org/t/p/w500/nJbTPpeu8Y2xlHtwE2gsDeExsr.jpg",
+      "overview": "Avec une équipe de journalistes aussi talentueux qu'indésirables, ils vont déclencher une révolution de l'information à coups de scandales, de sexe et de faits divers - et faire basculer la presse dans une nouvelle ère...",
+      "popularity": 9.5645,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Série-248172",
+      "title": "Baywatch",
+      "kind": "Série",
+      "releaseDate": "2027-01-06",
+      "poster": "https://image.tmdb.org/t/p/w500/rZl6qtrjklEOhT5XmyxQFKhFEcZ.jpg",
+      "overview": "Des sauvetages en mer audacieux, des plages immaculées et les emblématiques maillots de bain rouges sont de retour, accompagnés d’une toute nouvelle génération de sauveteurs de « Baywatch ». Ces derniers doivent jongler avec des vies personnelles complexes et chaotiques dans ce reboot riche en action, qui illustre bien qu’il existe deux types de famille : celle dans laquelle on naît et celle que l’on se choisit.",
+      "popularity": 6.4725,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
       "id": "tmdb-Série-248334",
       "title": "Portraits of Delusion",
       "kind": "Série",
       "releaseDate": "2027-01-06",
       "poster": "https://image.tmdb.org/t/p/w500/uLWEBIi4SXyMGmEsChTBjZUrn8Y.jpg",
       "overview": "En 1935, à Gyeongseong, un peintre engagé pour réaliser le portrait d'une hôtelier recluse se retrouve mêlé à ses secrets inquiétants, découvrant un mystère effrayant alors qu'il est de plus en plus attiré par elle.",
-      "popularity": 6.1259,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Série-290825",
-      "title": "The Wanted Man",
-      "kind": "Série",
-      "releaseDate": "2027-01-06",
-      "poster": "https://image.tmdb.org/t/p/w500/sVlwTGXBwm1UqM75CMMDf7MC7ZI.jpg",
-      "overview": "Synopsis à venir.",
-      "popularity": 4.7557,
+      "popularity": 5.847,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1486,7 +1332,18 @@
       "releaseDate": "2027-01-06",
       "poster": "https://image.tmdb.org/t/p/w500/zVwXo8zOZgpnKvHqoGJoxwvozUf.jpg",
       "overview": "Après un cambriolage violent qui réveille en lui une vocation enfouie, Alex Holland, après une vie d'échecs, intègre la police du comté de Pierce comme jeune recrue. Patrouillant aussi bien en zone urbaine côtière qu'en forêt rurale, où les renforts ne sont pas toujours à portée de main, Alex doit prouver à son instructeur sceptique, à ses collègues et à lui-même qu'il a enfin trouvé une cause qui mérite son engagement.",
-      "popularity": 3.9214,
+      "popularity": 4.032,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Film-1596248",
+      "title": "If I Go Will They Miss Me",
+      "kind": "Film",
+      "releaseDate": "2027-01-06",
+      "poster": "https://image.tmdb.org/t/p/w500/qedA63L3RGQBhUtMdr7YVLg4tnv.jpg",
+      "overview": "Synopsis à venir.",
+      "popularity": 3.9327,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1497,29 +1354,106 @@
       "releaseDate": "2027-01-06",
       "poster": "https://image.tmdb.org/t/p/w500/qdJgSuTE36OWeHKP36Y4MlHxhHI.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 3.7337,
+      "popularity": 3.6578,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
     {
-      "id": "tmdb-Série-248172",
-      "title": "Baywatch",
-      "kind": "Série",
-      "releaseDate": "2027-01-07",
-      "poster": "https://image.tmdb.org/t/p/w500/rZl6qtrjklEOhT5XmyxQFKhFEcZ.jpg",
-      "overview": "Des sauvetages en mer audacieux, des plages immaculées et les emblématiques maillots de bain rouges sont de retour, accompagnés d’une toute nouvelle génération de sauveteurs de « Baywatch ». Ces derniers doivent jongler avec des vies personnelles complexes et chaotiques dans ce reboot riche en action, qui illustre bien qu’il existe deux types de famille : celle dans laquelle on naît et celle que l’on se choisit.",
-      "popularity": 4.9972,
+      "id": "tmdb-Film-1553969",
+      "title": "Le Fils idéal",
+      "kind": "Film",
+      "releaseDate": "2027-01-06",
+      "poster": "https://image.tmdb.org/t/p/w500/7VtONgweCAUj5YqF4m0X9BHPPKa.jpg",
+      "overview": "Dans un futur proche, Otone et son mari Kensuke, qui ont perdu leur enfant, se voient proposer un robot humanoïde totalement identique à leur fils.",
+      "popularity": 2.3791,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
     {
-      "id": "tmdb-Série-309176",
-      "title": "地雷なんですか？地原さん",
+      "id": "tmdb-Film-1705737",
+      "title": "Rédemptions",
+      "kind": "Film",
+      "releaseDate": "2027-01-06",
+      "poster": "https://image.tmdb.org/t/p/w500/7J2p2q22uIdtVVBI53f2BAbzrnS.jpg",
+      "overview": "Marcel, un tueur à gages à la retraite, est forcé de reprendre du service et de commettre deux meurtres à Montréal. Ce faisant, il initie, sans le savoir, une suite d’événements fortuits qui finiront par mettre en danger la vie de sa propre fille à Paris.",
+      "popularity": 1.6105,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Film-1548593",
+      "title": "Le Joueur",
+      "kind": "Film",
+      "releaseDate": "2027-01-06",
+      "poster": "https://image.tmdb.org/t/p/w500/s5KFSpzZXurM9a51Oh1s89Z3lLP.jpg",
+      "overview": "Ivan Katz, metteur en scène de théâtre et joueur pathologique, brûle sa vie dans les jeux d'argent. Lors d’une nuit fatidique, il joue et perd la totalité de la subvention de sa nouvelle pièce : Platonov de Tchekhov. Pour se refaire et sauver son spectacle, Ivan décide d’entrer dans des parties clandestines de poker. Tout en répétant Platonov le jour, Ivan plonge dans l’univers vertigineux et dangereux du jeu la nuit…",
+      "popularity": 0.9594,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Film-1429574",
+      "title": "En haut de la pile",
+      "kind": "Film",
+      "releaseDate": "2027-01-06",
+      "poster": "https://image.tmdb.org/t/p/w500/mKGleSRpjnFhnzU2vSvZwxJEuPc.jpg",
+      "overview": "Arthur et Maxime rêvent d’être parents, quitte à devenir hors la loi. Leurs proches décident de s’en mêler, chacun avec ses convictions et ses idées.... Le problème, c'est qu'elles ne sont pas toutes bonnes !",
+      "popularity": 0.9273,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Film-1637456",
+      "title": "Les Souvenirs",
+      "kind": "Film",
+      "releaseDate": "2027-01-06",
+      "poster": "https://image.tmdb.org/t/p/w500/9hShb0eM5G8MLRtl97VaxY9VoUC.jpg",
+      "overview": "Yuta se rend dans une petite ville de Kyushu pour prendre soin de son beau-père Makoto, qui se remet d’une fracture à la jambe. Tout en l’aidant dans son studio photo traditionnel, il commence à filmer les détails du quotidien et partage ces images avec sa femme Yuki et leur fille Hana, restées à Tokyo. Au fil de ces échanges se dessine le portrait d’une famille unie par les souvenirs.",
+      "popularity": 0.8678,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Film-1563543",
+      "title": "Un Cœur Fidèle",
+      "kind": "Film",
+      "releaseDate": "2027-01-06",
+      "poster": "https://image.tmdb.org/t/p/w500/iUCV7T8zGIAF4YAMFzeyMECYueP.jpg",
+      "overview": "Une adolescente part vivre chez sa grand-mère avec sa mère à la suite du divorce de ses parents.",
+      "popularity": 0.8591,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Film-1556548",
+      "title": "Les jours d'après",
+      "kind": "Film",
+      "releaseDate": "2027-01-06",
+      "poster": "https://image.tmdb.org/t/p/w500/zUxZA7hTNaA52lTh4Kwqww2hV2l.jpg",
+      "overview": "Dans un charmant village de campagne, Louise, la cinquantaine, revient seule dans sa maison natale pour la vider. Entre les retrouvailles avec ses amis d’enfance, la beauté de la nature, les passages de ses enfants et de son mari, et la complicité renaissante avec Marc, son amour de jeunesse, elle se découvre portée vers un nouvel élan : se réinventer, interroger ses désirs, se réconcilier avec soi-même. Une étape de vie charnière où toutes les femmes peuvent choisir d'avancer, s'autoriser à rebondir et ouvrir un nouveau chapitre vers l'avenir.",
+      "popularity": 0.8476,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Série-310295",
+      "title": "Poser",
       "kind": "Série",
       "releaseDate": "2027-01-07",
-      "poster": "https://image.tmdb.org/t/p/w500/4BA1JlWb97Bw5Rc98sRf47eZtXF.jpg",
+      "poster": "",
       "overview": "Synopsis à venir.",
-      "popularity": 2.8209,
+      "popularity": 3.4243,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Série-342826",
+      "title": "カリスマ ANIME",
+      "kind": "Série",
+      "releaseDate": "2027-01-07",
+      "poster": "https://image.tmdb.org/t/p/w500/21PXQxzSYy3LgEBvIVkQZK5budv.jpg",
+      "overview": "Synopsis à venir.",
+      "popularity": 2.9691,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1530,7 +1464,18 @@
       "releaseDate": "2027-01-07",
       "poster": "https://image.tmdb.org/t/p/w500/mBwn1yHuENWH5aiqfTeKK3aKdlR.jpg",
       "overview": "Yukito Kirihara, un lycéen passionné par les jeux vidéo, renaît dans Everworld, un monde magique, afin de retrouver sa petite soeur Sana. Mais pour survivre dans cet univers inconnu et cruel, il devra surmonter ses propres \"limites\" pour éviter le game over. Dans ce manga d'heroic fantasy, imprégné de survivalisme, la conquête des donjons se fait avec les règles en main !",
-      "popularity": 2.6893,
+      "popularity": 2.9149,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Série-309176",
+      "title": "地雷なんですか？地原さん",
+      "kind": "Série",
+      "releaseDate": "2027-01-07",
+      "poster": "https://image.tmdb.org/t/p/w500/h6FibxKUyw0S89uDWwLGJ592Yop.jpg",
+      "overview": "Synopsis à venir.",
+      "popularity": 2.7951,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1541,7 +1486,7 @@
       "releaseDate": "2027-01-08",
       "poster": "https://image.tmdb.org/t/p/w500/iSLLR48JEorGHjmKwMyeBL0ljju.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 4.1447,
+      "popularity": 3.9488,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1552,7 +1497,7 @@
       "releaseDate": "2027-01-09",
       "poster": "https://image.tmdb.org/t/p/w500/lK8EwWlaMLQWH1o8fUvyvX27uZf.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 3.5021,
+      "popularity": 4.1102,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1563,7 +1508,7 @@
       "releaseDate": "2027-01-09",
       "poster": "https://image.tmdb.org/t/p/w500/cT1ocew0MU22bvFxan1k0jsrO4i.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 3.0597,
+      "popularity": 3.7369,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1574,7 +1519,7 @@
       "releaseDate": "2027-01-09T01:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx214260-m2fg5OwduwSt.jpg",
       "overview": "In the chaotic times, demons and monsters roam freely, and treacherous officials are in power. With the invasion of the Netherworld, both humans and Netherworld beings wreak havoc on the mortal world, and the wild gods who work for the Netherworld bully the common people. Enraged, Xu Ying, a snake-catcher, rebels and commits the sin of killing a god, and also takes out an incompetent court official. Hunted down by the two realms, his fleeing begins...  (Source: iQ)",
-      "popularity": 576,
+      "popularity": 579,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1585,7 +1530,7 @@
       "releaseDate": "2027-01-09T07:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b966-QUCdKAk4ls9J.jpg",
       "overview": "Crayon Shin-chan follows the wacky antics and adventures of five-year-old Shinnosuke \"Shin\" Nohara and his parents, neighbors, and friends and is set in Kasukabe, Saitama Prefecture, Japan.  \nMany of the jokes in the series stem from Shin-chan's occasionally weird, unnatural and inappropriate use of language, as well as from his inappropriate behavior. A typical gag involves Shin-chan confounding his parents by using the wrong phrase for the occasion; for example, saying \"Welcome back!\" instead of \"I am back!\" when he comes home.  \nDuring the beginning of the series, the TV show was mostly based on the storyline in the original manga. As the show progressed, more and more episodes became anime-original.",
-      "popularity": 20589,
+      "popularity": 20590,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1596,7 +1541,7 @@
       "releaseDate": "2027-01-09T08:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b8687-bBnJMGnih4PT.jpg",
       "overview": "A new Doraemon series produced by the same team as the 1979 series (in association with Studio Pierrot) with new voice actors and staff and updated character designs.",
-      "popularity": 8193,
+      "popularity": 8197,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1618,7 +1563,18 @@
       "releaseDate": "2027-01-10",
       "poster": "https://image.tmdb.org/t/p/w500/xXnRYHSf84PMqi2KYR9m5zJT9MI.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 5.0564,
+      "popularity": 5.591,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Série-303124",
+      "title": "Bosch: Start of Watch",
+      "kind": "Série",
+      "releaseDate": "2027-01-10",
+      "poster": "https://image.tmdb.org/t/p/w500/lAJqDi4OLgJq36Qput3UDMpFcHf.jpg",
+      "overview": "Synopsis à venir.",
+      "popularity": 2.908,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1651,7 +1607,7 @@
       "releaseDate": "2027-01-10T09:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2406-nP8NIct9Sci3.jpg",
       "overview": "The main character is a mother named Sazae-san. She lives in a house with her husband, her kid, her siblings and her parents. The show is the ultimate family program and tends to follow traditional themes. Think of this show as the Japanese equivalent to \"The Partridge Family\" and you'll get a good feel for this show's atmosphere. Don't expect to see things like violence, swearing, kung-fu action or magical girls. The plots are more like \"Today, Sazae-san goes to the new mall and gets lost\". Such \"boring\" plotlines and the simplistic art are often a turn-off to non-Japanese audiences, but most Japanese find the show incredibly good. As a result, it continues to be one of the top ratings grabbers on TV and is one of the few anime that is considered \"acceptable\" by adults.",
-      "popularity": 2590,
+      "popularity": 2591,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1662,7 +1618,7 @@
       "releaseDate": "2027-01-11T02:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137653-1wHbCVvABGOr.png",
       "overview": "It tells the story of Wang Lin, an ordinary young man in the countryside, who is moved by his heart and cultivates against immortality. His pursuit is not only for longevity, but also for getting rid of the ants behind it. He firmly believed in human beings and entered the path of cultivation with mediocre qualifications. After experiencing ups and downs, with his wise mind, he gradually reached the pinnacle and became famous in the cultivation world with his own strength. \n \n(Source: WeTV)",
-      "popularity": 6971,
+      "popularity": 6977,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1684,18 +1640,18 @@
       "releaseDate": "2027-01-13",
       "poster": "https://image.tmdb.org/t/p/w500/qsS3xGLmNAlElDNs2B89QABCgMx.jpg",
       "overview": "Les histoires entrelacées de plusieurs générations de familles liées par des crimes du passé.",
-      "popularity": 4.8417,
+      "popularity": 6.0029,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
     {
       "id": "tmdb-Série-311379",
-      "title": "Fallout Shelter: The Experiment",
+      "title": "Fallout Shelter: L'Expérience",
       "kind": "Série",
       "releaseDate": "2027-01-13",
       "poster": "https://image.tmdb.org/t/p/w500/A9Qzhdr1U6ImFzReJVLQeeKg8fs.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 2.8887,
+      "popularity": 4.3481,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1706,7 +1662,7 @@
       "releaseDate": "2027-01-14",
       "poster": "https://image.tmdb.org/t/p/w500/xwZvDrnVEar2KevOZeBBQItCWzM.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 3.5979,
+      "popularity": 3.5855,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1717,7 +1673,7 @@
       "releaseDate": "2027-01-16T01:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx214260-m2fg5OwduwSt.jpg",
       "overview": "In the chaotic times, demons and monsters roam freely, and treacherous officials are in power. With the invasion of the Netherworld, both humans and Netherworld beings wreak havoc on the mortal world, and the wild gods who work for the Netherworld bully the common people. Enraged, Xu Ying, a snake-catcher, rebels and commits the sin of killing a god, and also takes out an incompetent court official. Hunted down by the two realms, his fleeing begins...  (Source: iQ)",
-      "popularity": 576,
+      "popularity": 579,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1728,7 +1684,7 @@
       "releaseDate": "2027-01-16T07:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b966-QUCdKAk4ls9J.jpg",
       "overview": "Crayon Shin-chan follows the wacky antics and adventures of five-year-old Shinnosuke \"Shin\" Nohara and his parents, neighbors, and friends and is set in Kasukabe, Saitama Prefecture, Japan.  \nMany of the jokes in the series stem from Shin-chan's occasionally weird, unnatural and inappropriate use of language, as well as from his inappropriate behavior. A typical gag involves Shin-chan confounding his parents by using the wrong phrase for the occasion; for example, saying \"Welcome back!\" instead of \"I am back!\" when he comes home.  \nDuring the beginning of the series, the TV show was mostly based on the storyline in the original manga. As the show progressed, more and more episodes became anime-original.",
-      "popularity": 20589,
+      "popularity": 20590,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1739,7 +1695,7 @@
       "releaseDate": "2027-01-16T08:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b8687-bBnJMGnih4PT.jpg",
       "overview": "A new Doraemon series produced by the same team as the 1979 series (in association with Studio Pierrot) with new voice actors and staff and updated character designs.",
-      "popularity": 8193,
+      "popularity": 8197,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1783,7 +1739,7 @@
       "releaseDate": "2027-01-17T09:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2406-nP8NIct9Sci3.jpg",
       "overview": "The main character is a mother named Sazae-san. She lives in a house with her husband, her kid, her siblings and her parents. The show is the ultimate family program and tends to follow traditional themes. Think of this show as the Japanese equivalent to \"The Partridge Family\" and you'll get a good feel for this show's atmosphere. Don't expect to see things like violence, swearing, kung-fu action or magical girls. The plots are more like \"Today, Sazae-san goes to the new mall and gets lost\". Such \"boring\" plotlines and the simplistic art are often a turn-off to non-Japanese audiences, but most Japanese find the show incredibly good. As a result, it continues to be one of the top ratings grabbers on TV and is one of the few anime that is considered \"acceptable\" by adults.",
-      "popularity": 2590,
+      "popularity": 2591,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1794,7 +1750,7 @@
       "releaseDate": "2027-01-18T02:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137653-1wHbCVvABGOr.png",
       "overview": "It tells the story of Wang Lin, an ordinary young man in the countryside, who is moved by his heart and cultivates against immortality. His pursuit is not only for longevity, but also for getting rid of the ants behind it. He firmly believed in human beings and entered the path of cultivation with mediocre qualifications. After experiencing ups and downs, with his wise mind, he gradually reached the pinnacle and became famous in the cultivation world with his own strength. \n \n(Source: WeTV)",
-      "popularity": 6971,
+      "popularity": 6977,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1816,7 +1772,7 @@
       "releaseDate": "2027-01-20",
       "poster": "https://image.tmdb.org/t/p/w500/3dWNyzYFQfuL7pj3OdlSjyOr6yN.jpg",
       "overview": "Suivez Erik Hache-Sanglante et sa redoutable épouse, Gunnhild, « Mère des rois », dans leur lutte pour le trône de Norvège — un pays déchiré par des rivaux acharnés, des alliances changeantes et des trahisons sanglantes. Alors que la guerre menace et que le chaos s’empare du royaume — entraînant dans son sillage les souverains impitoyables d’autres contrées scandinaves, ainsi qu’un puissant monarque anglais —, tout est réuni pour une nouvelle saga viking : tonitruante, cataclysmique, captivante et absolument magique.",
-      "popularity": 3.276,
+      "popularity": 3.3866,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1827,7 +1783,7 @@
       "releaseDate": "2027-01-21",
       "poster": "https://image.tmdb.org/t/p/w500/pQKofoTaTnwQopuU1crUEEqtAfg.jpg",
       "overview": "Un hacker de talent tombé en disgrâce et une tueuse affûtée sont recrutés pour une mission de haut vol : voler une dynastie surpuissante à la fortune immense, prête à tuer pour protéger les secrets familiaux.",
-      "popularity": 7.2252,
+      "popularity": 7.0869,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1838,7 +1794,7 @@
       "releaseDate": "2027-01-23T01:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx214260-m2fg5OwduwSt.jpg",
       "overview": "In the chaotic times, demons and monsters roam freely, and treacherous officials are in power. With the invasion of the Netherworld, both humans and Netherworld beings wreak havoc on the mortal world, and the wild gods who work for the Netherworld bully the common people. Enraged, Xu Ying, a snake-catcher, rebels and commits the sin of killing a god, and also takes out an incompetent court official. Hunted down by the two realms, his fleeing begins...  (Source: iQ)",
-      "popularity": 576,
+      "popularity": 579,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1849,7 +1805,7 @@
       "releaseDate": "2027-01-23T07:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b966-QUCdKAk4ls9J.jpg",
       "overview": "Crayon Shin-chan follows the wacky antics and adventures of five-year-old Shinnosuke \"Shin\" Nohara and his parents, neighbors, and friends and is set in Kasukabe, Saitama Prefecture, Japan.  \nMany of the jokes in the series stem from Shin-chan's occasionally weird, unnatural and inappropriate use of language, as well as from his inappropriate behavior. A typical gag involves Shin-chan confounding his parents by using the wrong phrase for the occasion; for example, saying \"Welcome back!\" instead of \"I am back!\" when he comes home.  \nDuring the beginning of the series, the TV show was mostly based on the storyline in the original manga. As the show progressed, more and more episodes became anime-original.",
-      "popularity": 20589,
+      "popularity": 20590,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1860,7 +1816,7 @@
       "releaseDate": "2027-01-23T08:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b8687-bBnJMGnih4PT.jpg",
       "overview": "A new Doraemon series produced by the same team as the 1979 series (in association with Studio Pierrot) with new voice actors and staff and updated character designs.",
-      "popularity": 8193,
+      "popularity": 8197,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1904,7 +1860,7 @@
       "releaseDate": "2027-01-24T09:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2406-nP8NIct9Sci3.jpg",
       "overview": "The main character is a mother named Sazae-san. She lives in a house with her husband, her kid, her siblings and her parents. The show is the ultimate family program and tends to follow traditional themes. Think of this show as the Japanese equivalent to \"The Partridge Family\" and you'll get a good feel for this show's atmosphere. Don't expect to see things like violence, swearing, kung-fu action or magical girls. The plots are more like \"Today, Sazae-san goes to the new mall and gets lost\". Such \"boring\" plotlines and the simplistic art are often a turn-off to non-Japanese audiences, but most Japanese find the show incredibly good. As a result, it continues to be one of the top ratings grabbers on TV and is one of the few anime that is considered \"acceptable\" by adults.",
-      "popularity": 2590,
+      "popularity": 2591,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1915,7 +1871,7 @@
       "releaseDate": "2027-01-25",
       "poster": "https://image.tmdb.org/t/p/w500/dz89csfjF9bgOpEUEUdujo9tSVe.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 2.7923,
+      "popularity": 3.0242,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1926,7 +1882,7 @@
       "releaseDate": "2027-01-25T02:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137653-1wHbCVvABGOr.png",
       "overview": "It tells the story of Wang Lin, an ordinary young man in the countryside, who is moved by his heart and cultivates against immortality. His pursuit is not only for longevity, but also for getting rid of the ants behind it. He firmly believed in human beings and entered the path of cultivation with mediocre qualifications. After experiencing ups and downs, with his wise mind, he gradually reached the pinnacle and became famous in the cultivation world with his own strength. \n \n(Source: WeTV)",
-      "popularity": 6971,
+      "popularity": 6977,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1937,7 +1893,7 @@
       "releaseDate": "2027-01-26",
       "poster": "",
       "overview": "Synopsis à venir.",
-      "popularity": 3.6771,
+      "popularity": 4.2171,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1953,13 +1909,24 @@
       "dateStatus": "Diffusion planifiée"
     },
     {
+      "id": "tmdb-Série-340775",
+      "title": "백두산",
+      "kind": "Série",
+      "releaseDate": "2027-01-29",
+      "poster": "",
+      "overview": "Synopsis à venir.",
+      "popularity": 3.4853,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
       "id": "anilist-966-1801294200",
       "title": "Shin Chan",
       "kind": "Animé",
       "releaseDate": "2027-01-30T07:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b966-QUCdKAk4ls9J.jpg",
       "overview": "Crayon Shin-chan follows the wacky antics and adventures of five-year-old Shinnosuke \"Shin\" Nohara and his parents, neighbors, and friends and is set in Kasukabe, Saitama Prefecture, Japan.  \nMany of the jokes in the series stem from Shin-chan's occasionally weird, unnatural and inappropriate use of language, as well as from his inappropriate behavior. A typical gag involves Shin-chan confounding his parents by using the wrong phrase for the occasion; for example, saying \"Welcome back!\" instead of \"I am back!\" when he comes home.  \nDuring the beginning of the series, the TV show was mostly based on the storyline in the original manga. As the show progressed, more and more episodes became anime-original.",
-      "popularity": 20589,
+      "popularity": 20590,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1970,7 +1937,7 @@
       "releaseDate": "2027-01-30T08:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b8687-bBnJMGnih4PT.jpg",
       "overview": "A new Doraemon series produced by the same team as the 1979 series (in association with Studio Pierrot) with new voice actors and staff and updated character designs.",
-      "popularity": 8193,
+      "popularity": 8197,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2014,7 +1981,7 @@
       "releaseDate": "2027-01-31T03:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx188753-Rkuiizca4QFD.png",
       "overview": "A new short anime series based on the characters \"Nandemo Ikimono\" created by illustrator and character designer Yuri Yokomizo. The stories follow the lives of any and all things, from animals and plants to food and objects.\n  \nThe shorts will stream monthly on various social media services such as Twitter, Instagram, YouTube, and TikTok, as well as on ABEMA.\n  \n(Source: Anime News Network, edited)",
-      "popularity": 157,
+      "popularity": 158,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2025,7 +1992,7 @@
       "releaseDate": "2027-01-31T09:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2406-nP8NIct9Sci3.jpg",
       "overview": "The main character is a mother named Sazae-san. She lives in a house with her husband, her kid, her siblings and her parents. The show is the ultimate family program and tends to follow traditional themes. Think of this show as the Japanese equivalent to \"The Partridge Family\" and you'll get a good feel for this show's atmosphere. Don't expect to see things like violence, swearing, kung-fu action or magical girls. The plots are more like \"Today, Sazae-san goes to the new mall and gets lost\". Such \"boring\" plotlines and the simplistic art are often a turn-off to non-Japanese audiences, but most Japanese find the show incredibly good. As a result, it continues to be one of the top ratings grabbers on TV and is one of the few anime that is considered \"acceptable\" by adults.",
-      "popularity": 2590,
+      "popularity": 2591,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2036,7 +2003,7 @@
       "releaseDate": "2027-02-01T02:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137653-1wHbCVvABGOr.png",
       "overview": "It tells the story of Wang Lin, an ordinary young man in the countryside, who is moved by his heart and cultivates against immortality. His pursuit is not only for longevity, but also for getting rid of the ants behind it. He firmly believed in human beings and entered the path of cultivation with mediocre qualifications. After experiencing ups and downs, with his wise mind, he gradually reached the pinnacle and became famous in the cultivation world with his own strength. \n \n(Source: WeTV)",
-      "popularity": 6971,
+      "popularity": 6977,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2058,7 +2025,7 @@
       "releaseDate": "2027-02-04",
       "poster": "https://image.tmdb.org/t/p/w500/xGcPlcZ3fx3DlEGYB7ybky3V6Rh.jpg",
       "overview": "Remake de la série animé One Piece. Produit par Netflix et réalisé par le studio d'animation WIT",
-      "popularity": 4.5184,
+      "popularity": 4.6445,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -2069,7 +2036,7 @@
       "releaseDate": "2027-02-06T07:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b966-QUCdKAk4ls9J.jpg",
       "overview": "Crayon Shin-chan follows the wacky antics and adventures of five-year-old Shinnosuke \"Shin\" Nohara and his parents, neighbors, and friends and is set in Kasukabe, Saitama Prefecture, Japan.  \nMany of the jokes in the series stem from Shin-chan's occasionally weird, unnatural and inappropriate use of language, as well as from his inappropriate behavior. A typical gag involves Shin-chan confounding his parents by using the wrong phrase for the occasion; for example, saying \"Welcome back!\" instead of \"I am back!\" when he comes home.  \nDuring the beginning of the series, the TV show was mostly based on the storyline in the original manga. As the show progressed, more and more episodes became anime-original.",
-      "popularity": 20589,
+      "popularity": 20590,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2080,7 +2047,7 @@
       "releaseDate": "2027-02-06T08:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b8687-bBnJMGnih4PT.jpg",
       "overview": "A new Doraemon series produced by the same team as the 1979 series (in association with Studio Pierrot) with new voice actors and staff and updated character designs.",
-      "popularity": 8193,
+      "popularity": 8197,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2102,7 +2069,7 @@
       "releaseDate": "2027-02-07",
       "poster": "",
       "overview": "Synopsis à venir.",
-      "popularity": 3.5626,
+      "popularity": 4.0924,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -2135,7 +2102,7 @@
       "releaseDate": "2027-02-07T09:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2406-nP8NIct9Sci3.jpg",
       "overview": "The main character is a mother named Sazae-san. She lives in a house with her husband, her kid, her siblings and her parents. The show is the ultimate family program and tends to follow traditional themes. Think of this show as the Japanese equivalent to \"The Partridge Family\" and you'll get a good feel for this show's atmosphere. Don't expect to see things like violence, swearing, kung-fu action or magical girls. The plots are more like \"Today, Sazae-san goes to the new mall and gets lost\". Such \"boring\" plotlines and the simplistic art are often a turn-off to non-Japanese audiences, but most Japanese find the show incredibly good. As a result, it continues to be one of the top ratings grabbers on TV and is one of the few anime that is considered \"acceptable\" by adults.",
-      "popularity": 2590,
+      "popularity": 2591,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2146,7 +2113,7 @@
       "releaseDate": "2027-02-08T02:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137653-1wHbCVvABGOr.png",
       "overview": "It tells the story of Wang Lin, an ordinary young man in the countryside, who is moved by his heart and cultivates against immortality. His pursuit is not only for longevity, but also for getting rid of the ants behind it. He firmly believed in human beings and entered the path of cultivation with mediocre qualifications. After experiencing ups and downs, with his wise mind, he gradually reached the pinnacle and became famous in the cultivation world with his own strength. \n \n(Source: WeTV)",
-      "popularity": 6971,
+      "popularity": 6977,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2168,7 +2135,18 @@
       "releaseDate": "2027-02-10",
       "poster": "https://image.tmdb.org/t/p/w500/8hMh9CJ3HA2sMbITNKkEInknAS9.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 3.4398,
+      "popularity": 3.7972,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Série-291377",
+      "title": "Barbershop",
+      "kind": "Série",
+      "releaseDate": "2027-02-10",
+      "poster": "https://image.tmdb.org/t/p/w500/4zhQFOzxQ2fmXQvd4WOotwOyq1V.jpg",
+      "overview": "Synopsis à venir.",
+      "popularity": 2.8349,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -2179,7 +2157,7 @@
       "releaseDate": "2027-02-10T15:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx194213-MZDr0UcflB0Y.jpg",
       "overview": "Everyone has a \"ghost\" in their hearts. It is a genuine feeling that is there but inexpressible. In this work, the girl Nike opposes the absurdity of the world in order to protect the \"starry sky.\" This challenging work expresses Nike's solitude and heroism, and the subtleties of the heart as she interacts with others. \n  \n\n(Source:  Bandai Namco Filmworks Press Release via Anime News Network)",
-      "popularity": 8936,
+      "popularity": 8999,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2190,7 +2168,7 @@
       "releaseDate": "2027-02-13T07:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b966-QUCdKAk4ls9J.jpg",
       "overview": "Crayon Shin-chan follows the wacky antics and adventures of five-year-old Shinnosuke \"Shin\" Nohara and his parents, neighbors, and friends and is set in Kasukabe, Saitama Prefecture, Japan.  \nMany of the jokes in the series stem from Shin-chan's occasionally weird, unnatural and inappropriate use of language, as well as from his inappropriate behavior. A typical gag involves Shin-chan confounding his parents by using the wrong phrase for the occasion; for example, saying \"Welcome back!\" instead of \"I am back!\" when he comes home.  \nDuring the beginning of the series, the TV show was mostly based on the storyline in the original manga. As the show progressed, more and more episodes became anime-original.",
-      "popularity": 20589,
+      "popularity": 20590,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2201,7 +2179,7 @@
       "releaseDate": "2027-02-13T08:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b8687-bBnJMGnih4PT.jpg",
       "overview": "A new Doraemon series produced by the same team as the 1979 series (in association with Studio Pierrot) with new voice actors and staff and updated character designs.",
-      "popularity": 8193,
+      "popularity": 8197,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2245,7 +2223,7 @@
       "releaseDate": "2027-02-14T09:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2406-nP8NIct9Sci3.jpg",
       "overview": "The main character is a mother named Sazae-san. She lives in a house with her husband, her kid, her siblings and her parents. The show is the ultimate family program and tends to follow traditional themes. Think of this show as the Japanese equivalent to \"The Partridge Family\" and you'll get a good feel for this show's atmosphere. Don't expect to see things like violence, swearing, kung-fu action or magical girls. The plots are more like \"Today, Sazae-san goes to the new mall and gets lost\". Such \"boring\" plotlines and the simplistic art are often a turn-off to non-Japanese audiences, but most Japanese find the show incredibly good. As a result, it continues to be one of the top ratings grabbers on TV and is one of the few anime that is considered \"acceptable\" by adults.",
-      "popularity": 2590,
+      "popularity": 2591,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2256,7 +2234,7 @@
       "releaseDate": "2027-02-15",
       "poster": "https://image.tmdb.org/t/p/w500/klcJ21KUgkDFQBQuECYr2FJYR5z.jpg",
       "overview": "Après plusieurs saisons décevantes, Danny Roarke, entraîneur principal des Cleveland Browns, l’une des franchises emblématiques du championnat de football américain, joue sa dernière carte pour redresser son équipe. Son avenir repose désormais sur un jeune quarterback tout juste sélectionné lors de la draft et issu de l’université d’Ohio State... qui n’est autre que son propre fils. De son côté, le propriétaire de la franchise, Hal Durkin, doit déterminer laquelle de ses deux filles est la mieux placée pour lui succéder à la tête du club.",
-      "popularity": 5.4549,
+      "popularity": 6.7876,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -2278,7 +2256,7 @@
       "releaseDate": "2027-02-17",
       "poster": "https://image.tmdb.org/t/p/w500/2dIJFgUeT0IAJ4naW6BJCAnOqXr.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 3.1626,
+      "popularity": 3.6539,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -2289,7 +2267,7 @@
       "releaseDate": "2027-02-20T07:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b966-QUCdKAk4ls9J.jpg",
       "overview": "Crayon Shin-chan follows the wacky antics and adventures of five-year-old Shinnosuke \"Shin\" Nohara and his parents, neighbors, and friends and is set in Kasukabe, Saitama Prefecture, Japan.  \nMany of the jokes in the series stem from Shin-chan's occasionally weird, unnatural and inappropriate use of language, as well as from his inappropriate behavior. A typical gag involves Shin-chan confounding his parents by using the wrong phrase for the occasion; for example, saying \"Welcome back!\" instead of \"I am back!\" when he comes home.  \nDuring the beginning of the series, the TV show was mostly based on the storyline in the original manga. As the show progressed, more and more episodes became anime-original.",
-      "popularity": 20589,
+      "popularity": 20590,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2300,7 +2278,7 @@
       "releaseDate": "2027-02-20T08:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b8687-bBnJMGnih4PT.jpg",
       "overview": "A new Doraemon series produced by the same team as the 1979 series (in association with Studio Pierrot) with new voice actors and staff and updated character designs.",
-      "popularity": 8193,
+      "popularity": 8197,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2344,7 +2322,7 @@
       "releaseDate": "2027-02-21T09:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2406-nP8NIct9Sci3.jpg",
       "overview": "The main character is a mother named Sazae-san. She lives in a house with her husband, her kid, her siblings and her parents. The show is the ultimate family program and tends to follow traditional themes. Think of this show as the Japanese equivalent to \"The Partridge Family\" and you'll get a good feel for this show's atmosphere. Don't expect to see things like violence, swearing, kung-fu action or magical girls. The plots are more like \"Today, Sazae-san goes to the new mall and gets lost\". Such \"boring\" plotlines and the simplistic art are often a turn-off to non-Japanese audiences, but most Japanese find the show incredibly good. As a result, it continues to be one of the top ratings grabbers on TV and is one of the few anime that is considered \"acceptable\" by adults.",
-      "popularity": 2590,
+      "popularity": 2591,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2366,7 +2344,7 @@
       "releaseDate": "2027-02-27T07:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b966-QUCdKAk4ls9J.jpg",
       "overview": "Crayon Shin-chan follows the wacky antics and adventures of five-year-old Shinnosuke \"Shin\" Nohara and his parents, neighbors, and friends and is set in Kasukabe, Saitama Prefecture, Japan.  \nMany of the jokes in the series stem from Shin-chan's occasionally weird, unnatural and inappropriate use of language, as well as from his inappropriate behavior. A typical gag involves Shin-chan confounding his parents by using the wrong phrase for the occasion; for example, saying \"Welcome back!\" instead of \"I am back!\" when he comes home.  \nDuring the beginning of the series, the TV show was mostly based on the storyline in the original manga. As the show progressed, more and more episodes became anime-original.",
-      "popularity": 20589,
+      "popularity": 20590,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2377,7 +2355,7 @@
       "releaseDate": "2027-02-27T08:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b8687-bBnJMGnih4PT.jpg",
       "overview": "A new Doraemon series produced by the same team as the 1979 series (in association with Studio Pierrot) with new voice actors and staff and updated character designs.",
-      "popularity": 8193,
+      "popularity": 8197,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2421,7 +2399,7 @@
       "releaseDate": "2027-02-28T03:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx188753-Rkuiizca4QFD.png",
       "overview": "A new short anime series based on the characters \"Nandemo Ikimono\" created by illustrator and character designer Yuri Yokomizo. The stories follow the lives of any and all things, from animals and plants to food and objects.\n  \nThe shorts will stream monthly on various social media services such as Twitter, Instagram, YouTube, and TikTok, as well as on ABEMA.\n  \n(Source: Anime News Network, edited)",
-      "popularity": 157,
+      "popularity": 158,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2432,7 +2410,7 @@
       "releaseDate": "2027-02-28T09:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2406-nP8NIct9Sci3.jpg",
       "overview": "The main character is a mother named Sazae-san. She lives in a house with her husband, her kid, her siblings and her parents. The show is the ultimate family program and tends to follow traditional themes. Think of this show as the Japanese equivalent to \"The Partridge Family\" and you'll get a good feel for this show's atmosphere. Don't expect to see things like violence, swearing, kung-fu action or magical girls. The plots are more like \"Today, Sazae-san goes to the new mall and gets lost\". Such \"boring\" plotlines and the simplistic art are often a turn-off to non-Japanese audiences, but most Japanese find the show incredibly good. As a result, it continues to be one of the top ratings grabbers on TV and is one of the few anime that is considered \"acceptable\" by adults.",
-      "popularity": 2590,
+      "popularity": 2591,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2454,7 +2432,7 @@
       "releaseDate": "2027-03-03",
       "poster": "https://image.tmdb.org/t/p/w500/wxq6fG7Uy2YGaDF7DZFXKOPrSvK.jpg",
       "overview": "Un polar tortueux qui retrace les origines de Vought dans les années 1950, les premières aventures du Petit Soldat et les manœuvres diaboliques d'une super-héroïne connue des fans sous le nom de Stormfront, qui s'appelait alors Clara Vought.",
-      "popularity": 12.4232,
+      "popularity": 12.56,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -2465,7 +2443,7 @@
       "releaseDate": "2027-03-06T07:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b966-QUCdKAk4ls9J.jpg",
       "overview": "Crayon Shin-chan follows the wacky antics and adventures of five-year-old Shinnosuke \"Shin\" Nohara and his parents, neighbors, and friends and is set in Kasukabe, Saitama Prefecture, Japan.  \nMany of the jokes in the series stem from Shin-chan's occasionally weird, unnatural and inappropriate use of language, as well as from his inappropriate behavior. A typical gag involves Shin-chan confounding his parents by using the wrong phrase for the occasion; for example, saying \"Welcome back!\" instead of \"I am back!\" when he comes home.  \nDuring the beginning of the series, the TV show was mostly based on the storyline in the original manga. As the show progressed, more and more episodes became anime-original.",
-      "popularity": 20589,
+      "popularity": 20590,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2476,7 +2454,7 @@
       "releaseDate": "2027-03-06T08:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b8687-bBnJMGnih4PT.jpg",
       "overview": "A new Doraemon series produced by the same team as the 1979 series (in association with Studio Pierrot) with new voice actors and staff and updated character designs.",
-      "popularity": 8193,
+      "popularity": 8197,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2520,7 +2498,7 @@
       "releaseDate": "2027-03-07T09:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2406-nP8NIct9Sci3.jpg",
       "overview": "The main character is a mother named Sazae-san. She lives in a house with her husband, her kid, her siblings and her parents. The show is the ultimate family program and tends to follow traditional themes. Think of this show as the Japanese equivalent to \"The Partridge Family\" and you'll get a good feel for this show's atmosphere. Don't expect to see things like violence, swearing, kung-fu action or magical girls. The plots are more like \"Today, Sazae-san goes to the new mall and gets lost\". Such \"boring\" plotlines and the simplistic art are often a turn-off to non-Japanese audiences, but most Japanese find the show incredibly good. As a result, it continues to be one of the top ratings grabbers on TV and is one of the few anime that is considered \"acceptable\" by adults.",
-      "popularity": 2590,
+      "popularity": 2591,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2542,7 +2520,7 @@
       "releaseDate": "2027-03-13T07:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b966-QUCdKAk4ls9J.jpg",
       "overview": "Crayon Shin-chan follows the wacky antics and adventures of five-year-old Shinnosuke \"Shin\" Nohara and his parents, neighbors, and friends and is set in Kasukabe, Saitama Prefecture, Japan.  \nMany of the jokes in the series stem from Shin-chan's occasionally weird, unnatural and inappropriate use of language, as well as from his inappropriate behavior. A typical gag involves Shin-chan confounding his parents by using the wrong phrase for the occasion; for example, saying \"Welcome back!\" instead of \"I am back!\" when he comes home.  \nDuring the beginning of the series, the TV show was mostly based on the storyline in the original manga. As the show progressed, more and more episodes became anime-original.",
-      "popularity": 20589,
+      "popularity": 20590,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2553,7 +2531,7 @@
       "releaseDate": "2027-03-13T08:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b8687-bBnJMGnih4PT.jpg",
       "overview": "A new Doraemon series produced by the same team as the 1979 series (in association with Studio Pierrot) with new voice actors and staff and updated character designs.",
-      "popularity": 8193,
+      "popularity": 8197,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2597,7 +2575,7 @@
       "releaseDate": "2027-03-14T09:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2406-nP8NIct9Sci3.jpg",
       "overview": "The main character is a mother named Sazae-san. She lives in a house with her husband, her kid, her siblings and her parents. The show is the ultimate family program and tends to follow traditional themes. Think of this show as the Japanese equivalent to \"The Partridge Family\" and you'll get a good feel for this show's atmosphere. Don't expect to see things like violence, swearing, kung-fu action or magical girls. The plots are more like \"Today, Sazae-san goes to the new mall and gets lost\". Such \"boring\" plotlines and the simplistic art are often a turn-off to non-Japanese audiences, but most Japanese find the show incredibly good. As a result, it continues to be one of the top ratings grabbers on TV and is one of the few anime that is considered \"acceptable\" by adults.",
-      "popularity": 2590,
+      "popularity": 2591,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2619,7 +2597,7 @@
       "releaseDate": "2027-03-20T07:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b966-QUCdKAk4ls9J.jpg",
       "overview": "Crayon Shin-chan follows the wacky antics and adventures of five-year-old Shinnosuke \"Shin\" Nohara and his parents, neighbors, and friends and is set in Kasukabe, Saitama Prefecture, Japan.  \nMany of the jokes in the series stem from Shin-chan's occasionally weird, unnatural and inappropriate use of language, as well as from his inappropriate behavior. A typical gag involves Shin-chan confounding his parents by using the wrong phrase for the occasion; for example, saying \"Welcome back!\" instead of \"I am back!\" when he comes home.  \nDuring the beginning of the series, the TV show was mostly based on the storyline in the original manga. As the show progressed, more and more episodes became anime-original.",
-      "popularity": 20589,
+      "popularity": 20590,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2630,7 +2608,7 @@
       "releaseDate": "2027-03-20T08:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b8687-bBnJMGnih4PT.jpg",
       "overview": "A new Doraemon series produced by the same team as the 1979 series (in association with Studio Pierrot) with new voice actors and staff and updated character designs.",
-      "popularity": 8193,
+      "popularity": 8197,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2674,7 +2652,7 @@
       "releaseDate": "2027-03-21T09:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2406-nP8NIct9Sci3.jpg",
       "overview": "The main character is a mother named Sazae-san. She lives in a house with her husband, her kid, her siblings and her parents. The show is the ultimate family program and tends to follow traditional themes. Think of this show as the Japanese equivalent to \"The Partridge Family\" and you'll get a good feel for this show's atmosphere. Don't expect to see things like violence, swearing, kung-fu action or magical girls. The plots are more like \"Today, Sazae-san goes to the new mall and gets lost\". Such \"boring\" plotlines and the simplistic art are often a turn-off to non-Japanese audiences, but most Japanese find the show incredibly good. As a result, it continues to be one of the top ratings grabbers on TV and is one of the few anime that is considered \"acceptable\" by adults.",
-      "popularity": 2590,
+      "popularity": 2591,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2696,7 +2674,7 @@
       "releaseDate": "2027-03-25",
       "poster": "",
       "overview": "Bien avant qu’un Kennedy n’habite la Maison-Blanche, Joe père, son épouse Rose et leurs neuf enfants commencent, dès les années 1930, à attirer l’attention de toute une nation. Suivez cette célèbre famille à travers les romances et les rivalités qui l’ont façonnée — et qui ont marqué l’ADN même de la culture américaine.",
-      "popularity": 3.8914,
+      "popularity": 5.0954,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -2707,7 +2685,7 @@
       "releaseDate": "2027-03-27T07:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b966-QUCdKAk4ls9J.jpg",
       "overview": "Crayon Shin-chan follows the wacky antics and adventures of five-year-old Shinnosuke \"Shin\" Nohara and his parents, neighbors, and friends and is set in Kasukabe, Saitama Prefecture, Japan.  \nMany of the jokes in the series stem from Shin-chan's occasionally weird, unnatural and inappropriate use of language, as well as from his inappropriate behavior. A typical gag involves Shin-chan confounding his parents by using the wrong phrase for the occasion; for example, saying \"Welcome back!\" instead of \"I am back!\" when he comes home.  \nDuring the beginning of the series, the TV show was mostly based on the storyline in the original manga. As the show progressed, more and more episodes became anime-original.",
-      "popularity": 20589,
+      "popularity": 20590,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2718,7 +2696,7 @@
       "releaseDate": "2027-03-27T08:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b8687-bBnJMGnih4PT.jpg",
       "overview": "A new Doraemon series produced by the same team as the 1979 series (in association with Studio Pierrot) with new voice actors and staff and updated character designs.",
-      "popularity": 8193,
+      "popularity": 8197,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2751,7 +2729,7 @@
       "releaseDate": "2027-03-28T09:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2406-nP8NIct9Sci3.jpg",
       "overview": "The main character is a mother named Sazae-san. She lives in a house with her husband, her kid, her siblings and her parents. The show is the ultimate family program and tends to follow traditional themes. Think of this show as the Japanese equivalent to \"The Partridge Family\" and you'll get a good feel for this show's atmosphere. Don't expect to see things like violence, swearing, kung-fu action or magical girls. The plots are more like \"Today, Sazae-san goes to the new mall and gets lost\". Such \"boring\" plotlines and the simplistic art are often a turn-off to non-Japanese audiences, but most Japanese find the show incredibly good. As a result, it continues to be one of the top ratings grabbers on TV and is one of the few anime that is considered \"acceptable\" by adults.",
-      "popularity": 2590,
+      "popularity": 2591,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2773,7 +2751,7 @@
       "releaseDate": "2027-03-31T03:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx188753-Rkuiizca4QFD.png",
       "overview": "A new short anime series based on the characters \"Nandemo Ikimono\" created by illustrator and character designer Yuri Yokomizo. The stories follow the lives of any and all things, from animals and plants to food and objects.\n  \nThe shorts will stream monthly on various social media services such as Twitter, Instagram, YouTube, and TikTok, as well as on ABEMA.\n  \n(Source: Anime News Network, edited)",
-      "popularity": 157,
+      "popularity": 158,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2784,7 +2762,7 @@
       "releaseDate": "2027-04-03T07:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b966-QUCdKAk4ls9J.jpg",
       "overview": "Crayon Shin-chan follows the wacky antics and adventures of five-year-old Shinnosuke \"Shin\" Nohara and his parents, neighbors, and friends and is set in Kasukabe, Saitama Prefecture, Japan.  \nMany of the jokes in the series stem from Shin-chan's occasionally weird, unnatural and inappropriate use of language, as well as from his inappropriate behavior. A typical gag involves Shin-chan confounding his parents by using the wrong phrase for the occasion; for example, saying \"Welcome back!\" instead of \"I am back!\" when he comes home.  \nDuring the beginning of the series, the TV show was mostly based on the storyline in the original manga. As the show progressed, more and more episodes became anime-original.",
-      "popularity": 20589,
+      "popularity": 20590,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2795,7 +2773,7 @@
       "releaseDate": "2027-04-03T08:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b8687-bBnJMGnih4PT.jpg",
       "overview": "A new Doraemon series produced by the same team as the 1979 series (in association with Studio Pierrot) with new voice actors and staff and updated character designs.",
-      "popularity": 8193,
+      "popularity": 8197,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2828,7 +2806,7 @@
       "releaseDate": "2027-04-04T09:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2406-nP8NIct9Sci3.jpg",
       "overview": "The main character is a mother named Sazae-san. She lives in a house with her husband, her kid, her siblings and her parents. The show is the ultimate family program and tends to follow traditional themes. Think of this show as the Japanese equivalent to \"The Partridge Family\" and you'll get a good feel for this show's atmosphere. Don't expect to see things like violence, swearing, kung-fu action or magical girls. The plots are more like \"Today, Sazae-san goes to the new mall and gets lost\". Such \"boring\" plotlines and the simplistic art are often a turn-off to non-Japanese audiences, but most Japanese find the show incredibly good. As a result, it continues to be one of the top ratings grabbers on TV and is one of the few anime that is considered \"acceptable\" by adults.",
-      "popularity": 2590,
+      "popularity": 2591,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2850,7 +2828,7 @@
       "releaseDate": "2027-04-15",
       "poster": "https://image.tmdb.org/t/p/w500/pQ2ZCQOhhssfmKb3MbZg0xJlJEW.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 3.8203,
+      "popularity": 3.7584,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     }
