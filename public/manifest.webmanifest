@@ -10,7 +10,7 @@
   "background_color": "#100b18",
   "theme_color": "#100b18",
   "icons": [
-    { "src": "/MOVISTICS/movistics-icon-ios.png?v=1", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/MOVISTICS/movistics-icon-ios.png?v=1", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/MOVISTICS/movistics-icon-ios.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/MOVISTICS/movistics-icon-ios.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

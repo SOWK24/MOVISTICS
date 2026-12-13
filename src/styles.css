@@ -530,7 +530,7 @@ html,body,#root,.app-shell,.main-content,.page-track,.page-slide,.detail-sheet,
   .discovery-filter-row{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 
-/* The approved vector mark stays crisp and cannot fall back to a blank raster tile. */
+/* The approved MOVISTICS icon is reused without redrawing the artwork. */
 .brand-mark-image{
   width:36px!important;
   height:36px!important;
