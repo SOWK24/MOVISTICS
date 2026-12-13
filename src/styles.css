@@ -572,3 +572,31 @@ html,body,#root,.app-shell,.main-content,.page-track,.page-slide,.detail-sheet,
 .cloud-auth-message{margin:0;color:#d4b8ff;font-size:9px;line-height:1.45;overflow-wrap:anywhere}
 .cloud-account-user{display:flex;flex-direction:column;gap:3px}.cloud-account-user strong{font-size:11px;overflow-wrap:anywhere}.cloud-account-user small{font-size:9px;color:#9993a8}
 .profile-save-state--pending{color:#d6b7ff}.profile-save-state--pending i{background:#b58be8;box-shadow:0 0 8px #b58be8}
+
+
+/* Performance pass: finger-locked navigation and lighter iPhone compositing. */
+.page-track{
+  transition:transform var(--swipe-duration,0ms) cubic-bezier(.18,.78,.22,1)!important;
+  will-change:transform;
+}
+.page-slide{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bottom-nav{
+  -webkit-backdrop-filter:blur(14px) saturate(125%);
+  backdrop-filter:blur(14px) saturate(125%);
+}
+.nav-active-bubble{transition:transform .28s cubic-bezier(.2,.8,.2,1),background .2s ease}
+.detail-backdrop,.detail-poster{
+  animation:none!important;
+  background-color:#20232c;
+  background-image:linear-gradient(110deg,#20232c,#292d38 48%,#20232c);
+}
+.poster-status-control,.poster-status-menu{
+  -webkit-backdrop-filter:blur(5px);
+  backdrop-filter:blur(5px);
+}
+@media (hover:none){
+  .poster-image-wrap img{transition:opacity .14s ease!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .page-track,.nav-active-bubble,.poster-image-wrap img,.detail-sheet{transition:none!important}
+}

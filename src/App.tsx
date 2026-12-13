@@ -490,6 +490,7 @@ function App() {
     if (target.closest('input, textarea, select, a, button, [role="button"], [data-no-swipe], .horizontal-posters, .filter-row, .poster-grid, .rank-list, .release-list')) return
     const point = event.touches[0]
     touch.current = { x: point.clientX, y: point.clientY, at: performance.now() }
+    pageTrackRef.current?.style.setProperty('--swipe-duration', '0ms')
   }
   const onTouchMove = (event: TouchEvent<HTMLElement>) => {
     if (!touch.current || swipeAnimating) return
@@ -502,7 +503,12 @@ function App() {
     const side = dx < 0 ? 'left' : 'right'
     if (swipeDirection !== side || swipePreview !== nextTab) { setSwipeDirection(side); setSwipePreview(nextTab) }
     pendingSwipe.current = nextTab
-    pageTrackRef.current?.style.setProperty('--swipe-offset', dx + 'px')
+    const track = pageTrackRef.current
+    if (track) {
+      // Keep the track exactly under the finger: no CSS transition while dragging.
+      track.style.setProperty('--swipe-duration', '0ms')
+      track.style.setProperty('--swipe-offset', dx + 'px')
+    }
   }
   const onTouchEnd = (event: TouchEvent<HTMLElement>) => {
     if (!touch.current || swipeAnimating) return
@@ -516,10 +522,15 @@ function App() {
     const shouldChange = targetTab && (Math.abs(dx) >= 16 || velocity >= 0.12) && Math.abs(dx) >= Math.abs(dy) * 1.08
     if (!shouldChange) {
       pendingSwipe.current = null
-      if (swipePreview) { setSwipeAnimating(true); setSwipeOffset(0); pageTrackRef.current?.style.setProperty('--swipe-offset', '0px') }
+      if (swipePreview) {
+        pageTrackRef.current?.style.setProperty('--swipe-duration', '180ms')
+        setSwipeAnimating(true); setSwipeOffset(0)
+        pageTrackRef.current?.style.setProperty('--swipe-offset', '0px')
+      }
       return
     }
     pendingSwipe.current = targetTab
+    pageTrackRef.current?.style.setProperty('--swipe-duration', '190ms')
     setSwipeAnimating(true)
     setSwipeOffset(dx < 0 ? -window.innerWidth : window.innerWidth)
   }
