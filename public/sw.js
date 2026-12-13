@@ -1,6 +1,6 @@
-const CACHE_NAME = 'movistics-shell-v19'
+const CACHE_NAME = 'movistics-shell-v20'
 const BASE_PATH = new URL(self.registration.scope).pathname
-const APP_SHELL = [BASE_PATH, `${BASE_PATH}manifest.webmanifest`, `${BASE_PATH}movistics-logo.png?v=4`, `${BASE_PATH}movistics-mark.svg`]
+const APP_SHELL = [BASE_PATH, `${BASE_PATH}manifest.webmanifest`, `${BASE_PATH}movistics-icon-ios.png?v=1`, `${BASE_PATH}movistics-mark.svg`]
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)))
