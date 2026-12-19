@@ -1,75 +1,20 @@
 {
-  "generatedAt": "2026-12-18T11:23:35.037Z",
+  "generatedAt": "2026-12-19T10:49:14.972Z",
   "sources": [
     "TMDB",
     "AniList"
   ],
   "releases": [
     {
-      "id": "tmdb-Série-296244",
-      "title": "Frisco King",
+      "id": "tmdb-Série-342259",
+      "title": "旷野地图加载中",
       "kind": "Série",
-      "releaseDate": "2026-12-18",
-      "poster": "https://image.tmdb.org/t/p/w500/9wNdTWthGpTZZaOBKlO07pK77pU.jpg",
-      "overview": "La série suit Russell Lee Washington Jr. (Samuel L. Jackson), tueur à gages originaire de La Nouvelle-Orléans et ancien compagnon de cellule de Dwight Manfredi, introduit dans la série mère. De retour chez lui où les règles ont changé, il suit les conseils de Dwight et débarque à Frisco (banlieue de Dallas, au Texas) pour repartir de zéro et monter sa propre organisation en s'appuyant sur des combines locales et une nouvelle équipe.",
-      "popularity": 10.6401,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Série-339528",
-      "title": "Dégage",
-      "kind": "Série",
-      "releaseDate": "2026-12-18",
-      "poster": "https://image.tmdb.org/t/p/w500/5NKLXNjgyeVDnHflwwN6ZE4qpcV.jpg",
+      "releaseDate": "2026-12-19",
+      "poster": "https://image.tmdb.org/t/p/w500/rFv0oNraDP8D86AKKCKa9DoHMi8.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 4.0349,
+      "popularity": 3.0211,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Série-330808",
-      "title": "Más allá de la sociedad",
-      "kind": "Série",
-      "releaseDate": "2026-12-18",
-      "poster": "https://image.tmdb.org/t/p/w500/mI0LygMjn0ke4tZi3kpgJiqaxGW.jpg",
-      "overview": "Synopsis à venir.",
-      "popularity": 3.0384,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "anilist-214260-1797642000",
-      "title": "A Good Day to Ascend",
-      "kind": "Animé",
-      "releaseDate": "2026-12-19T01:00:00.000Z",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx214260-m2fg5OwduwSt.jpg",
-      "overview": "In the chaotic times, demons and monsters roam freely, and treacherous officials are in power. With the invasion of the Netherworld, both humans and Netherworld beings wreak havoc on the mortal world, and the wild gods who work for the Netherworld bully the common people. Enraged, Xu Ying, a snake-catcher, rebels and commits the sin of killing a god, and also takes out an incompetent court official. Hunted down by the two realms, his fleeing begins...  (Source: iQ)",
-      "popularity": 600,
-      "source": "AniList",
-      "dateStatus": "Diffusion planifiée"
-    },
-    {
-      "id": "anilist-966-1797665400",
-      "title": "Shin Chan",
-      "kind": "Animé",
-      "releaseDate": "2026-12-19T07:30:00.000Z",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b966-QUCdKAk4ls9J.jpg",
-      "overview": "Crayon Shin-chan follows the wacky antics and adventures of five-year-old Shinnosuke \"Shin\" Nohara and his parents, neighbors, and friends and is set in Kasukabe, Saitama Prefecture, Japan.  \nMany of the jokes in the series stem from Shin-chan's occasionally weird, unnatural and inappropriate use of language, as well as from his inappropriate behavior. A typical gag involves Shin-chan confounding his parents by using the wrong phrase for the occasion; for example, saying \"Welcome back!\" instead of \"I am back!\" when he comes home.  \nDuring the beginning of the series, the TV show was mostly based on the storyline in the original manga. As the show progressed, more and more episodes became anime-original.",
-      "popularity": 20645,
-      "source": "AniList",
-      "dateStatus": "Diffusion planifiée"
-    },
-    {
-      "id": "anilist-8687-1797667200",
-      "title": "Doraemon (2005)",
-      "kind": "Animé",
-      "releaseDate": "2026-12-19T08:00:00.000Z",
-      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b8687-bBnJMGnih4PT.jpg",
-      "overview": "A new Doraemon series produced by the same team as the 1979 series (in association with Studio Pierrot) with new voice actors and staff and updated character designs.",
-      "popularity": 8223,
-      "source": "AniList",
-      "dateStatus": "Diffusion planifiée"
     },
     {
       "id": "anilist-204269-1797717600",
@@ -89,7 +34,7 @@
       "releaseDate": "2026-12-20",
       "poster": "https://image.tmdb.org/t/p/w500/1Lkx8PLlpe2NEV18OKTyZIpMpxW.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 8.3321,
+      "popularity": 8.6734,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -100,7 +45,7 @@
       "releaseDate": "2026-12-20T00:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206523-2IaJCk4R7i63.jpg",
       "overview": "The latest entry in the  Pretty Series  franchise and a new chapter in the  AiPri  series.",
-      "popularity": 887,
+      "popularity": 886,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -144,7 +89,7 @@
       "releaseDate": "2026-12-20T15:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209463-Yxk2q10RXgg8.jpg",
       "overview": "On her way home from school one day, Noriko is unexpectedly plunged into a strange and extraordinary fantasy world. Her troubles compound exponentially when she is rescued and befriended by a handsome young man by the name of Izark. He may be brave and courageous, but inside Izark lurks the darkest evil imaginable. And according to an ancient prophecy, Noriko possesses the power to unleash that evil. Now, inexorably bound together, these two unlikely allies must navigate a world both wondrous and hostile.\n  \n(Source: VIZ Media)",
-      "popularity": 7075,
+      "popularity": 7105,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -155,7 +100,7 @@
       "releaseDate": "2026-12-21T02:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137653-1wHbCVvABGOr.png",
       "overview": "It tells the story of Wang Lin, an ordinary young man in the countryside, who is moved by his heart and cultivates against immortality. His pursuit is not only for longevity, but also for getting rid of the ants behind it. He firmly believed in human beings and entered the path of cultivation with mediocre qualifications. After experiencing ups and downs, with his wise mind, he gradually reached the pinnacle and became famous in the cultivation world with his own strength. \n \n(Source: WeTV)",
-      "popularity": 7051,
+      "popularity": 7063,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -166,7 +111,7 @@
       "releaseDate": "2026-12-22",
       "poster": "https://image.tmdb.org/t/p/w500/rbTCNqVgjANoFfsDjDawEwewfJO.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 5.4695,
+      "popularity": 5.278,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -188,7 +133,7 @@
       "releaseDate": "2026-12-23",
       "poster": "https://image.tmdb.org/t/p/w500/kFR4ItqqxZM39agxutDU8GJjBLe.jpg",
       "overview": "L'incroyable histoire vraie d'un acteur inconnu, animé par une conviction inébranlable : il n'était pas seulement destiné à écrire Rocky, il était destiné à être Rocky Balboa.Après avoir écrit le scénario de Rocky, Sylvester Stallone fait le pari le plus risqué de sa vie en misant tout sur lui-même. Il tient bon face à des obstacles insurmontables et refuse de transiger sur un point essentiel : il incarnera le rôle principal. Son audace, sa détermination et sa persévérance seront à l'origine de l'un des films les plus inspirants de tous les temps.",
-      "popularity": 89.2159,
+      "popularity": 92.5933,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -199,7 +144,7 @@
       "releaseDate": "2026-12-23",
       "poster": "https://image.tmdb.org/t/p/w500/xGWD6Fk3oREh7Wqhkc48oaKHSrn.jpg",
       "overview": "À Noël, Dwayne Johnson, Kevin Hart, Jack Black et Karen Gillan reprennent du service dans JUMANJI : BIENVENUE DANS NOTRE MONDE, le chapitre final de la trilogie phénomène. Nos héros pensaient avoir définitivement laissé derrière eux les jungles imprévisibles de Jumanji. Mais le jeu a évolué : il s'affranchit désormais de sa console pour envahir le monde réel, semant le chaos sur son passage.",
-      "popularity": 36.4111,
+      "popularity": 39.2142,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -210,7 +155,7 @@
       "releaseDate": "2026-12-23",
       "poster": "https://image.tmdb.org/t/p/w500/fzbkRRQYPfDn5iWHGo4rKFpyDXg.jpg",
       "overview": "En cette période de fêtes de fin d’année, un Angry Bird va devoir relever son plus grand défi : survivre à la paternité… tout en sauvant le monde !.",
-      "popularity": 25.7452,
+      "popularity": 25.0501,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -221,7 +166,7 @@
       "releaseDate": "2026-12-23",
       "poster": "https://image.tmdb.org/t/p/w500/sFzAvdDMN9IIknn06IaPxI7Uqa8.jpg",
       "overview": "Le tournoi inter-dortoir de Spelldrive approche. Leona, gardien de la maison Savanaclaw, est prêt à tout pour gagner. Mais face à une série d'accidents suspects, le grand mage demande à Yu et Grim de mener l'enquête.",
-      "popularity": 7.2047,
+      "popularity": 7.3661,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -232,7 +177,7 @@
       "releaseDate": "2026-12-23",
       "poster": "https://image.tmdb.org/t/p/w500/WXvo64J78OGrqZko0t0DWWgavY.jpg",
       "overview": "Édimbourg, 1810. Deux enseignantes voient leur vie basculer lorsqu'une de leurs élèves les accuse d'entretenir une liaison amoureuse.",
-      "popularity": 2.3868,
+      "popularity": 2.3273,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -243,7 +188,7 @@
       "releaseDate": "2026-12-23",
       "poster": "https://image.tmdb.org/t/p/w500/sDFIn7LhQiCASImiXvtA2XehL7c.jpg",
       "overview": "Singapour, aujourd’hui. Junyang, 21 ans, est amoureux d’une jeune fille timide et rêve sa vie sans accomplir grand-chose. Son père, un veuf qui travaille dur pour les faire vivre, courtise une femme exubérante. Ensemble, les deux générations devront cohabiter et réinventer une famille.",
-      "popularity": 2.353,
+      "popularity": 2.2875,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -254,7 +199,7 @@
       "releaseDate": "2026-12-23",
       "poster": "https://image.tmdb.org/t/p/w500/fYzKSqz29Lr08j7g49EhPV8XsSX.jpg",
       "overview": "La veille de Noël, Cliff, humoriste qui se relève doucement d’une grosse dépression, se casse une dent. Il se rend chez Didi, dentiste de garde et fraîchement divorcée. Par un concours de circonstances, leur rencontre se transforme en odyssée urbaine dans les rues glacées de Baltimore. Entre rencontres improbables et aveux désarmants, Didi et Cliff font durer leur virée jusqu’au bout de la nuit.",
-      "popularity": 2.1832,
+      "popularity": 2.1975,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -265,7 +210,7 @@
       "releaseDate": "2026-12-23",
       "poster": "https://image.tmdb.org/t/p/w500/oLHoTyRtVUkWMyacneDmM0SYf5F.jpg",
       "overview": "1982. Eddie est une actrice qui a eu son heure de gloire américaine. Accompagnée de Valentina, sa fidèle maquilleuse, elle accepte le rôle principal d’un film de science-fiction tourné à Rome, qui pourrait bien être son ultime film...",
-      "popularity": 1.6291,
+      "popularity": 1.5162,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -276,7 +221,7 @@
       "releaseDate": "2026-12-23",
       "poster": "https://image.tmdb.org/t/p/w500/axXlvp9dla34Or72Kp44NjeSNxJ.jpg",
       "overview": "Après 14 ans, Hein revient dans son village insulaire, mais la communauté ne le reconnaît pas et exige un procès pour prouver son identité.",
-      "popularity": 1.3018,
+      "popularity": 1.3491,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -287,7 +232,7 @@
       "releaseDate": "2026-12-23",
       "poster": "https://image.tmdb.org/t/p/w500/uVywE9RKcJ8Anbv8XmkI7Q2Vew6.jpg",
       "overview": "Édith, journaliste et mère célibataire, voit son quotidien bouleversé lorsqu'elle découvre l'identité du donneur à l'origine de la naissance de son fils : Niels, créateur de jeux vidéo à succès. Troublée par les comportements de son enfant et ce qu'il pourrait avoir hérité, elle provoque une rencontre sous prétexte d'une interview. Rapidement, des liens intimes se tissent, mais plus Édith s'enfonce dans le mensonge, plus elle menace l'équilibre fragile de sa vie.",
-      "popularity": 1.2431,
+      "popularity": 1.337,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -298,7 +243,7 @@
       "releaseDate": "2026-12-23",
       "poster": "https://image.tmdb.org/t/p/w500/5wgaQK2UVlOYZtjCZJnEFiUvdU8.jpg",
       "overview": "La reconstruction de Beurk a commencé. Pendant que les dragons et leurs dresseurs se chamaillent, Harold et Krokmou doivent imposer leur autorité nouvellement acquise en tant que chef et Alpha. C'est alors que Calder de Nepenthe vient demander leur aide : l'île sur laquelle il vit est frappée de violents tremblements de terre et il se pourrait bien que de terribles dragons aient élu domicile à proximité…",
-      "popularity": 0.6516,
+      "popularity": 0.7771,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -309,7 +254,7 @@
       "releaseDate": "2026-12-23T02:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199409-tZnVTAQ9P6fY.png",
       "overview": "The fourth and final season of  Yi Nian Yongheng .",
-      "popularity": 854,
+      "popularity": 858,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -318,9 +263,9 @@
       "title": "King",
       "kind": "Film",
       "releaseDate": "2026-12-24",
-      "poster": "https://image.tmdb.org/t/p/w500/ig2wp3Z937gFbfW5UjKaazsZwXE.jpg",
+      "poster": "https://image.tmdb.org/t/p/w500/mCeqj456ZX9ylpdgOfUAdffF8xM.jpg",
       "overview": "Un tueur à gages redoutable évolue dans le milieu de la pègre tout en étant confronté à des conflits émotionnels déchirants et à une histoire d'amour.",
-      "popularity": 17.7156,
+      "popularity": 17.2174,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -331,7 +276,7 @@
       "releaseDate": "2026-12-24",
       "poster": "https://image.tmdb.org/t/p/w500/htGorWLLwVPwtQtPDQK22padI25.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 4.849,
+      "popularity": 7.9474,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -342,7 +287,7 @@
       "releaseDate": "2026-12-24T15:26:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx180136-gtMTCRlOD4OE.jpg",
       "overview": "Born into a prestigious family of master swordsmen, Elymas Edvaughn’s future shatters when he awakens the so-called “defective” Heavy Knight class. Disowned and cast out, he regains memories of another life—and realizes this world mirrors a VR game he once mastered. Armed with knowledge no one else possesses, he sets out to rewrite his fate and prove the strength of the “weakest” class. \n \n(Source: Crunchyroll)",
-      "popularity": 83043,
+      "popularity": 83262,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -351,20 +296,9 @@
       "title": "Harry Potter",
       "kind": "Série",
       "releaseDate": "2026-12-25",
-      "poster": "https://image.tmdb.org/t/p/w500/gGB2SYZl4nYBkzMWs6k7i4xUPqs.jpg",
+      "poster": "https://image.tmdb.org/t/p/w500/Aahio8n39glkstegtRvMA3qqk2a.jpg",
       "overview": "Il n'y a rien de spécial chez Harry Potter, du moins, c'est ce que sa tante Pétunia lui répète sans cesse. Mais le jour de ses 11 ans, une lettre d'admission à l'école de sorcellerie de Poudlard ouvre à Harry les portes d'un monde caché, fait de magie, d'amitié et d'aventures. Cependant, cette nouvelle vie s'accompagne de grands dangers, alors que Harry doit affronter un ennemi redoutable issu de son passé.\n\nCette série est une nouvelle adaptation des aventures de Harry Potter , décrites dans les romans de J. K. Rowling.",
-      "popularity": 29.0431,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Série-341934",
-      "title": "アクアマン",
-      "kind": "Série",
-      "releaseDate": "2026-12-25",
-      "poster": "https://image.tmdb.org/t/p/w500/up977p8Fd38ZKHKqEqRuDYSIDNE.jpg",
-      "overview": "Synopsis à venir.",
-      "popularity": 4.0555,
+      "popularity": 28.4075,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -375,7 +309,7 @@
       "releaseDate": "2026-12-25",
       "poster": "https://image.tmdb.org/t/p/w500/YCH3NPIVeJW9eK2JSnIwv5KEjY.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 3.9022,
+      "popularity": 4.4128,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -386,7 +320,29 @@
       "releaseDate": "2026-12-25",
       "poster": "https://image.tmdb.org/t/p/w500/ouDVIL2Jvh3kfiAzlg0YxGcg5cd.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 3.6405,
+      "popularity": 4.3618,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Série-328208",
+      "title": "Decisive Decisions",
+      "kind": "Série",
+      "releaseDate": "2026-12-25",
+      "poster": "",
+      "overview": "Synopsis à venir.",
+      "popularity": 4.0829,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Série-341934",
+      "title": "アクアマン",
+      "kind": "Série",
+      "releaseDate": "2026-12-25",
+      "poster": "https://image.tmdb.org/t/p/w500/up977p8Fd38ZKHKqEqRuDYSIDNE.jpg",
+      "overview": "Synopsis à venir.",
+      "popularity": 3.8079,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -397,7 +353,7 @@
       "releaseDate": "2026-12-25",
       "poster": "https://image.tmdb.org/t/p/w500/rxmeK2viKGiLWachtO6tJ89hP08.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 3.498,
+      "popularity": 3.5245,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -408,7 +364,7 @@
       "releaseDate": "2026-12-26",
       "poster": "https://image.tmdb.org/t/p/w500/dvEAL63B7ypbxJGWf5nio20fE2O.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 3.9881,
+      "popularity": 3.3942,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -419,7 +375,7 @@
       "releaseDate": "2026-12-26T01:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx214260-m2fg5OwduwSt.jpg",
       "overview": "In the chaotic times, demons and monsters roam freely, and treacherous officials are in power. With the invasion of the Netherworld, both humans and Netherworld beings wreak havoc on the mortal world, and the wild gods who work for the Netherworld bully the common people. Enraged, Xu Ying, a snake-catcher, rebels and commits the sin of killing a god, and also takes out an incompetent court official. Hunted down by the two realms, his fleeing begins...  (Source: iQ)",
-      "popularity": 600,
+      "popularity": 604,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -463,7 +419,7 @@
       "releaseDate": "2026-12-27",
       "poster": "https://image.tmdb.org/t/p/w500/2jGoYol1DyGpHlHgCGEada5ewmZ.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 3.9309,
+      "popularity": 4.5756,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -474,7 +430,7 @@
       "releaseDate": "2026-12-27T00:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206523-2IaJCk4R7i63.jpg",
       "overview": "The latest entry in the  Pretty Series  franchise and a new chapter in the  AiPri  series.",
-      "popularity": 887,
+      "popularity": 886,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -518,7 +474,7 @@
       "releaseDate": "2026-12-28T02:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137653-1wHbCVvABGOr.png",
       "overview": "It tells the story of Wang Lin, an ordinary young man in the countryside, who is moved by his heart and cultivates against immortality. His pursuit is not only for longevity, but also for getting rid of the ants behind it. He firmly believed in human beings and entered the path of cultivation with mediocre qualifications. After experiencing ups and downs, with his wise mind, he gradually reached the pinnacle and became famous in the cultivation world with his own strength. \n \n(Source: WeTV)",
-      "popularity": 7051,
+      "popularity": 7063,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -540,7 +496,7 @@
       "releaseDate": "2026-12-30",
       "poster": "https://image.tmdb.org/t/p/w500/tcUCp52WlG8afDIMf8lPp5DvZWh.jpg",
       "overview": "À Oslo, Thea et Matteo attendent la naissance de leur bébé. Pendant ce temps, à Mumbai, Carlo demande Greta en mariage en public. Sept ans plus tard, à Rome, Matteo joue au tennis lorsque Greta arrive pour un match, vêtue en mariée. Pour lui, c'est le coup de foudre, mais elle vient de se marier. La vie continue et Matteo ne peut pas oublier Greta. Sept ans plus tard, ils se rencontrent à nouveau par hasard. Ils sont tous deux mariés et ont des enfants d'unions précédentes. L'amour les réunit toujours au pire moment. Librement inspiré du recueil de nouvelles \"Legami\" d'Eshkol Nevo.",
-      "popularity": 3.6416,
+      "popularity": 3.673,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -551,7 +507,7 @@
       "releaseDate": "2026-12-30",
       "poster": "https://image.tmdb.org/t/p/w500/eFEGzt5ICT4d0DUinTMKX3r7wOE.jpg",
       "overview": "Tsubasa et Gyotaro, deux jeunes garçons de huit ans, deviennent inséparables. Isolés dans leur petit monde, ils partagent des moments inoubliables. Mais en grandissant, leur relation bascule, jusqu’à un incident qui les sépare brutalement. Sur plus de vingt-cinq ans, le récit délicat et poignant d’une amitié dont l’écho traverse les années.",
-      "popularity": 2.6051,
+      "popularity": 2.7598,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -562,18 +518,7 @@
       "releaseDate": "2026-12-30",
       "poster": "https://image.tmdb.org/t/p/w500/7fevazXXRQcCMmURid0cqDVKpj6.jpg",
       "overview": "Après plusieurs années de rupture, Myriam, jeune femme de culture musulmane qui grandit à Marseille, renoue durant les vacances d’été avec Eva, issue d’une famille juive. Ensemble, elles vivent leur jeunesse hors des cadres imposés. Mais cet été d’insouciance se fissure lorsqu’un drame bouleverse l’équilibre de leur cercle social et familial, et bientôt, leurs propres destins.",
-      "popularity": 1.0383,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Film-1588900",
-      "title": "L’Homme qui s’envola",
-      "kind": "Film",
-      "releaseDate": "2026-12-30",
-      "poster": "https://image.tmdb.org/t/p/w500/cLebcaDS18ZKNxoX4Go4CzJpMul.jpg",
-      "overview": "Quand Paul Chardonnet, riche et charismatique entrepreneur meurt dans le crash de son jet privé. Sa veuve Sarah se retrouve brutalement seule à la tête de l’empire familial. Mais pour cette mère de trois enfants, la situation s'aggrave encore avec l'arrivée de François Schneider, un détective mandaté par une compagnie d’assurance, et spécialisé dans les disparitions : si la mort de Paul Chardonnet ne s’avérait pas accidentelle, sa société se verrait refusée la colossale prime d’assurance promise. À mesure que l'enquête avance, Sarah découvre alors que l’accident tragique de son mari ne manque pas de zones d’ombres…",
-      "popularity": 0.9919,
+      "popularity": 1.0903,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -584,18 +529,18 @@
       "releaseDate": "2026-12-30",
       "poster": "https://image.tmdb.org/t/p/w500/bKNSX1bHJv9mlTa77CwqWQ9pDsC.jpg",
       "overview": "Pour apaiser des relations explosives, la France décide de prêter La Joconde, trésor ​ national, aux États-Unis. À bord du tout nouveau paquebot France, André Malraux, fantasque ministre de la ​ Culture missionné par De Gaulle, entame la traversée. Mais voilà, en plein milieu de l’Atlantique, le chef-d’œuvre disparaît. Il faut à tout prix éviter que la croisière ne vire à l’incident diplomatique mondial. La traversée s'annonce mouvementée.",
-      "popularity": 0.9058,
+      "popularity": 1.0723,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
     {
-      "id": "tmdb-Film-1046304",
-      "title": "9 Temples vers le ciel",
+      "id": "tmdb-Film-1588900",
+      "title": "L’Homme qui s’envola",
       "kind": "Film",
       "releaseDate": "2026-12-30",
-      "poster": "https://image.tmdb.org/t/p/w500/vOJiqwnFWvsXDpQVr5NaAAd4ZsH.jpg",
-      "overview": "Un fils, une mère, leur famille et 9 temples. Le temps d’une journée, un pèlerinage qui raconte le cycle des saisons de la vie.",
-      "popularity": 0.573,
+      "poster": "https://image.tmdb.org/t/p/w500/cLebcaDS18ZKNxoX4Go4CzJpMul.jpg",
+      "overview": "Quand Paul Chardonnet, riche et charismatique entrepreneur meurt dans le crash de son jet privé. Sa veuve Sarah se retrouve brutalement seule à la tête de l’empire familial. Mais pour cette mère de trois enfants, la situation s'aggrave encore avec l'arrivée de François Schneider, un détective mandaté par une compagnie d’assurance, et spécialisé dans les disparitions : si la mort de Paul Chardonnet ne s’avérait pas accidentelle, sa société se verrait refusée la colossale prime d’assurance promise. À mesure que l'enquête avance, Sarah découvre alors que l’accident tragique de son mari ne manque pas de zones d’ombres…",
+      "popularity": 0.8242,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -606,7 +551,18 @@
       "releaseDate": "2026-12-30",
       "poster": "https://image.tmdb.org/t/p/w500/83rYcR2iGAiYIvGrn67OmitMABw.jpg",
       "overview": "Une mannequin biélorusse rêvant d’une carrière en Chine est attirée par un homme mystérieux et solitaire qui travaille de nuit dans une morgue. Cette rencontre bouleverse son rapport à son corps, sa beauté et sa mortalité.",
-      "popularity": 0.5056,
+      "popularity": 0.4968,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Film-1046304",
+      "title": "9 Temples vers le ciel",
+      "kind": "Film",
+      "releaseDate": "2026-12-30",
+      "poster": "https://image.tmdb.org/t/p/w500/vOJiqwnFWvsXDpQVr5NaAAd4ZsH.jpg",
+      "overview": "Un fils, une mère, leur famille et 9 temples. Le temps d’une journée, un pèlerinage qui raconte le cycle des saisons de la vie.",
+      "popularity": 0.4613,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -617,7 +573,7 @@
       "releaseDate": "2026-12-30",
       "poster": "https://image.tmdb.org/t/p/w500/ceWmX8ma7ZGntJK9WQlVt2KLjyf.jpg",
       "overview": "La policière Marjolaine Coppola cherche à retrouver sa sœur qui s’est faite enlevée le même soir que leurs parents se sont fait assassiner. Les responsables travailleraient pour Franz DeMann, l’homme d’affaires mégalomane qui tente de devenir maire de la grande ville qu’est Ridgway City. C’est suite à un attentat contre sa personne que la jeune femme se retrouve en équipe avec Tie Man, un justicier de l’ombre qui a été victime du même homme, et qui n’a qu’une chose en tête : LA VENGEANCE !",
-      "popularity": 0.2477,
+      "popularity": 0.2232,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -628,7 +584,7 @@
       "releaseDate": "2026-12-30T02:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199409-tZnVTAQ9P6fY.png",
       "overview": "The fourth and final season of  Yi Nian Yongheng .",
-      "popularity": 854,
+      "popularity": 858,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -639,7 +595,7 @@
       "releaseDate": "2026-12-31",
       "poster": "https://image.tmdb.org/t/p/w500/hufdi1NnrWe64GZTx9CdKNuTjax.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 3.6225,
+      "popularity": 3.2349,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -650,7 +606,7 @@
       "releaseDate": "2026-12-31",
       "poster": "https://image.tmdb.org/t/p/w500/nfWcZOnEFhra57CdEtZTGpOPX30.jpg",
       "overview": "Cette aventure musicale et fantastique familiale mettra en scène les plus célèbres chansons et personnages des spectacles de Chantal Goya dont Jeannot Lapin, Pandi-Panda, le Dragon Bleu, Pinocchio, Polichinelle, Bécassine ou encore le Chat Botté.",
-      "popularity": 0.6709,
+      "popularity": 0.5462,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -661,7 +617,7 @@
       "releaseDate": "2026-12-31",
       "poster": "https://image.tmdb.org/t/p/w500/ucBle6RC1L2FgVDa33J2TWuKIoZ.jpg",
       "overview": "Jura, été 1912. Deux sœurs, Marie (11 ans) et Suzanne (15 ans), fuient leur quotidien pour  traverser la forêt et atteindre la grotte de la Vouivre, figure féminine légendaire et  incarnation de la nature, censée dévorer ceux qui osent la défier. Entre croyance et  émancipation, leur expédition prend un tournant inattendu. La Vouivre n’existe peut- être  pas mais le mythe, lui, devient une arme.",
-      "popularity": 0.4071,
+      "popularity": 0.4775,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -683,7 +639,7 @@
       "releaseDate": "2027-01-01",
       "poster": "https://image.tmdb.org/t/p/w500/3CLcxocShDRiUk2X2HXzjLd7XYF.jpg",
       "overview": "Etouffant dans son mariage, la vie de Nicola change lorsque Lee, le jumeau de son mari, revient, ravivant une histoire d'amour passée.",
-      "popularity": 5.0197,
+      "popularity": 4.2923,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -694,7 +650,7 @@
       "releaseDate": "2027-01-01",
       "poster": "https://image.tmdb.org/t/p/w500/c4uU7b8KPDh2xkSvHqzh0izUfYO.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 3.6613,
+      "popularity": 3.3728,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -705,7 +661,7 @@
       "releaseDate": "2027-01-01",
       "poster": "https://image.tmdb.org/t/p/w500/sFBSDqozjMNP81MByJKpZIPql3Q.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 1.1721,
+      "popularity": 1.1179,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -716,18 +672,7 @@
       "releaseDate": "2027-01-01",
       "poster": "",
       "overview": "À la TV, les résultats des élections présidentielles tombent : l'extrême-droite est élue. Ayman et Zeineb n'ont plus de nouvelles de leur petit-frère Yacine. Il est dehors. Mais dans les rues, des groupes identitaires font la loi. Zeineb veut sortir le chercher.",
-      "popularity": 1.0734,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Film-1570864",
-      "title": "Le Procès du Christ",
-      "kind": "Film",
-      "releaseDate": "2027-01-01",
-      "poster": "https://image.tmdb.org/t/p/w500/2H8rhg9GPIbZfFI6DZS2MjphuXC.jpg",
-      "overview": "Le Procès du Christ est un long-métrage dramatique, retraçant les derniers mois de Jésus de Nazareth : de la transfiguration jusqu’à la résurrection.  C'est un film choral, une fresque historique et spirituelle, portée par une narration croisée entre plusieurs personnages clés. Replonger dans ce temps , dans l’esprit de cette époque à travers différents regards ( Pilate / la foule / les pharisiens/ les zélotes …)  Montrer comment l’étau se referme autour du Christ, la façon dont les différents interrogatoires vont être menés et comment la ville se replie sur elle-même tandis que Jésus se donne au monde !  Et au cœur de cette tension : Jésus, marchant librement vers son sacrifice, révélant sa divinité à travers des paroles de feu et des signes surnaturels.",
-      "popularity": 0.5581,
+      "popularity": 0.832,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -738,7 +683,18 @@
       "releaseDate": "2027-01-01",
       "poster": "https://image.tmdb.org/t/p/w500/3AQ5uz2CwI7NDgZaGBxLJuuRLwp.jpg",
       "overview": "A Paris, lorsqu’un jeune artiste découvre une mystérieuse noyée, son obsession de l’immortaliser dans un portrait menace sa raison. Des décennies plus tard, le tableau refait surface, consumant une jeune journaliste dont la quête de vérité brouille la frontière entre mémoire, mythe et folie.  -  Paris, When a young artist discovers a mysterious drowned woman, his obsession to immortalize her in a portrait threatens his sanity. Decades later, the painting resurfaces, consuming a young journalist whose pursuit of the truth blurs the line between memory, myth, and madness.",
-      "popularity": 0.4895,
+      "popularity": 0.5967,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Film-1570864",
+      "title": "Le Procès du Christ",
+      "kind": "Film",
+      "releaseDate": "2027-01-01",
+      "poster": "https://image.tmdb.org/t/p/w500/2H8rhg9GPIbZfFI6DZS2MjphuXC.jpg",
+      "overview": "Le Procès du Christ est un long-métrage dramatique, retraçant les derniers mois de Jésus de Nazareth : de la transfiguration jusqu’à la résurrection.  C'est un film choral, une fresque historique et spirituelle, portée par une narration croisée entre plusieurs personnages clés. Replonger dans ce temps , dans l’esprit de cette époque à travers différents regards ( Pilate / la foule / les pharisiens/ les zélotes …)  Montrer comment l’étau se referme autour du Christ, la façon dont les différents interrogatoires vont être menés et comment la ville se replie sur elle-même tandis que Jésus se donne au monde !  Et au cœur de cette tension : Jésus, marchant librement vers son sacrifice, révélant sa divinité à travers des paroles de feu et des signes surnaturels.",
+      "popularity": 0.5314,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -749,7 +705,7 @@
       "releaseDate": "2027-01-01",
       "poster": "https://image.tmdb.org/t/p/w500/wNz2PqshCg0yYzSd0AsEN2tSoYf.jpg",
       "overview": "Makiko Furuichi est une artiste plasticienne d’origine japonaise. Elle vit à Nantes en France depuis 2010. Née dans une famille d’artistes, son grand-père Minokichi Yasui fut le premier disciple du célèbre peintre japonais Ryusei Kishida. C’est un héritage qu’elle tente de perpétuer en exerçant son art sur nos terres françaises. Ce film nous plonge dans le quotidien d’une femme souriante et talentueuse.",
-      "popularity": 0.3933,
+      "popularity": 0.5135,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -760,18 +716,7 @@
       "releaseDate": "2027-01-02",
       "poster": "https://image.tmdb.org/t/p/w500/65aJu6Su1qIqcDc204suFPsrEBQ.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 3.5564,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Série-343961",
-      "title": "Manichitrathazhu",
-      "kind": "Série",
-      "releaseDate": "2027-01-02",
-      "poster": "https://image.tmdb.org/t/p/w500/w8J7SgQ1vVV1XfLFDwAQHACVVA9.jpg",
-      "overview": "Synopsis à venir.",
-      "popularity": 2.624,
+      "popularity": 3.356,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -782,7 +727,7 @@
       "releaseDate": "2027-01-02T01:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx214260-m2fg5OwduwSt.jpg",
       "overview": "In the chaotic times, demons and monsters roam freely, and treacherous officials are in power. With the invasion of the Netherworld, both humans and Netherworld beings wreak havoc on the mortal world, and the wild gods who work for the Netherworld bully the common people. Enraged, Xu Ying, a snake-catcher, rebels and commits the sin of killing a god, and also takes out an incompetent court official. Hunted down by the two realms, his fleeing begins...  (Source: iQ)",
-      "popularity": 600,
+      "popularity": 604,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -826,18 +771,7 @@
       "releaseDate": "2027-01-03",
       "poster": "",
       "overview": "Synopsis à venir.",
-      "popularity": 3.4788,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Série-284563",
-      "title": "姫騎士様のヒモ",
-      "kind": "Série",
-      "releaseDate": "2027-01-03",
-      "poster": "https://image.tmdb.org/t/p/w500/q8BqS13o5Pl28k7gcrJyY4gzxTz.jpg",
-      "overview": "Synopsis à venir.",
-      "popularity": 2.8396,
+      "popularity": 3.4796,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -848,7 +782,7 @@
       "releaseDate": "2027-01-03T00:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206523-2IaJCk4R7i63.jpg",
       "overview": "The latest entry in the  Pretty Series  franchise and a new chapter in the  AiPri  series.",
-      "popularity": 887,
+      "popularity": 886,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -881,7 +815,7 @@
       "releaseDate": "2027-01-04",
       "poster": "https://image.tmdb.org/t/p/w500/bj1k5KK6xZPkrNTAyFYy9RV5Cly.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 7.5256,
+      "popularity": 7.4379,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -892,7 +826,7 @@
       "releaseDate": "2027-01-04",
       "poster": "https://image.tmdb.org/t/p/w500/35Z5juExxGCC3Bi2dPDOmyAGgsr.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 3.458,
+      "popularity": 3.3142,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -903,7 +837,7 @@
       "releaseDate": "2027-01-04T02:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137653-1wHbCVvABGOr.png",
       "overview": "It tells the story of Wang Lin, an ordinary young man in the countryside, who is moved by his heart and cultivates against immortality. His pursuit is not only for longevity, but also for getting rid of the ants behind it. He firmly believed in human beings and entered the path of cultivation with mediocre qualifications. After experiencing ups and downs, with his wise mind, he gradually reached the pinnacle and became famous in the cultivation world with his own strength. \n \n(Source: WeTV)",
-      "popularity": 7051,
+      "popularity": 7063,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -914,7 +848,7 @@
       "releaseDate": "2027-01-05",
       "poster": "https://image.tmdb.org/t/p/w500/uVtHZTdRxFJ7fSeyh5Eeu015boy.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 3.8253,
+      "popularity": 3.5573,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -936,7 +870,7 @@
       "releaseDate": "2027-01-06",
       "poster": "https://image.tmdb.org/t/p/w500/aksIcsrJ3GpmdZOSCc7agbtcFqX.jpg",
       "overview": "L’histoire terrifiante d’un homme tourmenté qui lutte contre une malédiction se manifestant à chaque pleine lune. Tout commence dans la campagne anglaise, en 1305, alors qu’un prédateur que personne n’a vu sème la destruction dans un village.",
-      "popularity": 22.9242,
+      "popularity": 23.3688,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -947,7 +881,7 @@
       "releaseDate": "2027-01-06",
       "poster": "https://image.tmdb.org/t/p/w500/nJbTPpeu8Y2xlHtwE2gsDeExsr.jpg",
       "overview": "Avec une équipe de journalistes aussi talentueux qu'indésirables, ils vont déclencher une révolution de l'information à coups de scandales, de sexe et de faits divers - et faire basculer la presse dans une nouvelle ère...",
-      "popularity": 18.9177,
+      "popularity": 16.0704,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -958,7 +892,7 @@
       "releaseDate": "2027-01-06",
       "poster": "https://image.tmdb.org/t/p/w500/eGAlr3BftYVkPdDnwctHx17r89R.jpg",
       "overview": "Inséparables depuis l'enfance, Callie et Minnie profitent de l'été avant d'entamer leur dernière année de lycée. Mais un drame inattendu vient bouleverser leur destin et pousse Minnie à se rapprocher de la mère de Callie.",
-      "popularity": 8.8823,
+      "popularity": 9.4686,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -969,7 +903,7 @@
       "releaseDate": "2027-01-06",
       "poster": "https://image.tmdb.org/t/p/w500/non9NH8Cy71nw0IGGIVcqiSSyDF.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 8.338,
+      "popularity": 8.0708,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -980,7 +914,7 @@
       "releaseDate": "2027-01-06",
       "poster": "https://image.tmdb.org/t/p/w500/7W4b2uL10fIgAIBrKgZCP7BVdxQ.jpg",
       "overview": "Pendant 20 ans, Felix Carmichael a été le maître intouchable de l’empire criminel le plus redouté de Grande-Bretagne. Mais quand il se retrouve en prison après avoir été trahi par les siens, Felix est prêt à tout risquer pour se venger et reconquérir son trône.",
-      "popularity": 6.8548,
+      "popularity": 6.3105,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -991,7 +925,7 @@
       "releaseDate": "2027-01-06",
       "poster": "https://image.tmdb.org/t/p/w500/uLWEBIi4SXyMGmEsChTBjZUrn8Y.jpg",
       "overview": "En 1935, à Gyeongseong, un peintre engagé pour réaliser le portrait d'une hôtelier recluse se retrouve mêlé à ses secrets inquiétants, découvrant un mystère effrayant alors qu'il est de plus en plus attiré par elle.",
-      "popularity": 5.7628,
+      "popularity": 5.5222,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1002,7 +936,7 @@
       "releaseDate": "2027-01-06",
       "poster": "https://image.tmdb.org/t/p/w500/xScACnOUTiIpkKfQzwz0gjjejLP.jpg",
       "overview": "Des sauvetages en mer audacieux, des plages immaculées et les emblématiques maillots de bain rouges sont de retour, accompagnés d’une toute nouvelle génération de sauveteurs de « Baywatch ». Ces derniers doivent jongler avec des vies personnelles complexes et chaotiques dans ce reboot riche en action, qui illustre bien qu’il existe deux types de famille : celle dans laquelle on naît et celle que l’on se choisit.",
-      "popularity": 5.512,
+      "popularity": 5.1218,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1013,7 +947,7 @@
       "releaseDate": "2027-01-06",
       "poster": "https://image.tmdb.org/t/p/w500/7VtONgweCAUj5YqF4m0X9BHPPKa.jpg",
       "overview": "Dans un futur proche, Otone et son mari Kensuke, qui ont perdu leur enfant, se voient proposer un robot humanoïde totalement identique à leur fils.",
-      "popularity": 5.2212,
+      "popularity": 4.6519,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1022,20 +956,9 @@
       "title": "結界師の一輪華",
       "kind": "Série",
       "releaseDate": "2027-01-06",
-      "poster": "https://image.tmdb.org/t/p/w500/qdJgSuTE36OWeHKP36Y4MlHxhHI.jpg",
+      "poster": "https://image.tmdb.org/t/p/w500/6piBrupUEawkENh3xq9nA0uEdlf.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 3.9033,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Série-322079",
-      "title": "The Rookie North",
-      "kind": "Série",
-      "releaseDate": "2027-01-06",
-      "poster": "https://image.tmdb.org/t/p/w500/zVwXo8zOZgpnKvHqoGJoxwvozUf.jpg",
-      "overview": "Après un cambriolage violent qui réveille en lui une vocation enfouie, Alex Holland, après une vie d'échecs, intègre la police du comté de Pierce comme jeune recrue. Patrouillant aussi bien en zone urbaine côtière qu'en forêt rurale, où les renforts ne sont pas toujours à portée de main, Alex doit prouver à son instructeur sceptique, à ses collègues et à lui-même qu'il a enfin trouvé une cause qui mérite son engagement.",
-      "popularity": 3.5632,
+      "popularity": 4.235,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1046,7 +969,18 @@
       "releaseDate": "2027-01-06",
       "poster": "https://image.tmdb.org/t/p/w500/qedA63L3RGQBhUtMdr7YVLg4tnv.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 3.2376,
+      "popularity": 3.8828,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Série-322079",
+      "title": "The Rookie North",
+      "kind": "Série",
+      "releaseDate": "2027-01-06",
+      "poster": "https://image.tmdb.org/t/p/w500/sV0mXOnlFTAxUZqwyztAA4BR7ed.jpg",
+      "overview": "Après un cambriolage violent qui réveille en lui une vocation enfouie, Alex Holland, après une vie d'échecs, intègre la police du comté de Pierce comme jeune recrue. Patrouillant aussi bien en zone urbaine côtière qu'en forêt rurale, où les renforts ne sont pas toujours à portée de main, Alex doit prouver à son instructeur sceptique, à ses collègues et à lui-même qu'il a enfin trouvé une cause qui mérite son engagement.",
+      "popularity": 3.3101,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1057,7 +991,7 @@
       "releaseDate": "2027-01-06",
       "poster": "https://image.tmdb.org/t/p/w500/mKGleSRpjnFhnzU2vSvZwxJEuPc.jpg",
       "overview": "Arthur et Maxime rêvent d’être parents, quitte à devenir hors la loi. Leurs proches décident de s’en mêler, chacun avec ses convictions et ses idées.... Le problème, c'est qu'elles ne sont pas toutes bonnes !",
-      "popularity": 2.491,
+      "popularity": 2.7521,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1068,7 +1002,7 @@
       "releaseDate": "2027-01-06",
       "poster": "https://image.tmdb.org/t/p/w500/7J2p2q22uIdtVVBI53f2BAbzrnS.jpg",
       "overview": "Marcel, un tueur à gages à la retraite, est forcé de reprendre du service et de commettre deux meurtres à Montréal. Ce faisant, il initie, sans le savoir, une suite d’événements fortuits qui finiront par mettre en danger la vie de sa propre fille à Paris.",
-      "popularity": 2.2287,
+      "popularity": 2.4412,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1079,7 +1013,7 @@
       "releaseDate": "2027-01-06",
       "poster": "https://image.tmdb.org/t/p/w500/9hShb0eM5G8MLRtl97VaxY9VoUC.jpg",
       "overview": "Yuta se rend dans une petite ville de Kyushu pour prendre soin de son beau-père Makoto, qui se remet d’une fracture à la jambe. Tout en l’aidant dans son studio photo traditionnel, il commence à filmer les détails du quotidien et partage ces images avec sa femme Yuki et leur fille Hana, restées à Tokyo. Au fil de ces échanges se dessine le portrait d’une famille unie par les souvenirs.",
-      "popularity": 1.4991,
+      "popularity": 1.564,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1090,7 +1024,7 @@
       "releaseDate": "2027-01-06",
       "poster": "https://image.tmdb.org/t/p/w500/iUCV7T8zGIAF4YAMFzeyMECYueP.jpg",
       "overview": "Une adolescente part vivre chez sa grand-mère avec sa mère à la suite du divorce de ses parents.",
-      "popularity": 0.8691,
+      "popularity": 1.0622,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1101,29 +1035,7 @@
       "releaseDate": "2027-01-06",
       "poster": "https://image.tmdb.org/t/p/w500/ltomxIMHNKQVg53VyQc3xudyWS8.jpg",
       "overview": "« La Conscience Politique » dresse le portrait intimiste du philosophe et sociologue Geoffroy de Lagasnerie. Le film explore comment la pensée radicale de l’auteur prend racine dans sa biographie, ses amitiés, et son engagement politique.",
-      "popularity": 0.8658,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Film-1548593",
-      "title": "Le Joueur",
-      "kind": "Film",
-      "releaseDate": "2027-01-06",
-      "poster": "https://image.tmdb.org/t/p/w500/s5KFSpzZXurM9a51Oh1s89Z3lLP.jpg",
-      "overview": "Ivan Katz, metteur en scène de théâtre et joueur pathologique, brûle sa vie dans les jeux d'argent. Lors d’une nuit fatidique, il joue et perd la totalité de la subvention de sa nouvelle pièce : Platonov de Tchekhov. Pour se refaire et sauver son spectacle, Ivan décide d’entrer dans des parties clandestines de poker. Tout en répétant Platonov le jour, Ivan plonge dans l’univers vertigineux et dangereux du jeu la nuit…",
-      "popularity": 0.8237,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Film-1556548",
-      "title": "Les jours d'après",
-      "kind": "Film",
-      "releaseDate": "2027-01-06",
-      "poster": "https://image.tmdb.org/t/p/w500/zUxZA7hTNaA52lTh4Kwqww2hV2l.jpg",
-      "overview": "Dans un charmant village de campagne, Louise, la cinquantaine, revient seule dans sa maison natale pour la vider. Entre les retrouvailles avec ses amis d’enfance, la beauté de la nature, les passages de ses enfants et de son mari, et la complicité renaissante avec Marc, son amour de jeunesse, elle se découvre portée vers un nouvel élan : se réinventer, interroger ses désirs, se réconcilier avec soi-même. Une étape de vie charnière où toutes les femmes peuvent choisir d'avancer, s'autoriser à rebondir et ouvrir un nouveau chapitre vers l'avenir.",
-      "popularity": 0.8226,
+      "popularity": 0.9006,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1134,7 +1046,29 @@
       "releaseDate": "2027-01-06",
       "poster": "https://image.tmdb.org/t/p/w500/9elkqiEjuJEYVr2p4XsmHyTySlM.jpg",
       "overview": "À l'aube de ses cinquante ans, Nacer Belkacem rêve d'une vie meilleure. Pourtant, au fil des ans, il s'est forgé une réputation enviable aux yeux de tous : un père de famille aimant, un mari heureux, un employé modèle et un citoyen respecté. Mais le vernis se fissure. Sous une surface en apparence parfaite, Nacer a accumulé les dépenses, fait des investissements douteux et croule sous les dettes. Au bord de la ruine, il élabore un plan désespéré pour tenter de s'en sortir. On n'a qu'une vie pour gagner sa place au paradis…",
-      "popularity": 0.7792,
+      "popularity": 0.8922,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Film-1548593",
+      "title": "Le Joueur",
+      "kind": "Film",
+      "releaseDate": "2027-01-06",
+      "poster": "https://image.tmdb.org/t/p/w500/s5KFSpzZXurM9a51Oh1s89Z3lLP.jpg",
+      "overview": "Ivan Katz, metteur en scène de théâtre et joueur pathologique, brûle sa vie dans les jeux d'argent. Lors d’une nuit fatidique, il joue et perd la totalité de la subvention de sa nouvelle pièce : Platonov de Tchekhov. Pour se refaire et sauver son spectacle, Ivan décide d’entrer dans des parties clandestines de poker. Tout en répétant Platonov le jour, Ivan plonge dans l’univers vertigineux et dangereux du jeu la nuit…",
+      "popularity": 0.806,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Film-1556548",
+      "title": "Les jours d'après",
+      "kind": "Film",
+      "releaseDate": "2027-01-06",
+      "poster": "https://image.tmdb.org/t/p/w500/zUxZA7hTNaA52lTh4Kwqww2hV2l.jpg",
+      "overview": "Dans un charmant village de campagne, Louise, la cinquantaine, revient seule dans sa maison natale pour la vider. Entre les retrouvailles avec ses amis d’enfance, la beauté de la nature, les passages de ses enfants et de son mari, et la complicité renaissante avec Marc, son amour de jeunesse, elle se découvre portée vers un nouvel élan : se réinventer, interroger ses désirs, se réconcilier avec soi-même. Une étape de vie charnière où toutes les femmes peuvent choisir d'avancer, s'autoriser à rebondir et ouvrir un nouveau chapitre vers l'avenir.",
+      "popularity": 0.7729,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1145,7 +1079,7 @@
       "releaseDate": "2027-01-06T02:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199409-tZnVTAQ9P6fY.png",
       "overview": "The fourth and final season of  Yi Nian Yongheng .",
-      "popularity": 854,
+      "popularity": 858,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1156,7 +1090,7 @@
       "releaseDate": "2027-01-07",
       "poster": "https://image.tmdb.org/t/p/w500/ihAYPRXRfIrK9x5McdssJM4NhFh.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 7.459,
+      "popularity": 7.6644,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1167,7 +1101,7 @@
       "releaseDate": "2027-01-07",
       "poster": "https://image.tmdb.org/t/p/w500/21PXQxzSYy3LgEBvIVkQZK5budv.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 6.23,
+      "popularity": 5.6187,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1178,7 +1112,7 @@
       "releaseDate": "2027-01-07",
       "poster": "https://image.tmdb.org/t/p/w500/h6FibxKUyw0S89uDWwLGJ592Yop.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 6.142,
+      "popularity": 5.5878,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1189,7 +1123,7 @@
       "releaseDate": "2027-01-07",
       "poster": "https://image.tmdb.org/t/p/w500/mBwn1yHuENWH5aiqfTeKK3aKdlR.jpg",
       "overview": "Yukito Kirihara, un lycéen passionné par les jeux vidéo, renaît dans Everworld, un monde magique, afin de retrouver sa petite soeur Sana. Mais pour survivre dans cet univers inconnu et cruel, il devra surmonter ses propres \"limites\" pour éviter le game over. Dans ce manga d'heroic fantasy, imprégné de survivalisme, la conquête des donjons se fait avec les règles en main !",
-      "popularity": 3.7953,
+      "popularity": 3.833,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1200,7 +1134,7 @@
       "releaseDate": "2027-01-07",
       "poster": "https://image.tmdb.org/t/p/w500/dVOuIujcy4jQwlpKjWKniempVzy.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 3.6286,
+      "popularity": 3.3614,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1211,7 +1145,7 @@
       "releaseDate": "2027-01-07",
       "poster": "https://image.tmdb.org/t/p/w500/jgmzqdpuGPavmU4fDJX4d5JQTei.jpg",
       "overview": "Comédien phare du Grand Cactus, Damien Gillard remonte enfin sur scène entouré d’instruments de musique pour un one-man-show corrosif. Entre son enfance à Charleroi, ses personnages barrés et Fabrizio qui s’incruste, ça pique, ça chante, ça joue, ça cogne. Préparez-vous : c’est rude.",
-      "popularity": 0.2989,
+      "popularity": 0.3099,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1222,7 +1156,7 @@
       "releaseDate": "2027-01-08",
       "poster": "https://image.tmdb.org/t/p/w500/iSLLR48JEorGHjmKwMyeBL0ljju.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 6.2745,
+      "popularity": 6.3476,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1233,7 +1167,7 @@
       "releaseDate": "2027-01-08",
       "poster": "https://image.tmdb.org/t/p/w500/9Rt4RdY7dIr5i7MFlHRomJNRwoH.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 4.668,
+      "popularity": 5.0362,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1244,7 +1178,7 @@
       "releaseDate": "2027-01-08",
       "poster": "https://image.tmdb.org/t/p/w500/rZLP3ZMj1DI6l3kAX5AIagV35SG.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 1.2737,
+      "popularity": 1.0814,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1255,7 +1189,7 @@
       "releaseDate": "2027-01-08",
       "poster": "https://image.tmdb.org/t/p/w500/joaiapT0gkOiUd5MJwPyQBCY4Xc.jpg",
       "overview": "Aurélia avance dans un quotidien qui semble lui échapper, entre ombres, silences et désirs qu'elle peine à nommer. Que reste-t-il de l'espoir quand on ne sait plus soi-même ce que l'on attend ?",
-      "popularity": 0.3258,
+      "popularity": 0.3012,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1266,18 +1200,7 @@
       "releaseDate": "2027-01-09",
       "poster": "https://image.tmdb.org/t/p/w500/cT1ocew0MU22bvFxan1k0jsrO4i.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 7.6872,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Série-309681",
-      "title": "ヒストリエ",
-      "kind": "Série",
-      "releaseDate": "2027-01-09",
-      "poster": "https://image.tmdb.org/t/p/w500/lK8EwWlaMLQWH1o8fUvyvX27uZf.jpg",
-      "overview": "Synopsis à venir.",
-      "popularity": 3.2325,
+      "popularity": 7.6535,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1288,18 +1211,18 @@
       "releaseDate": "2027-01-09",
       "poster": "https://image.tmdb.org/t/p/w500/mbU7JEQWGI1waT63pTltZ8nQ5wU.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 3.0922,
+      "popularity": 3.3085,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
     {
-      "id": "tmdb-Série-344138",
-      "title": "カフネ",
+      "id": "tmdb-Série-309681",
+      "title": "ヒストリエ",
       "kind": "Série",
       "releaseDate": "2027-01-09",
-      "poster": "https://image.tmdb.org/t/p/w500/32gHXhIj4YLau9dHVVLzVahBmS0.jpg",
+      "poster": "https://image.tmdb.org/t/p/w500/lK8EwWlaMLQWH1o8fUvyvX27uZf.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 2.9389,
+      "popularity": 3.1603,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1310,7 +1233,7 @@
       "releaseDate": "2027-01-09",
       "poster": "https://image.tmdb.org/t/p/w500/61gwLA9mAHKHb0WKDgqbWatrH1w.jpg",
       "overview": "Yvon, un étudiant en cinéma entraine trois de ses camarades de classe, ils partent à l'aventure dans l'espoir de trouver le fameux Castor du Gesvres. Ce castor existe t'il seulement ?",
-      "popularity": 0.0745,
+      "popularity": 0.0411,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1321,7 +1244,7 @@
       "releaseDate": "2027-01-09T01:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx214260-m2fg5OwduwSt.jpg",
       "overview": "In the chaotic times, demons and monsters roam freely, and treacherous officials are in power. With the invasion of the Netherworld, both humans and Netherworld beings wreak havoc on the mortal world, and the wild gods who work for the Netherworld bully the common people. Enraged, Xu Ying, a snake-catcher, rebels and commits the sin of killing a god, and also takes out an incompetent court official. Hunted down by the two realms, his fleeing begins...  (Source: iQ)",
-      "popularity": 600,
+      "popularity": 604,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1365,7 +1288,7 @@
       "releaseDate": "2027-01-10",
       "poster": "https://image.tmdb.org/t/p/w500/yqHpRCO21fHKKkMWs69GXoE6t0W.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 5.8939,
+      "popularity": 6.2473,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1376,7 +1299,7 @@
       "releaseDate": "2027-01-10",
       "poster": "https://image.tmdb.org/t/p/w500/xXnRYHSf84PMqi2KYR9m5zJT9MI.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 5.4089,
+      "popularity": 5.5034,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1387,7 +1310,7 @@
       "releaseDate": "2027-01-10",
       "poster": "https://image.tmdb.org/t/p/w500/dG3lIC1EbYyjBCnSgYHaZVNLYKh.jpg",
       "overview": "Okinawa, 1952. Sous occupation américaine, de jeunes rebelles pillent des provisions dans les bases militaires pour les distribuer aux plus pauvres. Lors d’un raid, leur chef Onn disparaît sans laisser de trace. Vingt ans plus tard, entre guerre du Vietnam et rétrocession de l’île au Japon, son meilleur ami, sa compagne et son frère tentent toujours de découvrir ce qui s’est joué pour Onn cette nuit-là, tandis que la révolte gronde sur une île qui aspire à retrouver sa liberté.",
-      "popularity": 1.2525,
+      "popularity": 1.5255,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1398,7 +1321,7 @@
       "releaseDate": "2027-01-10T00:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206523-2IaJCk4R7i63.jpg",
       "overview": "The latest entry in the  Pretty Series  franchise and a new chapter in the  AiPri  series.",
-      "popularity": 887,
+      "popularity": 886,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1431,7 +1354,7 @@
       "releaseDate": "2027-01-11",
       "poster": "https://image.tmdb.org/t/p/w500/kmHyBGhExMphKM4ziKO9OEKu5Ry.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 3.1085,
+      "popularity": 3.0162,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1442,7 +1365,7 @@
       "releaseDate": "2027-01-11T02:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137653-1wHbCVvABGOr.png",
       "overview": "It tells the story of Wang Lin, an ordinary young man in the countryside, who is moved by his heart and cultivates against immortality. His pursuit is not only for longevity, but also for getting rid of the ants behind it. He firmly believed in human beings and entered the path of cultivation with mediocre qualifications. After experiencing ups and downs, with his wise mind, he gradually reached the pinnacle and became famous in the cultivation world with his own strength. \n \n(Source: WeTV)",
-      "popularity": 7051,
+      "popularity": 7063,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1453,7 +1376,7 @@
       "releaseDate": "2027-01-12",
       "poster": "https://image.tmdb.org/t/p/w500/c1vtRUjW9VhKmwtJm0MLCuRPYHy.jpg",
       "overview": "Au sein des forêts Pyrénéennes survivent encore des êtres légendaires. La rencontre furtive de l'un d'eux, va bousculer le destin du jeune Uko. Son chemin de vie, sera désormais tracé par cette quête : Observer à nouveau le Grand Tétras. De l'enfance à l'age adulte, ses rencontres humaines et animales façonneront ses connaissances et la montagne sera le berceau de son apprentissage naturaliste. Un voyage initiatique qui transformera à tout jamais sa perception du monde. Une épopée naturelle où l’Homme rencontre l’animal.. où la poésie se lie au vivant.",
-      "popularity": 0.1813,
+      "popularity": 0.2016,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1475,7 +1398,7 @@
       "releaseDate": "2027-01-13",
       "poster": "https://image.tmdb.org/t/p/w500/tZcXKzlSzpZxqPu2iEg8h9Lrmr5.jpg",
       "overview": "Un empire qui vacille. Un souverain rongé par la peur. Une étoile qui se lève au-dessus de Bethléem. À la naissance du Christ, la terreur d’Hérode conduit au massacre des innocents.  Pour sauver son enfant, Marie doit fuir et protéger celui que les prophéties annoncent comme le Sauveur du monde. Alors que la violence se propage et que l’espoir s’éteint, la véritable bataille commence - non pour la conquête d’un trône, mais pour sauver l’âme de l’humanité.",
-      "popularity": 35.4241,
+      "popularity": 33.523,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1486,7 +1409,7 @@
       "releaseDate": "2027-01-13",
       "poster": "https://image.tmdb.org/t/p/w500/6igPcpRqTffhFPodhJbWWWYRFP5.jpg",
       "overview": "Lorsque Mona Friedman décroche un petit rôle dans un théâtre de quartier, cette femme au foyer discrète et effacée découvre un espace où, pour la première fois, elle peut exister pleinement. Elle se prend au jeu avec une intensité inattendue, jusqu’à transformer ce petit rôle en véritable combat personnel. Prête à tout pour lui donner du sens et en préserver l’intégrité artistique, elle n’hésite pas à tenir tête à un metteur en scène autoritaire. À mesure qu’elle s’affirme, elle trouve peu à peu sa place dans le monde - et se révèle à elle-même.",
-      "popularity": 17.3222,
+      "popularity": 18.7598,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1497,7 +1420,7 @@
       "releaseDate": "2027-01-13",
       "poster": "https://image.tmdb.org/t/p/w500/2sIhck5RnyMC61TS9DiNwZnJ1X6.jpg",
       "overview": "Les histoires entrelacées de plusieurs générations de familles liées par des crimes du passé.",
-      "popularity": 7.1387,
+      "popularity": 6.0089,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1506,20 +1429,9 @@
       "title": "Gentle Monster",
       "kind": "Film",
       "releaseDate": "2027-01-13",
-      "poster": "https://image.tmdb.org/t/p/w500/v7sbP2qv8ezCfo9FOI6DVUXDSaw.jpg",
+      "poster": "https://image.tmdb.org/t/p/w500/dF4ksezer1vOR3nsnyR4ZCIZakK.jpg",
       "overview": "Lucy et Philip sont heureux, ils viennent d’emménager avec leur fils dans une maison de campagne près de Munich. Un matin, leur vie bascule lorsque la police se présente à leur domicile pour arrêter Philip et saisir ses ordinateurs. Bouleversée, Lucy cherche la vérité sur son mari. Qui est-il réellement ? Doit-elle l’éloigner de son fils ?",
-      "popularity": 5.5252,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Série-262788",
-      "title": "The Spot",
-      "kind": "Série",
-      "releaseDate": "2027-01-13",
-      "poster": "https://image.tmdb.org/t/p/w500/9SD9JaE2acmPCB30q29In2vvWtm.jpg",
-      "overview": "Après vingt ans de mariage, la neurochirurgienne Lou Shadwick et son mari Damon sont persuadés de ne plus avoir de secrets l'un pour l'autre. Mais tout change lorsqu'un enfant est tué dans un accident avec délit de fuite sur le trajet de Lou, et que des preuves suggèrent qu'elle pourrait être impliquée. Alors que les soupçons déchirent leur communauté, le sens moral et le mariage des Shadwick sont passés au crible.",
-      "popularity": 5.2761,
+      "popularity": 4.9527,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1530,7 +1442,29 @@
       "releaseDate": "2027-01-13",
       "poster": "https://image.tmdb.org/t/p/w500/42Vqcsg6WzWBO21tZRBrJlQSr9.jpg",
       "overview": "Yuri Orlov, le trafiquant d'armes le plus célèbre au monde, découvre qu'il a un fils caché, Anton, qui tente de le surpasser en recrutant des mercenaires pour les conflits américains au Moyen-Orient. L’ambition démesurée d’Anton va déclencher une véritable guerre entre le père et le fils.",
-      "popularity": 4.9545,
+      "popularity": 4.8528,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Série-262788",
+      "title": "The Spot",
+      "kind": "Série",
+      "releaseDate": "2027-01-13",
+      "poster": "https://image.tmdb.org/t/p/w500/9SD9JaE2acmPCB30q29In2vvWtm.jpg",
+      "overview": "Après vingt ans de mariage, la neurochirurgienne Lou Shadwick et son mari Damon sont persuadés de ne plus avoir de secrets l'un pour l'autre. Mais tout change lorsqu'un enfant est tué dans un accident avec délit de fuite sur le trajet de Lou, et que des preuves suggèrent qu'elle pourrait être impliquée. Alors que les soupçons déchirent leur communauté, le sens moral et le mariage des Shadwick sont passés au crible.",
+      "popularity": 4.712,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Série-311379",
+      "title": "Fallout Shelter : L'Expérience",
+      "kind": "Série",
+      "releaseDate": "2027-01-13",
+      "poster": "https://image.tmdb.org/t/p/w500/n7R12OFg8CmjjsQHahvVQN83gju.jpg",
+      "overview": "Au sein des abris antiatomiques de Vault-Tec, un groupe de participants prend part à des épreuves de plus en plus intenses, confronté à des dilemmes stratégiques et à des choix moraux cruciaux, dans l'espoir de remporter une récompense en argent.",
+      "popularity": 4.0986,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1541,7 +1475,7 @@
       "releaseDate": "2027-01-13",
       "poster": "",
       "overview": "Synopsis à venir.",
-      "popularity": 3.6742,
+      "popularity": 3.2931,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1552,7 +1486,7 @@
       "releaseDate": "2027-01-13",
       "poster": "https://image.tmdb.org/t/p/w500/hnGWPZpVaxGxClw6iDSciq83CyX.jpg",
       "overview": "Dans la « Nouvelle-Grande-Russie » de Vladimir Poutine, des bulldozers menacent les cités de garages, villes clandestines qui se développèrent dans l’effondrement de l’URSS. Ici vivent les survivants de cette apocalypse : les Garagniki. Avec eux, nous remontons le temps et l’Histoire dans une Russie parallèle, souterraine, fantastique…",
-      "popularity": 0.6869,
+      "popularity": 0.7376,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1563,7 +1497,7 @@
       "releaseDate": "2027-01-13",
       "poster": "https://image.tmdb.org/t/p/w500/tFTMO5GE0Qm7RZ683svHI6L9A02.jpg",
       "overview": "De jeunes écoguerriers infiltrent un abattoir dans lequel ils soupçonnent un trafic de viande impropre à la consommation. Ils sont interceptés par les vigiles et pris en chasse par le propriétaire et ses amis désireux de récupérer les preuves.",
-      "popularity": 0.6167,
+      "popularity": 0.6302,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1574,18 +1508,7 @@
       "releaseDate": "2027-01-13",
       "poster": "https://image.tmdb.org/t/p/w500/ry8EL2uJW5MUJodKFpr0OEsdM1g.jpg",
       "overview": "L'arrivée d’Agathe, une brillante et ambitieuse étudiante en chimie de 23 ans, dans le prestigieux laboratoire parisien d’Anne Risler, une chercheuse qu’elle admire beaucoup, afin d’entamer sa thèse. Elle se retrouve alors confrontée à Charles, 25 ans, un flamboyant chercheur en dernière année de thèse pas prêt à partager les résultats de ses recherches avec la jeune femme. Mais à mesure qu’une amitié naît entre les deux, le sujet de leur étude va les diviser.",
-      "popularity": 0.5792,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
-    },
-    {
-      "id": "tmdb-Film-1719847",
-      "title": "Popi ou l'état sauvage",
-      "kind": "Film",
-      "releaseDate": "2027-01-13",
-      "poster": "https://image.tmdb.org/t/p/w500/rJacdvtzpxWjnoNK71XWw6yYbLX.jpg",
-      "overview": "Au cœur de la forêt tropicale de Bornéo, Popi, une jeune orang-outan rescapée, vit dans un centre de réhabilitation où elle est élevée par des soigneurs. D'année en année, je filme son apprentissage de la vie en forêt et les efforts des soigneurs pour que, doucement, elle se détache d'eux. Mais autour du centre, les plantations de palmeraies gagnent du terrain et ses chances de retrouver la liberté se délitent peu à peu...",
-      "popularity": 0.4664,
+      "popularity": 0.5564,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1596,7 +1519,18 @@
       "releaseDate": "2027-01-13",
       "poster": "https://image.tmdb.org/t/p/w500/kkR26js0cic32AavnOqs8rojqwY.jpg",
       "overview": "Gilles Le Diben, moniteur d’auto-école, fan de football, a toujours rêvé d’une carrière professionnelle en Angleterre, à la manière de Cantona. Mais il se retrouve à superviser des démarrages en côte sur les routes de Bretagne. Sa passion exaspère sa fille, qui l’évite, et sa femme, directrice de l’auto-école, contrainte de le licencier avant de le quitter. Mais Gilles ne compte pas se laisser abattre. Pour regagner l’amour des siens et briller à nouveau à leurs yeux, il décide de tout reprendre à zéro… et de devenir enfin le grand joueur de football qu’il a toujours rêvé d’être. À 41 ans. Bientôt 42.",
-      "popularity": 0.4197,
+      "popularity": 0.4888,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Film-1719847",
+      "title": "Popi ou l'état sauvage",
+      "kind": "Film",
+      "releaseDate": "2027-01-13",
+      "poster": "https://image.tmdb.org/t/p/w500/rJacdvtzpxWjnoNK71XWw6yYbLX.jpg",
+      "overview": "Au cœur de la forêt tropicale de Bornéo, Popi, une jeune orang-outan rescapée, vit dans un centre de réhabilitation où elle est élevée par des soigneurs. D'année en année, je filme son apprentissage de la vie en forêt et les efforts des soigneurs pour que, doucement, elle se détache d'eux. Mais autour du centre, les plantations de palmeraies gagnent du terrain et ses chances de retrouver la liberté se délitent peu à peu...",
+      "popularity": 0.3935,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1607,7 +1541,7 @@
       "releaseDate": "2027-01-13",
       "poster": "https://image.tmdb.org/t/p/w500/bypo2LGZkSKg2nfRgx6IvkfE7yi.jpg",
       "overview": "Prisonnier de ses pulsions, un tueur silencieux et méticuleux s'enfonce dans une solitude profonde. Chaque geste est un combat intime pour maîtriser l'incontrôlable. Il arpente un chemin insidieux où chaque victime devient une obsession.",
-      "popularity": 0.3402,
+      "popularity": 0.2338,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1618,7 +1552,7 @@
       "releaseDate": "2027-01-13",
       "poster": "",
       "overview": "Chronique d'une pension de famille raconte comment retrouver un chez-soi ouvre peu à peu le chemin vers les autres. Pendant plus d'une année, François Havez a partagé le quotidien des habitants de cette pension de famille à Nevers. Entre repas et fêtes, échanges et témoignages, silences et éclats de rire, sa caméra accompagne le quotidien de ses habitants. Peu à peu, les liens se tissent et une histoire collective prend forme. Une immersion sensible dans ce lieu de vie où le temps fait son œuvre.",
-      "popularity": 0.1325,
+      "popularity": 0.1112,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1629,7 +1563,7 @@
       "releaseDate": "2027-01-13T02:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199409-tZnVTAQ9P6fY.png",
       "overview": "The fourth and final season of  Yi Nian Yongheng .",
-      "popularity": 854,
+      "popularity": 858,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1640,7 +1574,7 @@
       "releaseDate": "2027-01-14",
       "poster": "https://image.tmdb.org/t/p/w500/xwZvDrnVEar2KevOZeBBQItCWzM.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 3.6771,
+      "popularity": 3.5541,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1651,7 +1585,7 @@
       "releaseDate": "2027-01-16T01:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx214260-m2fg5OwduwSt.jpg",
       "overview": "In the chaotic times, demons and monsters roam freely, and treacherous officials are in power. With the invasion of the Netherworld, both humans and Netherworld beings wreak havoc on the mortal world, and the wild gods who work for the Netherworld bully the common people. Enraged, Xu Ying, a snake-catcher, rebels and commits the sin of killing a god, and also takes out an incompetent court official. Hunted down by the two realms, his fleeing begins...  (Source: iQ)",
-      "popularity": 600,
+      "popularity": 604,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1695,7 +1629,7 @@
       "releaseDate": "2027-01-17T00:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206523-2IaJCk4R7i63.jpg",
       "overview": "The latest entry in the  Pretty Series  franchise and a new chapter in the  AiPri  series.",
-      "popularity": 887,
+      "popularity": 886,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1728,7 +1662,7 @@
       "releaseDate": "2027-01-18T02:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137653-1wHbCVvABGOr.png",
       "overview": "It tells the story of Wang Lin, an ordinary young man in the countryside, who is moved by his heart and cultivates against immortality. His pursuit is not only for longevity, but also for getting rid of the ants behind it. He firmly believed in human beings and entered the path of cultivation with mediocre qualifications. After experiencing ups and downs, with his wise mind, he gradually reached the pinnacle and became famous in the cultivation world with his own strength. \n \n(Source: WeTV)",
-      "popularity": 7051,
+      "popularity": 7063,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1750,7 +1684,7 @@
       "releaseDate": "2027-01-20",
       "poster": "https://image.tmdb.org/t/p/w500/UWmlJdJ32eOr1eNx05qbXznlMd.jpg",
       "overview": "Suivez Erik Hache-Sanglante et sa redoutable épouse, Gunnhild, « Mère des rois », dans leur lutte pour le trône de Norvège — un pays déchiré par des rivaux acharnés, des alliances changeantes et des trahisons sanglantes. Alors que la guerre menace et que le chaos s’empare du royaume — entraînant dans son sillage les souverains impitoyables d’autres contrées scandinaves, ainsi qu’un puissant monarque anglais —, tout est réuni pour une nouvelle saga viking : tonitruante, cataclysmique, captivante et absolument magique.",
-      "popularity": 5.9644,
+      "popularity": 5.8489,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1761,7 +1695,7 @@
       "releaseDate": "2027-01-20T02:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199409-tZnVTAQ9P6fY.png",
       "overview": "The fourth and final season of  Yi Nian Yongheng .",
-      "popularity": 854,
+      "popularity": 858,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1772,7 +1706,18 @@
       "releaseDate": "2027-01-21",
       "poster": "https://image.tmdb.org/t/p/w500/pQKofoTaTnwQopuU1crUEEqtAfg.jpg",
       "overview": "Un hacker de talent tombé en disgrâce et une tueuse affûtée sont recrutés pour une mission de haut vol : voler une dynastie surpuissante à la fortune immense, prête à tuer pour protéger les secrets familiaux.",
-      "popularity": 8.326,
+      "popularity": 7.9876,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
+      "id": "tmdb-Série-323863",
+      "title": "Patagonia",
+      "kind": "Série",
+      "releaseDate": "2027-01-21",
+      "poster": "",
+      "overview": "Synopsis à venir.",
+      "popularity": 3.4828,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1783,7 +1728,7 @@
       "releaseDate": "2027-01-21",
       "poster": "https://image.tmdb.org/t/p/w500/qW4U8JwfLB2OK0q8GnR7koLvE68.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 3.0193,
+      "popularity": 3.0767,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1794,7 +1739,7 @@
       "releaseDate": "2027-01-23T01:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx214260-m2fg5OwduwSt.jpg",
       "overview": "In the chaotic times, demons and monsters roam freely, and treacherous officials are in power. With the invasion of the Netherworld, both humans and Netherworld beings wreak havoc on the mortal world, and the wild gods who work for the Netherworld bully the common people. Enraged, Xu Ying, a snake-catcher, rebels and commits the sin of killing a god, and also takes out an incompetent court official. Hunted down by the two realms, his fleeing begins...  (Source: iQ)",
-      "popularity": 600,
+      "popularity": 604,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1838,7 +1783,7 @@
       "releaseDate": "2027-01-24T00:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206523-2IaJCk4R7i63.jpg",
       "overview": "The latest entry in the  Pretty Series  franchise and a new chapter in the  AiPri  series.",
-      "popularity": 887,
+      "popularity": 886,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1871,9 +1816,20 @@
       "releaseDate": "2027-01-25T02:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137653-1wHbCVvABGOr.png",
       "overview": "It tells the story of Wang Lin, an ordinary young man in the countryside, who is moved by his heart and cultivates against immortality. His pursuit is not only for longevity, but also for getting rid of the ants behind it. He firmly believed in human beings and entered the path of cultivation with mediocre qualifications. After experiencing ups and downs, with his wise mind, he gradually reached the pinnacle and became famous in the cultivation world with his own strength. \n \n(Source: WeTV)",
-      "popularity": 7051,
+      "popularity": 7063,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
+    },
+    {
+      "id": "tmdb-Série-320582",
+      "title": "She's Fine",
+      "kind": "Série",
+      "releaseDate": "2027-01-26",
+      "poster": "https://image.tmdb.org/t/p/w500/j5SQ1nNXrXOMxPEvECjNhQ82oqo.jpg",
+      "overview": "Après un divorce compliqué, une nouvelle étape commence pour Heidi et ses enfants. Elle se lie d'une amitié improbable avec un célibataire invétéré, le fils de la nouvelle compagne de son père, rencontrée en maison de retraite.",
+      "popularity": 3.4206,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
     },
     {
       "id": "anilist-213188-1800928800",
@@ -1893,7 +1849,7 @@
       "releaseDate": "2027-01-27T02:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199409-tZnVTAQ9P6fY.png",
       "overview": "The fourth and final season of  Yi Nian Yongheng .",
-      "popularity": 854,
+      "popularity": 858,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1904,7 +1860,7 @@
       "releaseDate": "2027-01-29",
       "poster": "",
       "overview": "Synopsis à venir.",
-      "popularity": 8.9471,
+      "popularity": 7.9091,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -1948,7 +1904,7 @@
       "releaseDate": "2027-01-31T00:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206523-2IaJCk4R7i63.jpg",
       "overview": "The latest entry in the  Pretty Series  franchise and a new chapter in the  AiPri  series.",
-      "popularity": 887,
+      "popularity": 886,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -1992,7 +1948,7 @@
       "releaseDate": "2027-02-01T02:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137653-1wHbCVvABGOr.png",
       "overview": "It tells the story of Wang Lin, an ordinary young man in the countryside, who is moved by his heart and cultivates against immortality. His pursuit is not only for longevity, but also for getting rid of the ants behind it. He firmly believed in human beings and entered the path of cultivation with mediocre qualifications. After experiencing ups and downs, with his wise mind, he gradually reached the pinnacle and became famous in the cultivation world with his own strength. \n \n(Source: WeTV)",
-      "popularity": 7051,
+      "popularity": 7063,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2014,7 +1970,7 @@
       "releaseDate": "2027-02-03T02:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199409-tZnVTAQ9P6fY.png",
       "overview": "The fourth and final season of  Yi Nian Yongheng .",
-      "popularity": 854,
+      "popularity": 858,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2025,7 +1981,7 @@
       "releaseDate": "2027-02-04",
       "poster": "",
       "overview": "Synopsis à venir.",
-      "popularity": 3.9715,
+      "popularity": 3.6506,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -2036,7 +1992,7 @@
       "releaseDate": "2027-02-04",
       "poster": "https://image.tmdb.org/t/p/w500/xGcPlcZ3fx3DlEGYB7ybky3V6Rh.jpg",
       "overview": "Remake de la série animé One Piece. Produit par Netflix et réalisé par le studio d'animation WIT",
-      "popularity": 3.0565,
+      "popularity": 2.8232,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -2080,7 +2036,7 @@
       "releaseDate": "2027-02-07",
       "poster": "https://image.tmdb.org/t/p/w500/axnX6UVo3F5LB6KDKz71Vpmvaq3.jpg",
       "overview": "L'ambassade de Londres est attaquée et un diplomate américain est alors confronté à un choix cornélien : protéger l'ambassadeur ou obéir pour sauver un bien de grande valeur. Alors qu'une grave conspiration se déroule, elle doit faire équipe avec son ex, soldat britannique du SAS.",
-      "popularity": 4.0406,
+      "popularity": 4.2849,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -2091,7 +2047,7 @@
       "releaseDate": "2027-02-07T00:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206523-2IaJCk4R7i63.jpg",
       "overview": "The latest entry in the  Pretty Series  franchise and a new chapter in the  AiPri  series.",
-      "popularity": 887,
+      "popularity": 886,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2124,7 +2080,7 @@
       "releaseDate": "2027-02-08T02:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx137653-1wHbCVvABGOr.png",
       "overview": "It tells the story of Wang Lin, an ordinary young man in the countryside, who is moved by his heart and cultivates against immortality. His pursuit is not only for longevity, but also for getting rid of the ants behind it. He firmly believed in human beings and entered the path of cultivation with mediocre qualifications. After experiencing ups and downs, with his wise mind, he gradually reached the pinnacle and became famous in the cultivation world with his own strength. \n \n(Source: WeTV)",
-      "popularity": 7051,
+      "popularity": 7063,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2146,7 +2102,7 @@
       "releaseDate": "2027-02-10",
       "poster": "https://image.tmdb.org/t/p/w500/8hMh9CJ3HA2sMbITNKkEInknAS9.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 3.3473,
+      "popularity": 3.3965,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -2157,7 +2113,7 @@
       "releaseDate": "2027-02-10T02:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199409-tZnVTAQ9P6fY.png",
       "overview": "The fourth and final season of  Yi Nian Yongheng .",
-      "popularity": 854,
+      "popularity": 858,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2168,20 +2124,9 @@
       "releaseDate": "2027-02-10T15:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx194213-MZDr0UcflB0Y.jpg",
       "overview": "Everyone has a \"ghost\" in their hearts. It is a genuine feeling that is there but inexpressible. In this work, the girl Nike opposes the absurdity of the world in order to protect the \"starry sky.\" This challenging work expresses Nike's solitude and heroism, and the subtleties of the heart as she interacts with others. \n  \n\n(Source:  Bandai Namco Filmworks Press Release via Anime News Network)",
-      "popularity": 9474,
+      "popularity": 9536,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
-    },
-    {
-      "id": "tmdb-Série-289566",
-      "title": "Einstein",
-      "kind": "Série",
-      "releaseDate": "2027-02-12",
-      "poster": "https://image.tmdb.org/t/p/w500/pfCuW0vJi5LtCP8M946Ok7dUkKE.jpg",
-      "overview": "Après des ennuis avec la justice, l'arrière-petit-fils indiscipliné d'Albert Einstein est débauché de son poste de professeur pour travailler en tant que détective avec la police locale afin de résoudre les cas les plus problématiques.",
-      "popularity": 2.8472,
-      "source": "TMDB",
-      "dateStatus": "Date annoncée"
     },
     {
       "id": "anilist-966-1802503800",
@@ -2223,7 +2168,7 @@
       "releaseDate": "2027-02-14T00:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206523-2IaJCk4R7i63.jpg",
       "overview": "The latest entry in the  Pretty Series  franchise and a new chapter in the  AiPri  series.",
-      "popularity": 887,
+      "popularity": 886,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2256,7 +2201,7 @@
       "releaseDate": "2027-02-15",
       "poster": "https://image.tmdb.org/t/p/w500/klcJ21KUgkDFQBQuECYr2FJYR5z.jpg",
       "overview": "Après plusieurs saisons décevantes, Danny Roarke, entraîneur principal des Cleveland Browns, l’une des franchises emblématiques du championnat de football américain, joue sa dernière carte pour redresser son équipe. Son avenir repose désormais sur un jeune quarterback tout juste sélectionné lors de la draft et issu de l’université d’Ohio State... qui n’est autre que son propre fils. De son côté, le propriétaire de la franchise, Hal Durkin, doit déterminer laquelle de ses deux filles est la mieux placée pour lui succéder à la tête du club.",
-      "popularity": 3.2065,
+      "popularity": 2.8061,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -2278,7 +2223,7 @@
       "releaseDate": "2027-02-17T02:00:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx199409-tZnVTAQ9P6fY.png",
       "overview": "The fourth and final season of  Yi Nian Yongheng .",
-      "popularity": 854,
+      "popularity": 858,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2322,7 +2267,7 @@
       "releaseDate": "2027-02-21T00:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206523-2IaJCk4R7i63.jpg",
       "overview": "The latest entry in the  Pretty Series  franchise and a new chapter in the  AiPri  series.",
-      "popularity": 887,
+      "popularity": 886,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2399,7 +2344,7 @@
       "releaseDate": "2027-02-28T00:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206523-2IaJCk4R7i63.jpg",
       "overview": "The latest entry in the  Pretty Series  franchise and a new chapter in the  AiPri  series.",
-      "popularity": 887,
+      "popularity": 886,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2443,7 +2388,7 @@
       "releaseDate": "2027-03-01",
       "poster": "https://image.tmdb.org/t/p/w500/eI84EF48EmbPe50QvjgQ1MIzLyF.jpg",
       "overview": "Synopsis à venir.",
-      "popularity": 3.5745,
+      "popularity": 3.4938,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -2465,7 +2410,7 @@
       "releaseDate": "2027-03-03",
       "poster": "https://image.tmdb.org/t/p/w500/wxq6fG7Uy2YGaDF7DZFXKOPrSvK.jpg",
       "overview": "Un polar tortueux qui retrace les origines de Vought dans les années 1950, les premières aventures du Petit Soldat et les manœuvres diaboliques d'une super-héroïne connue des fans sous le nom de Stormfront, qui s'appelait alors Clara Vought.",
-      "popularity": 7.7016,
+      "popularity": 6.916,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -2509,7 +2454,7 @@
       "releaseDate": "2027-03-07T00:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206523-2IaJCk4R7i63.jpg",
       "overview": "The latest entry in the  Pretty Series  franchise and a new chapter in the  AiPri  series.",
-      "popularity": 887,
+      "popularity": 886,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2586,7 +2531,7 @@
       "releaseDate": "2027-03-14T00:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206523-2IaJCk4R7i63.jpg",
       "overview": "The latest entry in the  Pretty Series  franchise and a new chapter in the  AiPri  series.",
-      "popularity": 887,
+      "popularity": 886,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2663,7 +2608,7 @@
       "releaseDate": "2027-03-21T00:30:00.000Z",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206523-2IaJCk4R7i63.jpg",
       "overview": "The latest entry in the  Pretty Series  franchise and a new chapter in the  AiPri  series.",
-      "popularity": 887,
+      "popularity": 886,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     },
@@ -2707,7 +2652,7 @@
       "releaseDate": "2027-03-25",
       "poster": "",
       "overview": "Bien avant qu’un Kennedy n’habite la Maison-Blanche, Joe père, son épouse Rose et leurs neuf enfants commencent, dès les années 1930, à attirer l’attention de toute une nation. Suivez cette célèbre famille à travers les romances et les rivalités qui l’ont façonnée — et qui ont marqué l’ADN même de la culture américaine.",
-      "popularity": 3.7368,
+      "popularity": 3.5298,
       "source": "TMDB",
       "dateStatus": "Date annoncée"
     },
@@ -2789,6 +2734,17 @@
       "dateStatus": "Diffusion planifiée"
     },
     {
+      "id": "tmdb-Série-341660",
+      "title": "ぼくの好きな人が好きな人",
+      "kind": "Série",
+      "releaseDate": "2027-04-01",
+      "poster": "https://image.tmdb.org/t/p/w500/ymUgVkHzeZU9LRm475F00FlM5Vx.jpg",
+      "overview": "Synopsis à venir.",
+      "popularity": 3.5303,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
+    },
+    {
       "id": "anilist-966-1806737400",
       "title": "Shin Chan",
       "kind": "Animé",
@@ -2853,6 +2809,17 @@
       "popularity": 151,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
+    },
+    {
+      "id": "tmdb-Série-308720",
+      "title": "幼稚園WARS",
+      "kind": "Série",
+      "releaseDate": "2027-04-10",
+      "poster": "https://image.tmdb.org/t/p/w500/yJqbFO5OHFqh1D7Bw3wCljvAzbM.jpg",
+      "overview": "Synopsis à venir.",
+      "popularity": 5.3162,
+      "source": "TMDB",
+      "dateStatus": "Date annoncée"
     },
     {
       "id": "anilist-966-1807342200",
@@ -2939,6 +2906,39 @@
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b8687-bBnJMGnih4PT.jpg",
       "overview": "A new Doraemon series produced by the same team as the 1979 series (in association with Studio Pierrot) with new voice actors and staff and updated character designs.",
       "popularity": 8223,
+      "source": "AniList",
+      "dateStatus": "Diffusion planifiée"
+    },
+    {
+      "id": "anilist-204269-1807999200",
+      "title": "Little Shark's Day Out Season 2",
+      "kind": "Animé",
+      "releaseDate": "2027-04-17T22:00:00.000Z",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx204269-fTR4iyVjTHiC.png",
+      "overview": "Second season of  Odekake Kozame .",
+      "popularity": 712,
+      "source": "AniList",
+      "dateStatus": "Diffusion planifiée"
+    },
+    {
+      "id": "anilist-155723-1808013600",
+      "title": "Wushen Zhuzai: Da Wei Pian",
+      "kind": "Animé",
+      "releaseDate": "2027-04-18T02:00:00.000Z",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx155723-hM261Imc5yfd.png",
+      "overview": "The second season of  Wushen Zhuzai .",
+      "popularity": 629,
+      "source": "AniList",
+      "dateStatus": "Diffusion planifiée"
+    },
+    {
+      "id": "anilist-2406-1808040600",
+      "title": "Sazae-san",
+      "kind": "Animé",
+      "releaseDate": "2027-04-18T09:30:00.000Z",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2406-nP8NIct9Sci3.jpg",
+      "overview": "The main character is a mother named Sazae-san. She lives in a house with her husband, her kid, her siblings and her parents. The show is the ultimate family program and tends to follow traditional themes. Think of this show as the Japanese equivalent to \"The Partridge Family\" and you'll get a good feel for this show's atmosphere. Don't expect to see things like violence, swearing, kung-fu action or magical girls. The plots are more like \"Today, Sazae-san goes to the new mall and gets lost\". Such \"boring\" plotlines and the simplistic art are often a turn-off to non-Japanese audiences, but most Japanese find the show incredibly good. As a result, it continues to be one of the top ratings grabbers on TV and is one of the few anime that is considered \"acceptable\" by adults.",
+      "popularity": 2594,
       "source": "AniList",
       "dateStatus": "Diffusion planifiée"
     }
